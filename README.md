@@ -84,7 +84,7 @@ How much each fine-tuned model loses of its general language ability: how much w
 | | Phase LoRA | **+0.39** | +3.89 | +0.24 | **+0.027** |
 | | DoRA | +0.88 | +1.49 | +0.84 | +0.068 |
 | | Phase DoRA | +0.41 | +3.90 | +0.24 | +0.027 |
-| | PoLAR | +0.44 | **+0.43** | **+0.18** | +0.051 |
+| | PoLAR | +0.43 | **+0.43** | **+0.18** | +0.051 |
 | | Phase PoLAR | +0.45 | +0.44 | +0.66 | +0.082 |
 
 Phase LoRA forgets less than LoRA in 11 of the 12 columns and the least of all six in 7 of them (average place 2.0 of 6). The exception is LFM3-1.7B on Luganda, where it chose a higher learning rate. The base models score 2.539 (Qwen3-0.6B), 2.240 (Qwen3-1.7B) and 2.359 (LFM3-1.7B).
@@ -180,7 +180,7 @@ The patch adds `PhaseLoraConfig` and `PolarConfig` as regular PEFT methods (with
 
 Data and model revisions are pinned and checked by checksum (`data_manifest.json`, `scripts/prepare_models.py`).
 
-**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.6–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3).
+**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3).
 
 ## Repository layout
 
