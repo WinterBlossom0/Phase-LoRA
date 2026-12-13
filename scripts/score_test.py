@@ -62,6 +62,7 @@ GENERATION_BATCH = 64                  # ARC rows per forward pass
 CB_REQUESTS, CB_BLOCKS, CB_BLOCK_SIZE, CB_BATCH_TOKENS = 64, 256, 256, 2048
 TEST_DIR = RUNS_DIR / "test"
 NOREPEAT_DIR = RUNS_DIR / "test_norepeat"
+FINAL_DIR = RUNS_DIR / "test_final"      # greedy scores of the weights where training ended (--final)
 LOSS_DIR = RUNS_DIR / "test_loss"
 MODE_DIRS = {"greedy": TEST_DIR, "norepeat": NOREPEAT_DIR, "loss": LOSS_DIR}
 # Repetition block: a 4-token sequence may occur twice in a reply, not a third time.
@@ -84,8 +85,9 @@ def watch_ram():
         time.sleep(5)
 
 
-def load_run(result, device="cuda"):
-    """Base model plus the run's adapter, built as train_compare built it, with its best weights."""
+def load_run(result, device="cuda", weights_key="weights"):
+    """Base model plus the run's adapter, built as train_compare built it, with its best weights
+    (weights_key "weights") or the weights where training ended ("final_weights")."""
     args = result["args"]
     torch.manual_seed(args["seed"])          # same init as training, used if no weights were saved
     model_dir = MODEL_DIR / args["model"]
@@ -93,8 +95,8 @@ def load_run(result, device="cuda"):
     model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, trust_remote_code=True).to(device)
     model.requires_grad_(False)
     model = attach(model, args["kind"], args["rank"], args["alpha"], lam=args["lam"])
-    if result["weights"] is not None:
-        weights = torch.load(RUNS_DIR / result["weights"], map_location=device)
+    if result[weights_key] is not None:
+        weights = torch.load(RUNS_DIR / result[weights_key], map_location=device)
         missing_keys, unexpected = model.load_state_dict(weights, strict=False)
         names = {name for name, _ in model.named_parameters()}
         if unexpected or not set(weights) <= names:
@@ -448,7 +450,11 @@ def main():
                    help="greedy and loss score every dataset, norepeat translation only; one model load serves all")
     p.add_argument("--base", action="store_true", help="score the untrained base models on every dataset")
     p.add_argument("--models", nargs="+", help="--base: only these models; default: every model of the design")
+    p.add_argument("--final", action="store_true",
+                   help="score each run's final weights, greedy mode only, into runs/test_final/")
     a = p.parse_args()
+    if a.final and (a.base or a.modes != ["greedy"]):
+        p.error("--final scores trained runs in greedy mode only")
     import run_sweep
     max_tokens = run_sweep.FIXED["max-tokens"]     # the dev loss's batch budget in every run
     for directory in MODE_DIRS.values():
@@ -467,20 +473,32 @@ def main():
         return
     if a.runs:
         paths = [Path(path) for path in a.runs]
+        # a run of another runs directory would load weights and write scores here (tags can be equal)
+        outside = [path for path in paths if path.resolve().parent != RUNS_DIR.resolve()]
+        if outside:
+            sys.exit(f"{outside[0]} is not in the runs directory {RUNS_DIR}; set PHASE_LORA_RUNS_DIR")
     else:
         paths = [path for path in sorted(RUNS_DIR.glob("*.json"))
                  if "tag" in (result := json.loads(path.read_text()))
                  and result["args"]["epochs"] == run_sweep.EPOCHS and result["args"]["seed"] in run_sweep.SEEDS]
     results = [json.loads(path.read_text()) for path in paths]
     stale = [r["tag"] for r in results if not train_version_ok(r.get("code_version"), r["args"]["kind"])]
+    weights_key = "final_weights" if a.final else "weights"
+    if a.final:
+        MODE_DIRS["greedy"] = FINAL_DIR
+        FINAL_DIR.mkdir(parents=True, exist_ok=True)
+        no_final = [r["tag"] for r in results if "final_weights" not in r]
+        if no_final:
+            sys.exit(f"{len(no_final)} runs saved no final weights (trained before that was added), e.g. {no_final[0]}")
     if stale:
         sys.exit(f"{len(stale)} runs were trained by code that is neither current nor recorded as valid, e.g. {stale[0]}")
     with open(GPU_LOCK, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)          # the same lock flock(1) takes for training
         for result in results:
             record = {"tag": result["tag"], "args": result["args"], "diverged_at": result["diverged_at"],
-                      "train_version": result.get("code_version")}
-            score_model(partial(load_run, result), record, result["args"]["dataset"], a.modes, version, max_tokens)
+                      "train_version": result.get("code_version"), "weights_used": weights_key}
+            score_model(partial(load_run, result, weights_key=weights_key), record, result["args"]["dataset"],
+                        a.modes, version, max_tokens)
 
 
 if __name__ == "__main__":

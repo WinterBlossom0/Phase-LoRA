@@ -44,6 +44,17 @@
         "phase_stiefel"
       ],
       "reason": "Later code changes only the usage example in the docstring of train_compare.py. Every kind runs the same statements."
+    },
+    "344ba9038e62": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "phase_dora",
+        "stiefel",
+        "phase_stiefel"
+      ],
+      "reason": "Later code also saves the weights where training ended (final_weights) and removes them with the other leftovers of an unfinished attempt; every kind runs the same training statements."
     }
   },
   "score": {
@@ -109,6 +120,20 @@
         "loss"
       ],
       "reason": "Later code changes only the usage example in the docstring of train_compare.py; scoring runs the same statements."
+    },
+    "9ddb779f8155": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code adds a --final option that scores the final weights into runs/test_final/, and the training code above; scoring of the best weights runs the same statements."
     }
   }
 }

@@ -58,12 +58,13 @@ def main():
     settings = vars(a)
     tag = run_tag(settings)
     result_path, ckpt, partial = RUNS_DIR / f"{tag}.json", RUNS_DIR / f"{tag}.pt", RUNS_DIR / f"{tag}.pt.partial"
+    final = RUNS_DIR / f"{tag}.final.pt"
     if result_path.exists():
         print(f"done already, skipping: runs/{tag}.json")
         return
     # weights without a result file come from an unfinished attempt at this exact run;
     # left in place, a rerun that never beats the base would report them as its own
-    for leftover in (ckpt, partial):
+    for leftover in (ckpt, partial, final):
         leftover.unlink(missing_ok=True)
 
     torch.manual_seed(a.seed)
@@ -155,9 +156,14 @@ def main():
     train_seconds = time.time() - t0 - sum(eval_seconds) - sum(save_seconds)
     if partial.exists():
         os.replace(partial, ckpt)
+    # The weights where training ended (at divergence: the weights whose loss was not finite). The best-dev
+    # checkpoint can be the untrained start, which hides a run that broke down; the final weights show it.
+    final_weights = {k: v.detach().cpu() for k, v in model.named_parameters() if v.requires_grad}
+    write_atomic(final, lambda path: torch.save(final_weights, path))
     result = {"args": settings, "tag": tag, "code_version": version, "hist": hist,
               "best_eval": best, "stopped_at": stopped, "diverged_at": diverged,
-              "weights": ckpt.name if ckpt.exists() else None, "rows_per_step": rows_per_step,
+              "weights": ckpt.name if ckpt.exists() else None, "final_weights": final.name,
+              "rows_per_step": rows_per_step,
               "train_seconds": train_seconds, "eval_seconds": eval_seconds, "save_seconds": save_seconds,
               "peak_vram_gb": torch.cuda.max_memory_allocated() / 2**30,
               "peak_reserved_gb": torch.cuda.max_memory_reserved() / 2**30}
