@@ -1,0 +1,10 @@
+train: 8 runs, 0 already done, 8 to run
+  train [1/8] ok     70s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s1_aeaf1f9274
+  train [2/8] ok     71s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s1_baccb06342
+  train [3/8] ok     69s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s1_a782f9d86d
+  train [4/8] ok     74s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s1_6a2c29de18
+  train [5/8] ok    137s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s1_92ea95d7e4
+  train [6/8] ok    144s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s1_a3d2292f24
+  train [7/8] ok    137s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s1_034b1a5de1
+  train [8/8] ok    144s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s1_f25f195dd2
+train: finished, 0 failed

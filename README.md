@@ -11,6 +11,7 @@
 - **The phase version beats the original in 25 of 36 head-to-head comparisons** with LoRA, DoRA and PoLAR.
 - **Up to +3.35 chrF++** in translation (Qwen3-0.6B) and **+5.5 points** on SVAMP math (LFM3-1.7B).
 - **Forgets 1.5–3.7× less than LoRA** in 11 of 12 settings: the model stays much closer to the original on ordinary Wikipedia text.
+- **Wider learning-rate range:** Phase LoRA keeps working at learning rates where LoRA breaks (Qwen3-1.7B, ARC-Challenge at 3e-3: 78.1 vs 26.5).
 - **Steadier:** Phase LoRA varies less between random seeds than LoRA in 10 of 12 settings.
 - **Drop-in:** no extra parameters and no change to what the adapter can express. It also matched LoRA's best accuracy on Hugging Face PEFT's own benchmark and forgot less there too.
 
@@ -89,6 +90,28 @@ How much each fine-tuned model loses of its general language ability: how much w
 
 Phase LoRA forgets less than LoRA in 11 of the 12 columns and the least of all six in 7 of them (average place 2.0 of 6). The exception is LFM3-1.7B on Luganda, where it chose a higher learning rate. The base models score 2.539 (Qwen3-0.6B), 2.240 (Qwen3-1.7B) and 2.359 (LFM3-1.7B).
 
+### Learning-rate range
+
+LoRA and Phase LoRA on Qwen3-1.7B at six learning rates, 5 new seeds each. Test accuracy (%), mean of 5 seeds.
+
+**Bold**: Phase LoRA works where LoRA breaks.
+
+\*: still improving when training stopped (in at least 3 of 5 runs).
+
+| Learning rate | SVAMP LoRA | SVAMP Phase LoRA | ARC LoRA | ARC Phase LoRA |
+|---|:---:|:---:|:---:|:---:|
+| 1e-4 | 73.9\* | 71.8\* | 81.5 | 81.2 |
+| 3e-4 | 75.7 | 74.5 | 81.6 | 81.7 |
+| 1e-3 | 76.1\* | 76.4 | 80.1 | 81.7 |
+| 3e-3 | 64.0\* | **76.7** | 26.5 | **78.1** |
+| 1e-2 | 0.0 | 4.1\* | 26.8 | 26.2 |
+| 3e-2 | 0.0 | 0.0 | 26.5 | 26.5 |
+
+- Phase LoRA works from 1e-4 to 3e-3. LoRA works from 1e-4 to 1e-3.
+- At 3e-3 LoRA breaks: on ARC it only guesses (26.5); on SVAMP its score jumps between seeds (64.0 ± 7.3).
+- A badly chosen learning rate costs Phase LoRA 5.1 points less than LoRA, on average (significant, p = 0.006).
+- At each method's best learning rate, the two score the same.
+
 ---
 
 ## Use it
@@ -117,6 +140,8 @@ source .venv/bin/activate
 python -m pytest                     # CPU tests, under a minute
 bash scripts/verify_baseline.sh      # retrains one stored LoRA run and compares, ~2 min on one GPU
 bash scripts/reproduce.sh            # the full experiment, ~43 GPU-hours on one 16 GB GPU
+python scripts/run_lr_study.py --phase all   # the learning-rate study, ~4.5 GPU-hours
+python scripts/lr_study_analysis.py          # its statistics and figure
 ```
 
 LFM3-1.7B needs a newer transformers than the Qwen3 runs: build `.venv-lfm3` from `requirements-lfm3.txt` (commands at its top); the scripts pick it for the LFM3-1.7B runs.
@@ -180,7 +205,7 @@ The patch adds `PhaseLoraConfig` and `PolarConfig` as regular PEFT methods (with
 
 Data and model revisions are pinned and checked by checksum (`data_manifest.json`, `scripts/prepare_models.py`).
 
-**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3).
+**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3). The learning-rate study covers one model and two tasks; at its lowest rate Phase LoRA trails LoRA on SVAMP (71.8 vs 73.9).
 
 ## Repository layout
 
@@ -188,7 +213,8 @@ Data and model revisions are pinned and checked by checksum (`data_manifest.json
 src/phase_lora/       the adapters: polar.py (Phase LoRA, Phase DoRA), stiefel.py (PoLAR, Phase PoLAR)
 scripts/              data and model preparation, training, sweep, scoring, analysis, verify_baseline.sh
 tests/                CPU tests
-runs/                 every run's training record, test scores and log
+runs/                 every run's training record, test scores and log (runs/lr_study/: the learning-rate study)
+docs/                 the plan of the learning-rate study
 peft_benchmark/       PEFT patch and MetaMathQA results
 ```
 

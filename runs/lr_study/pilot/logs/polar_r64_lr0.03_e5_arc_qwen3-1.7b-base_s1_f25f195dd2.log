@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10745.20it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+polar: 12845.1K trainable, 1119 examples, 3072 tokens/batch, 1-83 rows/step, 130 steps over 5 epochs
+  step    0  ep 0.00  eval 1.6525  (before training)
+  step    13  ep 0.50  eval 2.6358  train 4.6750  12s
+  step    26  ep 1.00  eval 1.5159  train 4.0790  27s
+  step    39  ep 1.50  eval 1.4627  train 3.4943  39s
+  step    52  ep 2.00  eval 1.4119  train 3.0178  51s
+  step    65  ep 2.50  eval 1.4038  train 2.6446  66s
+  step    78  ep 3.00  eval 1.4074  train 2.3565  79s
+  step    91  ep 3.50  eval 1.4025  train 2.1342  94s
+  step   104  ep 4.00  eval 1.4105  train 1.9621  106s
+  step   117  ep 4.50  eval 1.4085  train 1.8279  118s
+  step   130  ep 5.00  eval 1.4070  train 1.7276  133s
+  best eval 1.4025   -> runs/polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s1_f25f195dd2.json
+  weights -> runs/polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s1_f25f195dd2.pt
+  peak VRAM 8.98 GB used, 10.83 GB reserved
