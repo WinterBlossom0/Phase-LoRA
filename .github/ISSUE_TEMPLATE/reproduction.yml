@@ -1,0 +1,36 @@
+name: Reproduction report
+description: You reran a result from the README or the paper. Tell us whether it matched.
+labels: [reproduction]
+body:
+  - type: input
+    id: result
+    attributes:
+      label: Which result
+      description: Model, adapter, task and seed, or the README table you checked.
+      placeholder: Qwen3-0.6B, LoRA, SVAMP, seed 1 (verify_baseline.sh)
+    validations:
+      required: true
+  - type: dropdown
+    id: matched
+    attributes:
+      label: Did it match?
+      options:
+        - "Yes, exactly"
+        - "Close (within seed noise)"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Your numbers
+      description: The stored number and yours.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: GPU, operating system, Python, torch and transformers versions.
+    validations:
+      required: true

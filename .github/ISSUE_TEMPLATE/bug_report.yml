@@ -1,0 +1,32 @@
+name: Bug report
+description: Something crashes or gives a wrong result.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or code
+      description: The exact command or a short code example that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error or output
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: GPU, operating system, Python, torch and transformers versions.
+      placeholder: RTX 4090, Ubuntu 24.04, Python 3.13, torch 2.13.0, transformers 5.14.1
+    validations:
+      required: true
