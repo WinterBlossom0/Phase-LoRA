@@ -1,0 +1,150 @@
+tune svamp Phase LoRA Dual 1/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 1/25 [1/1] ok     73s  polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_981e95b699
+tune svamp Phase LoRA Dual 1/25: finished, 0 failed
+tune arc Phase LoRA Dual 1/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 1/25 [1/1] ok    143s  polar_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_00ca38c4cc
+tune arc Phase LoRA Dual 1/25: finished, 0 failed
+tune svamp Phase LoRA Dual 2/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 2/25 [1/1] ok     75s  polar_r64_lr1.1644223751767869e-05_e5_svamp_qwen3-1.7b-base_s11_984d07e981
+tune svamp Phase LoRA Dual 2/25: finished, 0 failed
+tune arc Phase LoRA Dual 2/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 2/25 [1/1] ok    143s  polar_r64_lr1.1644223751767869e-05_e5_arc_qwen3-1.7b-base_s11_9e94c29d37
+tune arc Phase LoRA Dual 2/25: finished, 0 failed
+tune svamp Phase LoRA Dual 3/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 3/25 [1/1] ok     74s  polar_r64_lr0.0026701957668594603_e5_svamp_qwen3-1.7b-base_s11_b17991a2bf
+tune svamp Phase LoRA Dual 3/25: finished, 0 failed
+tune arc Phase LoRA Dual 3/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 3/25 [1/1] ok    145s  polar_r64_lr0.0026701957668594603_e5_arc_qwen3-1.7b-base_s11_1c562aa860
+tune arc Phase LoRA Dual 3/25: finished, 0 failed
+tune svamp Phase LoRA Dual 4/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 4/25 [1/1] ok     23s  polar_r64_lr0.054990756614060846_e5_svamp_qwen3-1.7b-base_s11_70742da8f9
+tune svamp Phase LoRA Dual 4/25: finished, 0 failed
+tune arc Phase LoRA Dual 4/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 4/25 [1/1] ok    142s  polar_r64_lr0.054990756614060846_e5_arc_qwen3-1.7b-base_s11_bdecbd3077
+tune arc Phase LoRA Dual 4/25: finished, 0 failed
+tune svamp Phase LoRA Dual 5/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 5/25 [1/1] ok     74s  polar_r64_lr0.02689162870914673_e5_svamp_qwen3-1.7b-base_s11_44e41ae774
+tune svamp Phase LoRA Dual 5/25: finished, 0 failed
+tune arc Phase LoRA Dual 5/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 5/25 [1/1] ok     37s  polar_r64_lr0.02689162870914673_e5_arc_qwen3-1.7b-base_s11_c066253189
+tune arc Phase LoRA Dual 5/25: finished, 0 failed
+tune svamp Phase LoRA Dual 6/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 6/25 [1/1] ok     73s  polar_r64_lr5.042228030788945e-05_e5_svamp_qwen3-1.7b-base_s11_6de54b3637
+tune svamp Phase LoRA Dual 6/25: finished, 0 failed
+tune arc Phase LoRA Dual 6/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 6/25 [1/1] ok    144s  polar_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s11_d34e177511
+tune arc Phase LoRA Dual 6/25: finished, 0 failed
+tune svamp Phase LoRA Dual 7/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 7/25 [1/1] ok     76s  polar_r64_lr0.0001580693116829212_e5_svamp_qwen3-1.7b-base_s11_95d92d47f4
+tune svamp Phase LoRA Dual 7/25: finished, 0 failed
+tune arc Phase LoRA Dual 7/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 7/25 [1/1] ok    143s  polar_r64_lr0.0001580693116829212_e5_arc_qwen3-1.7b-base_s11_7f10bb6594
+tune arc Phase LoRA Dual 7/25: finished, 0 failed
+tune svamp Phase LoRA Dual 8/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 8/25 [1/1] ok     75s  polar_r64_lr3.1414713692677135e-05_e5_svamp_qwen3-1.7b-base_s11_8c6f3cd3e9
+tune svamp Phase LoRA Dual 8/25: finished, 0 failed
+tune arc Phase LoRA Dual 8/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 8/25 [1/1] ok    142s  polar_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s11_e705651a9f
+tune arc Phase LoRA Dual 8/25: finished, 0 failed
+tune svamp Phase LoRA Dual 9/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 9/25 [1/1] ok     74s  polar_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s11_a9dd2e6d06
+tune svamp Phase LoRA Dual 9/25: finished, 0 failed
+tune arc Phase LoRA Dual 9/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 9/25 [1/1] ok    143s  polar_r64_lr0.0028942793492824363_e5_arc_qwen3-1.7b-base_s11_5156009f6e
+tune arc Phase LoRA Dual 9/25: finished, 0 failed
+tune svamp Phase LoRA Dual 10/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 10/25 [1/1] ok     22s  polar_r64_lr0.08381878382308902_e5_svamp_qwen3-1.7b-base_s11_ba9bb67104
+tune svamp Phase LoRA Dual 10/25: finished, 0 failed
+tune arc Phase LoRA Dual 10/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 10/25 [1/1] ok    142s  polar_r64_lr0.08381878382308902_e5_arc_qwen3-1.7b-base_s11_1ccb6e21c5
+tune arc Phase LoRA Dual 10/25: finished, 0 failed
+tune svamp Phase LoRA Dual 11/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 11/25 [1/1] ok     75s  polar_r64_lr0.002258639476353685_e5_svamp_qwen3-1.7b-base_s11_ceb5b9f597
+tune svamp Phase LoRA Dual 11/25: finished, 0 failed
+tune arc Phase LoRA Dual 11/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 11/25 [1/1] ok    142s  polar_r64_lr1.048098855086069e-05_e5_arc_qwen3-1.7b-base_s11_7b70f833e2
+tune arc Phase LoRA Dual 11/25: finished, 0 failed
+tune svamp Phase LoRA Dual 12/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 12/25 [1/1] ok     74s  polar_r64_lr0.0021556897169336844_e5_svamp_qwen3-1.7b-base_s11_8ea778b9af
+tune svamp Phase LoRA Dual 12/25: finished, 0 failed
+tune arc Phase LoRA Dual 12/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 12/25 [1/1] ok    144s  polar_r64_lr6.088396478649584e-05_e5_arc_qwen3-1.7b-base_s11_8e7d6cb880
+tune arc Phase LoRA Dual 12/25: finished, 0 failed
+tune svamp Phase LoRA Dual 13/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 13/25 [1/1] ok     75s  polar_r64_lr0.0007844321852217561_e5_svamp_qwen3-1.7b-base_s11_0f50634a4d
+tune svamp Phase LoRA Dual 13/25: finished, 0 failed
+tune arc Phase LoRA Dual 13/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 13/25 [1/1] ok    147s  polar_r64_lr4.3945148037269916e-05_e5_arc_qwen3-1.7b-base_s11_ecd2803faa
+tune arc Phase LoRA Dual 13/25: finished, 0 failed
+tune svamp Phase LoRA Dual 14/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 14/25 [1/1] ok     77s  polar_r64_lr0.008106145476765777_e5_svamp_qwen3-1.7b-base_s11_1be9c7baa6
+tune svamp Phase LoRA Dual 14/25: finished, 0 failed
+tune arc Phase LoRA Dual 14/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 14/25 [1/1] ok    146s  polar_r64_lr0.00026463013540934543_e5_arc_qwen3-1.7b-base_s11_ff0d705e9b
+tune arc Phase LoRA Dual 14/25: finished, 0 failed
+tune svamp Phase LoRA Dual 15/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 15/25 [1/1] ok     76s  polar_r64_lr0.0013922231208382367_e5_svamp_qwen3-1.7b-base_s11_38d48eb8d8
+tune svamp Phase LoRA Dual 15/25: finished, 0 failed
+tune arc Phase LoRA Dual 15/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 15/25 [1/1] ok    145s  polar_r64_lr5.870644784874118e-05_e5_arc_qwen3-1.7b-base_s11_2f86f16413
+tune arc Phase LoRA Dual 15/25: finished, 0 failed
+tune svamp Phase LoRA Dual 16/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 16/25 [1/1] ok     23s  polar_r64_lr0.009395328776413556_e5_svamp_qwen3-1.7b-base_s11_d68501c078
+tune svamp Phase LoRA Dual 16/25: finished, 0 failed
+tune arc Phase LoRA Dual 16/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 16/25 [1/1] ok    142s  polar_r64_lr1.815518382728861e-05_e5_arc_qwen3-1.7b-base_s11_c5631ca1b2
+tune arc Phase LoRA Dual 16/25: finished, 0 failed
+tune svamp Phase LoRA Dual 17/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 17/25 [1/1] ok     75s  polar_r64_lr0.00034421092489173765_e5_svamp_qwen3-1.7b-base_s11_f00da8c56e
+tune svamp Phase LoRA Dual 17/25: finished, 0 failed
+tune arc Phase LoRA Dual 17/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 17/25 [1/1] ok    142s  polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s11_afdec18b13
+tune arc Phase LoRA Dual 17/25: finished, 0 failed
+tune svamp Phase LoRA Dual 18/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 18/25 [1/1] ok     75s  polar_r64_lr0.00612264905605995_e5_svamp_qwen3-1.7b-base_s11_a202a5a8ee
+tune svamp Phase LoRA Dual 18/25: finished, 0 failed
+tune arc Phase LoRA Dual 18/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 18/25 [1/1] ok    142s  polar_r64_lr9.119311195589724e-05_e5_arc_qwen3-1.7b-base_s11_2c7f9cfbac
+tune arc Phase LoRA Dual 18/25: finished, 0 failed
+tune svamp Phase LoRA Dual 19/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 19/25 [1/1] ok     22s  polar_r64_lr0.025516944770214545_e5_svamp_qwen3-1.7b-base_s11_d433e42069
+tune svamp Phase LoRA Dual 19/25: finished, 0 failed
+tune arc Phase LoRA Dual 19/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 19/25 [1/1] ok    142s  polar_r64_lr0.0007877810225144964_e5_arc_qwen3-1.7b-base_s11_fa376a057f
+tune arc Phase LoRA Dual 19/25: finished, 0 failed
+tune svamp Phase LoRA Dual 20/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 20/25 [1/1] ok     22s  polar_r64_lr0.017609577047528358_e5_svamp_qwen3-1.7b-base_s11_33548a4d7a
+tune svamp Phase LoRA Dual 20/25: finished, 0 failed
+tune arc Phase LoRA Dual 20/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 20/25 [1/1] ok    142s  polar_r64_lr6.725721763234263e-05_e5_arc_qwen3-1.7b-base_s11_c8e92d0215
+tune arc Phase LoRA Dual 20/25: finished, 0 failed
+tune svamp Phase LoRA Dual 21/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 21/25 [1/1] ok     75s  polar_r64_lr0.001354831569364099_e5_svamp_qwen3-1.7b-base_s11_44be52b580
+tune svamp Phase LoRA Dual 21/25: finished, 0 failed
+tune arc Phase LoRA Dual 21/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 21/25 [1/1] ok    143s  polar_r64_lr0.00034977280836119085_e5_arc_qwen3-1.7b-base_s11_e40a8bbaa4
+tune arc Phase LoRA Dual 21/25: finished, 0 failed
+tune svamp Phase LoRA Dual 22/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 22/25 [1/1] ok     75s  polar_r64_lr0.004285066081710593_e5_svamp_qwen3-1.7b-base_s11_fedb7e6d32
+tune svamp Phase LoRA Dual 22/25: finished, 0 failed
+tune arc Phase LoRA Dual 22/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 22/25 [1/1] ok    142s  polar_r64_lr5.122621048346718e-05_e5_arc_qwen3-1.7b-base_s11_19c3d7a900
+tune arc Phase LoRA Dual 22/25: finished, 0 failed
+tune svamp Phase LoRA Dual 23/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 23/25 [1/1] ok     22s  polar_r64_lr0.029401790163784074_e5_svamp_qwen3-1.7b-base_s11_29c8eb6895
+tune svamp Phase LoRA Dual 23/25: finished, 0 failed
+tune arc Phase LoRA Dual 23/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 23/25 [1/1] ok    142s  polar_r64_lr0.00017547001360737347_e5_arc_qwen3-1.7b-base_s11_833c481b7b
+tune arc Phase LoRA Dual 23/25: finished, 0 failed
+tune svamp Phase LoRA Dual 24/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 24/25 [1/1] ok     74s  polar_r64_lr0.0015220099410750616_e5_svamp_qwen3-1.7b-base_s11_3f01384b4e
+tune svamp Phase LoRA Dual 24/25: finished, 0 failed
+tune arc Phase LoRA Dual 24/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 24/25 [1/1] ok    144s  polar_r64_lr1.9217568043233977e-05_e5_arc_qwen3-1.7b-base_s11_99c89f7de0
+tune arc Phase LoRA Dual 24/25: finished, 0 failed
+tune svamp Phase LoRA Dual 25/25: 1 runs, 0 already done, 1 to run
+  tune svamp Phase LoRA Dual 25/25 [1/1] ok     75s  polar_r64_lr0.018439340076641168_e5_svamp_qwen3-1.7b-base_s11_4ef0571662
+tune svamp Phase LoRA Dual 25/25: finished, 0 failed
+tune arc Phase LoRA Dual 25/25: 1 runs, 0 already done, 1 to run
+  tune arc Phase LoRA Dual 25/25 [1/1] ok    143s  polar_r64_lr1.988565012717832e-05_e5_arc_qwen3-1.7b-base_s11_af9c93fe11
+tune arc Phase LoRA Dual 25/25: finished, 0 failed

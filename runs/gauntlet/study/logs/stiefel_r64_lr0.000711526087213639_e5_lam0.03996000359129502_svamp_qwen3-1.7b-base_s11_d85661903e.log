@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9504.98it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+stiefel: 13074.4K trainable, 600 examples, 3072 tokens/batch, 3-60 rows/step, 70 steps over 5 epochs
+  step    0  ep 0.00  eval 1.7036  (before training)
+  step     7  ep 0.50  eval 0.2284  train 1.8118  6s
+  step    14  ep 1.00  eval 0.1175  train 1.5929  12s
+  step    21  ep 1.50  eval 0.0805  train 1.3942  18s
+  step    28  ep 2.00  eval 0.0704  train 1.2208  26s
+  step    35  ep 2.50  eval 0.0660  train 1.0671  32s
+  step    42  ep 3.00  eval 0.0645  train 0.9343  38s
+  step    49  ep 3.50  eval 0.0613  train 0.8176  43s
+  step    56  ep 4.00  eval 0.0613  train 0.7150  49s
+  step    63  ep 4.50  eval 0.0607  train 0.6260  58s
+  step    70  ep 5.00  eval 0.0607  train 0.5486  64s
+  best eval 0.0607   -> runs/stiefel_r64_lr0.000711526087213639_e5_lam0.03996000359129502_svamp_qwen3-1.7b-base_s11_d85661903e.json
+  weights -> runs/stiefel_r64_lr0.000711526087213639_e5_lam0.03996000359129502_svamp_qwen3-1.7b-base_s11_d85661903e.pt
+  peak VRAM 8.98 GB used, 10.84 GB reserved

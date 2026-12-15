@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8020.44it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/home/vihaa/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-60_l2ibk'}
+  warnings.warn(
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6357.59it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+polar: 12845.1K trainable, 1119 examples, 3072 tokens/batch, 1-83 rows/step, 130 steps over 5 epochs
+  step    0  ep 0.00  eval 1.6525  (before training)
+  step    13  ep 0.50  eval 0.2971  train 1.3318  12s
+  step    26  ep 1.00  eval 0.2527  train 1.0931  23s
+  step    39  ep 1.50  eval 0.2846  train 0.8746  34s
+  step    52  ep 2.00  eval 0.3280  train 0.6976  47s
+  step    65  ep 2.50  eval 0.3668  train 0.5455  59s
+  step    78  ep 3.00  eval 0.4747  train 0.4259  72s
+  step    91  ep 3.50  eval 0.4918  train 0.3298  85s
+  step   104  ep 4.00  eval 0.5014  train 0.2552  98s
+  step   117  ep 4.50  eval 0.5070  train 0.1970  112s
+  step   130  ep 5.00  eval 0.5074  train 0.1516  124s
+  best eval 0.2527   -> runs/polar_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_e4c464cb2e.json
+  weights -> runs/polar_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_e4c464cb2e.pt
+  peak VRAM 8.98 GB used, 10.81 GB reserved

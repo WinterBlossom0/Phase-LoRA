@@ -11,6 +11,7 @@
 - **The phase version beats the original in 25 of 36 head-to-head comparisons** with LoRA, DoRA and PoLAR.
 - **Up to +3.35 chrF++** in translation (Qwen3-0.6B) and **+5.5 points** on SVAMP math (LFM3-1.7B).
 - **Forgets 1.5–3.7× less than LoRA** in 11 of 12 settings: the model stays much closer to the original on ordinary Wikipedia text.
+- **Holds up when every method is tuned:** after a 25-try search each, no rival scores significantly higher, and Phase LoRA forgets significantly less than PoLAR, LoRA+, Riemannian LoRA and PiSSA.
 - **Wider learning-rate range:** Phase LoRA keeps working at learning rates where LoRA breaks (Qwen3-1.7B, ARC-Challenge at 3e-3: 78.1 vs 26.5).
 - **Steadier:** Phase LoRA varies less between random seeds than LoRA in 10 of 12 settings.
 - **Drop-in:** no extra parameters and no change to what the adapter can express. It also matched LoRA's best accuracy on Hugging Face PEFT's own benchmark and forgot less there too.
@@ -112,6 +113,23 @@ LoRA and Phase LoRA on Qwen3-1.7B at six learning rates, 5 new seeds each. Test 
 - A badly chosen learning rate costs Phase LoRA 5.1 points less than LoRA, on average (significant, p = 0.006).
 - At each method's best learning rate, the two score the same.
 
+### Tuned comparison
+
+Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new seeds. Accuracy (%), forgetting on Wikipedia text (lower is better) and MMLU change against the base model (higher is better). **Bold**: best per column (before rounding).
+
+| Adapter | SVAMP | ARC | Forgetting SVAMP | Forgetting ARC | MMLU SVAMP | MMLU ARC |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| LoRA | 78.7 | **82.4** | **+0.007** | +0.008 | **−0.2** | +0.6 |
+| **Phase LoRA** | 78.8 | 82.3 | +0.028 | +0.008 | −0.7 | **+0.9** |
+| DoRA | **80.1** | 82.4 | +0.016 | +0.006 | −0.4 | +0.8 |
+| PoLAR | 78.9 | 80.9 | +0.065 | +0.012 | −1.3 | +0.3 |
+| LoRA+ | 78.7 | 82.3 | +0.085 | +0.022 | −1.4 | +0.6 |
+| Riemannian LoRA | 78.9 | 82.2 | +0.038 | +0.030 | −0.9 | +0.9 |
+| PiSSA | 78.3 | 82.2 | +0.082 | +0.005 | −3.1 | +0.5 |
+| Phase LoRA Dual\* | 77.6 | **82.4** | +0.135 | **+0.003** | −2.2 | +0.9 |
+
+\* Phase LoRA with separate learning rates for magnitudes and angles, added after the SVAMP results. The MMLU columns were added after the Wikipedia results.
+
 ---
 
 ## Use it
@@ -142,6 +160,7 @@ bash scripts/verify_baseline.sh      # retrains one stored LoRA run and compares
 bash scripts/reproduce.sh            # the full experiment, ~43 GPU-hours on one 16 GB GPU
 python scripts/run_lr_study.py --phase all   # the learning-rate study, ~4.5 GPU-hours
 python scripts/lr_study_analysis.py          # its statistics and figure
+python scripts/run_gauntlet.py --phase all   # the tuned comparison; then --phase forgetting, gauntlet_analysis.py, mmlu_0shot.py
 ```
 
 LFM3-1.7B needs a newer transformers than the Qwen3 runs: build `.venv-lfm3` from `requirements-lfm3.txt` (commands at its top); the scripts pick it for the LFM3-1.7B runs.
@@ -199,13 +218,12 @@ The patch adds `PhaseLoraConfig` and `PolarConfig` as regular PEFT methods (with
 | **Learning rate** | chosen per adapter, task and model from {3e-4, 1e-3, 3e-3, 1e-2} by the dev loss of a one-epoch run; LoRA and Phase LoRA picked the same rate in 11 of 12 settings |
 | **Training** | Adam, cosine decay, 5 epochs, best-dev-loss checkpoint, 5 seeds |
 | **Translation decoding** | greedy; a 4-gram may appear at most twice per reply |
-| **PoLAR landing step** | as in the official PoLAR code: clip the gradients, then replace the gradient G of each factor X by (G Xᵀ − X Gᵀ) X + λ X(XᵀX − I); λ chosen with the learning rate |
 | **Forgetting** | WikiText-103 test split (pinned revision, checksum), rows joined with blank lines, non-overlapping 2,048-token windows; mean next-token loss after fine-tuning minus the base model's |
 | **Statistics** | per setup, scores standardized by the seed-to-seed SD; OLS with one effect per setup, HC3 errors, Holm correction; the Phase LoRA-vs-every-method comparison was added after the results |
 
 Data and model revisions are pinned and checked by checksum (`data_manifest.json`, `scripts/prepare_models.py`).
 
-**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3). The learning-rate study covers one model and two tasks; at its lowest rate Phase LoRA trails LoRA on SVAMP (71.8 vs 73.9).
+**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3). The learning-rate study covers one model and two tasks; at its lowest rate Phase LoRA trails LoRA on SVAMP (71.8 vs 73.9). Tuned, LoRA and DoRA forget significantly less than Phase LoRA on WikiText.
 
 ## Repository layout
 
@@ -213,7 +231,7 @@ Data and model revisions are pinned and checked by checksum (`data_manifest.json
 src/phase_lora/       the adapters: polar.py (Phase LoRA, Phase DoRA), stiefel.py (PoLAR, Phase PoLAR)
 scripts/              data and model preparation, training, sweep, scoring, analysis, verify_baseline.sh
 tests/                CPU tests
-runs/                 every run's training record, test scores and log (runs/lr_study/: the learning-rate study)
+runs/                 every run's training record, test scores and log (runs/lr_study/, runs/gauntlet/: the two studies)
 docs/                 the plan of the learning-rate study
 peft_benchmark/       PEFT patch and MetaMathQA results
 ```

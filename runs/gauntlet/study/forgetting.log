@@ -1,0 +1,100 @@
+forgetting: 80 runs
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8037.30it/s]
+base qwen3-1.7b-base: nll 2.2405 (27s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8397.87it/s]
+additive_r64_lr0.013803439566715417_e5_svamp_qwen3-1.7b-base_s12_5afcad332a: nll 2.3200, forgetting +0.0795 (29s)
+additive_r64_lr0.013803439566715417_e5_svamp_qwen3-1.7b-base_s13_24d92e6505: nll 2.3498, forgetting +0.1093 (29s)
+additive_r64_lr0.013803439566715417_e5_svamp_qwen3-1.7b-base_s14_823dc1b007: nll 2.3204, forgetting +0.0800 (29s)
+additive_r64_lr0.013803439566715417_e5_svamp_qwen3-1.7b-base_s15_2d60e9c8a3: nll 2.3079, forgetting +0.0675 (29s)
+additive_r64_lr0.013803439566715417_e5_svamp_qwen3-1.7b-base_s16_d619f8ebc8: nll 2.3281, forgetting +0.0876 (28s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10868.71it/s]
+additive_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s12_5ad7eb3525: nll 2.2469, forgetting +0.0064 (29s)
+additive_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s13_a17fc708a8: nll 2.2473, forgetting +0.0068 (30s)
+additive_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s14_ab7ce357e7: nll 2.2478, forgetting +0.0073 (29s)
+additive_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s15_ce249add3d: nll 2.2436, forgetting +0.0031 (29s)
+additive_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s16_f4724d4213: nll 2.2514, forgetting +0.0109 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6019.88it/s]
+additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s12_c6d92ae23e: nll 2.2480, forgetting +0.0076 (29s)
+additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s13_8b26bb3012: nll 2.2486, forgetting +0.0081 (29s)
+additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s14_24db2d0ace: nll 2.2475, forgetting +0.0070 (29s)
+additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s15_5772e821c9: nll 2.2483, forgetting +0.0078 (29s)
+additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s16_7f77f046c5: nll 2.2490, forgetting +0.0085 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9391.02it/s]
+additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s12_94e023ba44: nll 2.2712, forgetting +0.0307 (29s)
+additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s13_8712962982: nll 2.2742, forgetting +0.0337 (30s)
+additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s14_51cff371da: nll 2.2690, forgetting +0.0285 (30s)
+additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s15_25be5d843e: nll 2.2689, forgetting +0.0284 (30s)
+additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s16_3a01d7b451: nll 2.2678, forgetting +0.0273 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6063.51it/s]
+additive_r64_lr0.0006258223575878433_e5_svamp_qwen3-1.7b-base_s12_dbf3b8da49: nll 2.2735, forgetting +0.0330 (29s)
+additive_r64_lr0.0006258223575878433_e5_svamp_qwen3-1.7b-base_s13_b0dbc8221d: nll 2.2811, forgetting +0.0406 (30s)
+additive_r64_lr0.0006258223575878433_e5_svamp_qwen3-1.7b-base_s14_74fbc022ef: nll 2.2810, forgetting +0.0405 (28s)
+additive_r64_lr0.0006258223575878433_e5_svamp_qwen3-1.7b-base_s15_0ed8651aa1: nll 2.2798, forgetting +0.0393 (29s)
+additive_r64_lr0.0006258223575878433_e5_svamp_qwen3-1.7b-base_s16_f8353953d7: nll 2.2794, forgetting +0.0389 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7309.57it/s]
+additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s12_0114ca2d4d: nll 2.2605, forgetting +0.0200 (29s)
+additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s13_c11135b2aa: nll 2.2646, forgetting +0.0241 (30s)
+additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s14_84509de2f1: nll 2.2617, forgetting +0.0212 (30s)
+additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s15_6551b07013: nll 2.2609, forgetting +0.0204 (30s)
+additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s16_2dde18c6b3: nll 2.2626, forgetting +0.0221 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6446.73it/s]
+dora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s12_cbc69c10cc: nll 2.2566, forgetting +0.0161 (31s)
+dora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s13_e5a2dbcd54: nll 2.2501, forgetting +0.0096 (31s)
+dora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s14_f6baf20dea: nll 2.2552, forgetting +0.0148 (31s)
+dora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s15_66384ff7cb: nll 2.2551, forgetting +0.0147 (30s)
+dora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s16_d8c46a4122: nll 2.2649, forgetting +0.0244 (31s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7657.45it/s]
+dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s12_2f539d705a: nll 2.2472, forgetting +0.0067 (31s)
+dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s13_179d34eb16: nll 2.2474, forgetting +0.0069 (32s)
+dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s14_229c76551c: nll 2.2463, forgetting +0.0058 (32s)
+dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s15_1d3aebe894: nll 2.2468, forgetting +0.0063 (32s)
+dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s16_50558311c2: nll 2.2459, forgetting +0.0054 (32s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8893.41it/s]
+pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s12_95c9087061: nll 2.3203, forgetting +0.0798 (30s)
+pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s13_7aa99c8fa9: nll 2.3090, forgetting +0.0685 (29s)
+pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s14_41eca1aa8e: nll 2.3355, forgetting +0.0950 (30s)
+pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s15_aa051b5daa: nll 2.3258, forgetting +0.0853 (30s)
+pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s16_a4167528c7: nll 2.3228, forgetting +0.0823 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8797.85it/s]
+pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s12_f64c3e42c4: nll 2.2446, forgetting +0.0042 (30s)
+pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s13_31ca3c5843: nll 2.2458, forgetting +0.0054 (29s)
+pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s14_3757e2ae31: nll 2.2471, forgetting +0.0066 (30s)
+pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s15_d537040dab: nll 2.2437, forgetting +0.0033 (29s)
+pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s16_e79bb5d653: nll 2.2473, forgetting +0.0068 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8147.85it/s]
+polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s12_873233e7ea: nll 2.2603, forgetting +0.0198 (30s)
+polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s13_d0b5f2866f: nll 2.2717, forgetting +0.0313 (31s)
+polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s14_41a0bfb576: nll 2.2692, forgetting +0.0287 (30s)
+polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s15_d45590f37c: nll 2.2676, forgetting +0.0272 (30s)
+polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s16_6b14449c61: nll 2.2717, forgetting +0.0312 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6927.97it/s]
+polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s12_cbfe8ad56c: nll 2.3726, forgetting +0.1321 (30s)
+polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s13_28b1b66e1c: nll 2.3655, forgetting +0.1250 (30s)
+polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s14_cad46768a2: nll 2.4049, forgetting +0.1644 (29s)
+polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s15_e170dffa93: nll 2.3605, forgetting +0.1200 (30s)
+polar_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s16_3bca92445d: nll 2.3718, forgetting +0.1313 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6775.97it/s]
+polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s12_64ef3629ba: nll 2.2486, forgetting +0.0081 (30s)
+polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s13_3212c79ccb: nll 2.2488, forgetting +0.0083 (30s)
+polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s14_25ccdbb22d: nll 2.2475, forgetting +0.0070 (30s)
+polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s15_8abe3041ea: nll 2.2497, forgetting +0.0092 (30s)
+polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s16_a117912023: nll 2.2474, forgetting +0.0069 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8739.31it/s]
+polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s12_89cd8c4a1d: nll 2.2429, forgetting +0.0024 (30s)
+polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s13_3d94634079: nll 2.2441, forgetting +0.0036 (30s)
+polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s14_18a236c1a0: nll 2.2423, forgetting +0.0018 (30s)
+polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s15_5c1c2391ba: nll 2.2432, forgetting +0.0027 (30s)
+polar_r64_lr9.405977454263457e-05_e5_arc_qwen3-1.7b-base_s16_4532a949a2: nll 2.2458, forgetting +0.0054 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7284.92it/s]
+stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s12_389ac56139: nll 2.2498, forgetting +0.0093 (29s)
+stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s13_dc90dc82c8: nll 2.2539, forgetting +0.0134 (29s)
+stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s14_3fbfee6612: nll 2.2543, forgetting +0.0138 (29s)
+stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s15_016d232e45: nll 2.2554, forgetting +0.0149 (29s)
+stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s16_334265bc46: nll 2.2490, forgetting +0.0085 (29s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6632.73it/s]
+stiefel_r64_lr0.0010567161817459031_e5_lam0.0012554084224168504_svamp_qwen3-1.7b-base_s12_de077d2e3e: nll 2.3160, forgetting +0.0755 (29s)
+stiefel_r64_lr0.0010567161817459031_e5_lam0.0012554084224168504_svamp_qwen3-1.7b-base_s13_f8047c83df: nll 2.3074, forgetting +0.0669 (30s)
+stiefel_r64_lr0.0010567161817459031_e5_lam0.0012554084224168504_svamp_qwen3-1.7b-base_s14_85d3948fb8: nll 2.3079, forgetting +0.0674 (29s)
+stiefel_r64_lr0.0010567161817459031_e5_lam0.0012554084224168504_svamp_qwen3-1.7b-base_s15_598e421031: nll 2.3037, forgetting +0.0632 (28s)
+stiefel_r64_lr0.0010567161817459031_e5_lam0.0012554084224168504_svamp_qwen3-1.7b-base_s16_a8007a85bb: nll 2.2939, forgetting +0.0535 (29s)
