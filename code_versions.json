@@ -32,7 +32,7 @@
         "stiefel",
         "phase_stiefel"
       ],
-      "reason": "Later code changes a comment, a self-check in stiefel.py, and the clip coefficient that make_optimizer passes to the landing modules: it now uses the formula of clip_grad_norm_ (0, not NaN, for an infinite gradient norm). For a finite norm every kind runs the same arithmetic. No run of this version had an infinite norm: in Phase PoLAR it made every gradient NaN, and no run diverged; PoLAR and the other kinds do not use the coefficient."
+      "reason": "Later code changes a comment, a self-check in stiefel.py, and the clip coefficient that make_optimizer passes to the landing modules: it now uses the formula of clip_grad_norm_ (0, not NaN, for an infinite gradient norm). For a finite norm the formula is the same, but the coefficient is now computed in float32 instead of Python float64, so Phase PoLAR runs of this version repeat only approximately with later code (one rerun on 2026-12-13: best dev loss 0.0714 against the stored 0.0689). The runs remain valid runs of the method. No run of this version had an infinite norm: in Phase PoLAR it made every gradient NaN, and no run diverged; PoLAR and the other kinds do not use the coefficient."
     },
     "9dba266312e9": {
       "kinds": [
@@ -55,6 +55,28 @@
         "phase_stiefel"
       ],
       "reason": "Later code also saves the weights where training ended (final_weights) and removes them with the other leftovers of an unfinished attempt; every kind runs the same training statements."
+    },
+    "2c2b98d4a1ce": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "phase_dora",
+        "stiefel",
+        "phase_stiefel"
+      ],
+      "reason": "Later code adds the tuning study's options (decay, lr-ratio, precond, prune-epoch) and the pissa kind; all are off by default and left out of the run tag, and with them unset every kind runs the same statements. Checked on the GPU on 2026-12-13 for one stored run of each kind: the retrained run had the same dev losses and weights (Phase PoLAR compared with this version's own rerun). Other runs were not checked."
+    },
+    "b30f1ce54f9e": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "stiefel",
+        "pissa"
+      ],
+      "study": true,
+      "reason": "Later code adds Phase LoRA Dual (--angle-lr, polar kind only), off by default and left out of the run tag; with it unset every kind runs the same statements. Checked on the GPU on 2026-12-14 for one stored SVAMP tuning try of each study method (LoRA, LoRA+, Riemannian LoRA, Phase LoRA, DoRA, PoLAR, PiSSA): the retrained try had the same dev losses, best-dev weights and last-step weights. Other runs were not checked."
     }
   },
   "score": {
@@ -134,6 +156,34 @@
         "loss"
       ],
       "reason": "Later code adds a --final option that scores the final weights into runs/test_final/, and the training code above; scoring of the best weights runs the same statements."
+    },
+    "7978cc205a99": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code changes only the training code above (the tuning study's options, off by default, and the pissa kind); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
+    },
+    "e19fe181577e": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code changes only the training code (Phase LoRA Dual's option, off by default); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
     }
   }
 }

@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==9.1.1"]
+dev = ["pytest==9.1.1", "optuna==5.1.0"]   # optuna: the tuning study
 
 # torch 2.13.0 with CUDA 13.0, as the runs used
 [tool.uv.sources]

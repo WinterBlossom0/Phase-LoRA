@@ -1,6 +1,7 @@
 """Data prep and adapter attachment, shared by the training and benchmark scripts."""
 
 import json
+import math
 from functools import partial
 
 import torch
@@ -135,14 +136,83 @@ def landing_modules(model):
     return [module for module in model.modules() if isinstance(module, (PolarStiefel, PhaseStiefel))]
 
 
-def make_optimizer(params, lr, clip, landing=()):
+# The parameters that set the size of the update; weight decay pulls them, and so the update, toward zero. Not
+# decayed: Phase angles (decay would turn them toward 0, not shrink anything), DoRA magnitudes (they start at the
+# pretrained row norms), PoLAR's Stiefel factors (decay would fight the landing step).
+DECAYED = ("lora_A", "lora_B", "rho_a", "rho_b", "theta")
+
+
+def decayed(name):
+    """Whether weight decay applies to the parameter of this name (see DECAYED)."""
+    return any(part in DECAYED for part in name.split("."))
+
+
+def cosine_sum(steps):
+    """Sum over the steps of the cosine schedule's factor (1 + cos(pi t / steps)) / 2, t = 0 .. steps - 1."""
+    return sum((1 + math.cos(math.pi * t / steps)) / 2 for t in range(steps))
+
+
+@torch.no_grad()
+def riemannian_precondition(pairs, damping):
+    """Riemannian preconditioned LoRA (Zhang and Pilanci, ICML 2024), as PEFT implements it
+    (peft/optimizers/riemannian.py, Apache-2.0): for each (lora_A, lora_B) pair, g_A <- (B^T B + d I)^-1 g_A and
+    g_B <- g_B (A A^T + d I)^-1, in float32 from the factors before the update; pinv as PEFT does."""
+    for a, b in pairs:
+        dtype = torch.promote_types(a.dtype, torch.float32)
+        fa, fb = a.detach().to(dtype), b.detach().to(dtype)
+        eye = torch.eye(fa.shape[0], device=fa.device, dtype=dtype)
+        if a.grad is not None:
+            a.grad.copy_((torch.linalg.pinv(fb.T @ fb + damping * eye) @ a.grad.to(dtype)).to(a.grad.dtype))
+        if b.grad is not None:
+            b.grad.copy_((b.grad.to(dtype) @ torch.linalg.pinv(fa @ fa.T + damping * eye)).to(b.grad.dtype))
+
+
+def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), schedule_sum=None, fast=(),
+                   lr_ratio=None, precond_pairs=(), precond=None, angles=(), angle_lr=None):
     """Adam with gradient-norm clipping before each step, the same for every arm; then, for PoLAR and Phase
     PoLAR, the landing field of the clipped gradients, the order of the official PoLAR code.
 
-    No weight decay, a choice of the owner: decay would also pull the phase angles toward 0, which the real
-    arms do not get. At zero decay AdamW and Adam make the same update.
+    The main experiment uses no weight decay, a choice of the owner: decay would also pull the phase angles
+    toward 0, which the real arms do not get. At zero decay AdamW and Adam make the same update.
+
+    The tuning study adds two options; with both unset, this is the optimizer of the main experiment, statement
+    for statement.
+    decay: AdamW's decoupled decay on decay_params, given as the total shrink D over the run: each group's
+    weight decay is D / (its learning rate x schedule_sum), so every parameter shrinks by about exp(-D) over the
+    run whatever its learning rate (the form of the AdamW paper, where decay follows the schedule only).
+    fast and lr_ratio: LoRA+. lr is the rate of the parameters in fast (LoRA's B factors, the zero-initialised
+    side, as the rate of every other method); the other parameters train at lr / lr_ratio.
+    precond_pairs and precond: Riemannian preconditioned LoRA; the clipped gradients of each (A, B) pair are
+    preconditioned with damping precond before Adam's moments see them (riemannian_precondition).
+    angles and angle_lr: Phase LoRA Dual; the phase angles in angles train at angle_lr, the other
+    parameters (the lengths) at lr.
     """
-    opt = torch.optim.Adam(params, lr=lr, weight_decay=0.0)
+    if precond is not None and not precond_pairs:
+        raise ValueError("precond needs precond_pairs")
+    if angle_lr is not None and lr_ratio is not None:
+        raise ValueError("angle_lr and lr_ratio cannot be combined")
+    if decay is None and lr_ratio is None and angle_lr is None:
+        opt = torch.optim.Adam(params, lr=lr, weight_decay=0.0)
+    else:
+        fast_ids, decay_ids = {id(q) for q in fast}, {id(q) for q in decay_params}
+        angle_ids = {id(q) for q in angles}
+        if angle_lr is not None and (not angle_ids or not angle_ids <= {id(q) for q in params}):
+            raise ValueError("angle_lr needs angles, a non-empty subset of params")
+        if lr_ratio is not None and (not fast_ids or not fast_ids <= {id(q) for q in params}):
+            raise ValueError("lr_ratio needs fast, a non-empty subset of params")
+        if decay is not None and (not decay_ids or not decay_ids <= {id(q) for q in params} or not schedule_sum):
+            raise ValueError("decay needs decay_params, a non-empty subset of params, and schedule_sum")
+        groups = {}
+        for q in params:
+            if angle_lr is not None:
+                rate = angle_lr if id(q) in angle_ids else lr
+            else:
+                rate = lr if lr_ratio is None or id(q) in fast_ids else lr / lr_ratio
+            shrink = decay is not None and id(q) in decay_ids
+            groups.setdefault((rate, shrink), []).append(q)
+        groups = [{"params": qs, "lr": rate, "weight_decay": decay / (rate * schedule_sum) if shrink else 0.0}
+                  for (rate, shrink), qs in groups.items()]
+        opt = torch.optim.AdamW(groups, lr=lr) if decay is not None else torch.optim.Adam(groups, lr=lr)
 
     def clip_hook(*_):                                 # must return None
         total = torch.nn.utils.clip_grad_norm_(params, clip)
@@ -150,6 +220,8 @@ def make_optimizer(params, lr, clip, landing=()):
         clip_coef = torch.clamp(clip / (total + 1e-6), max=1.0).item()
         for module in landing:
             module.apply_landing(clip_coef)
+        if precond is not None:
+            riemannian_precondition(precond_pairs, precond)
 
     opt.register_step_pre_hook(clip_hook)
     return opt
@@ -158,10 +230,13 @@ def make_optimizer(params, lr, clip, landing=()):
 def attach(model, kind, r, alpha, lam=None):
     """LoRA and DoRA are PEFT's own implementations. The other kinds replace q_proj and v_proj with the
     modules of this package, since PEFT has no polar or Stiefel factors."""
-    if kind in ("additive", "dora"):
+    if kind in ("additive", "dora", "pissa"):
+        # PiSSA (Meng et al., NeurIPS 2024): PEFT's exact-SVD start; it rewrites the base weights to the residual,
+        # the same way at every build, so scoring rebuilds the run's model
+        init = "pissa" if kind == "pissa" else True
         return get_peft_model(model, LoraConfig(
             r=r, lora_alpha=alpha, lora_dropout=0.0, bias="none", use_dora=kind == "dora",
-            target_modules=list(TARGETS), task_type="CAUSAL_LM"))
+            init_lora_weights=init, target_modules=list(TARGETS), task_type="CAUSAL_LM"))
     for block in model.model.layers:
         # LFM3 convolution layers have no attention, so no q_proj or v_proj; every Qwen3 layer has attention
         if not hasattr(block, "self_attn"):

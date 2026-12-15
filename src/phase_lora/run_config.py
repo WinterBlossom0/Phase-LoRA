@@ -31,7 +31,7 @@ def train_version_ok(version, kind):
     return version == code_version(TRAIN_CODE) or kind in LEGACY_VERSIONS["train"].get(version, {}).get("kinds", [])
 
 
-KINDS = ["additive", "polar", "dora", "phase_dora", "stiefel", "phase_stiefel"]
+KINDS = ["additive", "polar", "dora", "phase_dora", "stiefel", "phase_stiefel", "pissa"]
 LAM_KINDS = ("stiefel", "phase_stiefel")
 
 
@@ -59,6 +59,22 @@ def parser():
                    help="stop after this many evals with no new best (0 disables)")
     p.add_argument("--lam", type=float, default=None,
                    help="PoLAR landing penalty; required for stiefel kinds, meaningless for the rest")
+    # Options added for the tuning study (scripts/run_gauntlet.py). Unset, a run is exactly a run of the main
+    # experiment, and its file name stays the same (see run_tag).
+    p.add_argument("--decay", type=float, default=None,
+                   help="AdamW decay as the total shrink over the run, D = weight decay x sum of the learning "
+                        "rates of all steps, on the parameters that set the update's size; unset: Adam, no decay")
+    p.add_argument("--lr-ratio", type=float, default=None,
+                   help="LoRA+ (additive kind only): --lr is the rate of LoRA's B factor, A trains at --lr / ratio")
+    p.add_argument("--precond", type=float, default=None,
+                   help="Riemannian preconditioned LoRA (additive kind only): the damping delta of the r x r "
+                        "preconditioners (B^T B + delta I)^-1 and (A A^T + delta I)^-1")
+    p.add_argument("--angle-lr", type=float, default=None,
+                   help="Phase LoRA Dual (polar kind only): the phase angles train at this rate, "
+                        "the lengths at --lr")
+    p.add_argument("--prune-epoch", type=int, default=None,
+                   help="stop at the first dev eval at or after this epoch if the dev loss has not yet "
+                        "improved on the untrained model's")
     return p
 
 
@@ -67,13 +83,24 @@ def parse(argv=None):
     args = p.parse_args(argv)
     if args.kind in LAM_KINDS and args.lam is None:
         p.error(f"--lam is required for --kind {args.kind}")
+    if args.lr_ratio is not None and args.kind != "additive":
+        p.error("--lr-ratio (LoRA+) needs --kind additive")
+    if args.precond is not None and (args.kind != "additive" or args.lr_ratio is not None):
+        p.error("--precond (Riemannian preconditioned LoRA) needs --kind additive and no --lr-ratio")
+    if args.angle_lr is not None and args.kind != "polar":
+        p.error("--angle-lr (Phase LoRA Dual) needs --kind polar")
     return args
+
+
+# Added after the main experiment: left out of the hash while unset, so older runs keep their file names.
+OPTIONAL = ("decay", "lr_ratio", "precond", "prune_epoch", "angle_lr")
 
 
 def run_tag(settings):
     """File stem for one run: readable fields, then a hash of every setting, so two
     runs that differ in any setting can never share, and overwrite, one file."""
     lam = f"_lam{settings['lam']}" if settings["kind"] in LAM_KINDS else ""
-    digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:10]
+    hashed = {key: value for key, value in settings.items() if not (key in OPTIONAL and value is None)}
+    digest = hashlib.sha256(json.dumps(hashed, sort_keys=True).encode()).hexdigest()[:10]
     return (f"{settings['kind']}_r{settings['rank']}_lr{settings['lr']}_e{settings['epochs']}{lam}"
             f"_{settings['dataset']}_{settings['model']}_s{settings['seed']}_{digest}")

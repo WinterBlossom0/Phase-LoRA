@@ -27,8 +27,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from phase_lora import MODEL_DIR, RUNS_DIR
 from phase_lora.run_config import TRAIN_CODE, code_version, parse, run_tag
-from phase_lora.train_utils import (EVAL_SPLIT, attach, build_data, collate, landing_modules, make_optimizer,
-                                   token_batches)
+from phase_lora.train_utils import (EVAL_SPLIT, attach, build_data, collate, cosine_sum, decayed, landing_modules,
+                                   make_optimizer, token_batches)
 
 
 @torch.no_grad()
@@ -100,7 +100,19 @@ def main():
     model(input_ids=ids, attention_mask=att, labels=lab).loss.backward()
     for q in params:
         q.grad = None
-    opt = make_optimizer(params, a.lr, a.clip, landing=landing_modules(model))
+    # tuning study only: LoRA+ (PEFT's B factors, the zero-initialised side, set the rate) and weight decay
+    fast = [q for name, q in model.named_parameters() if q.requires_grad and "lora_B" in name] if a.lr_ratio else ()
+    shrunk = [q for name, q in model.named_parameters() if q.requires_grad and decayed(name)] if a.decay else ()
+    named = dict(model.named_parameters())
+    pairs = [(q, named[name.replace(".lora_A.", ".lora_B.")]) for name, q in named.items()
+             if ".lora_A." in name and q.requires_grad] if a.precond is not None else ()
+    # Phase LoRA Dual: the phase angles phi_a and phi_b get their own rate
+    angles = [q for name, q in named.items()
+              if q.requires_grad and name.rsplit(".", 1)[-1] in ("phi_a", "phi_b")] if a.angle_lr is not None else ()
+    opt = make_optimizer(params, a.lr, a.clip, landing=landing_modules(model), decay=a.decay,
+                         decay_params=shrunk, schedule_sum=cosine_sum(steps) if a.decay else None,
+                         fast=fast, lr_ratio=a.lr_ratio, precond_pairs=pairs, precond=a.precond,
+                         angles=angles, angle_lr=a.angle_lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     print(f"{a.kind}: {sum(q.numel() for q in params)/1e3:.1f}K trainable, "
           f"{len(tr)} examples, {a.max_tokens} tokens/batch, "
@@ -123,7 +135,7 @@ def main():
     print(f"  step    0  ep 0.00  eval {base_loss:.4f}  (before training)")
 
     hist, t0, run, eval_seconds = [(0, base_loss)], time.time(), 0.0, []
-    best, bad, stopped, diverged = base_loss, 0, None, None
+    best, bad, stopped, diverged, pruned = base_loss, 0, None, None, None
     schedule = [(ep, i, batch) for ep, epoch in enumerate(plan) for i, batch in enumerate(epoch)]
     for s, (ep, i, batch) in enumerate(schedule):
         ids, lab, att = (t.cuda() for t in collate([tr[j] for j in batch], pad))
@@ -151,6 +163,11 @@ def main():
                     stopped = s + 1
                     print(f"  early stop at {stopped}: no new best in {a.patience} evals")
                     break
+            # --prune-epoch (tuning study): a run still at the untrained dev loss after that epoch stops here
+            if a.prune_epoch and best == base_loss and ep + (i + 1) / len(plan[ep]) >= a.prune_epoch:
+                stopped = pruned = s + 1
+                print(f"  pruned at {pruned}: no improvement on the untrained dev loss by epoch {a.prune_epoch}")
+                break
 
     # wall seconds; train excludes evals and checkpoint saves; loss.item() syncs the GPU every step
     train_seconds = time.time() - t0 - sum(eval_seconds) - sum(save_seconds)
@@ -161,7 +178,7 @@ def main():
     final_weights = {k: v.detach().cpu() for k, v in model.named_parameters() if v.requires_grad}
     write_atomic(final, lambda path: torch.save(final_weights, path))
     result = {"args": settings, "tag": tag, "code_version": version, "hist": hist,
-              "best_eval": best, "stopped_at": stopped, "diverged_at": diverged,
+              "best_eval": best, "stopped_at": stopped, "diverged_at": diverged, "pruned_at": pruned,
               "weights": ckpt.name if ckpt.exists() else None, "final_weights": final.name,
               "rows_per_step": rows_per_step,
               "train_seconds": train_seconds, "eval_seconds": eval_seconds, "save_seconds": save_seconds,

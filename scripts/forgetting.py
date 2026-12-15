@@ -107,7 +107,7 @@ def swap_in(model, result):
 
 
 def group_runs(paths):
-    """(model, kind, rank) -> run results, so one base load serves every run of an adapter kind."""
+    """(model, kind, rank, alpha) -> run results, so one base load serves every run of one adapter build."""
     groups = defaultdict(list)
     for path in paths:
         result = json.loads(Path(path).read_text())
@@ -116,10 +116,7 @@ def group_runs(paths):
         if result["weights"] is None:
             sys.exit(f"{result['tag']}: no saved weights")
         args = result["args"]
-        groups[(args["model"], args["kind"], args["rank"])].append(result)
-    for key, results in groups.items():
-        if len({result["args"]["alpha"] for result in results}) != 1:
-            sys.exit(f"{key}: runs of one adapter kind differ in alpha, so one adapter build cannot serve them all")
+        groups[(args["model"], args["kind"], args["rank"], args["alpha"])].append(result)
     return groups
 
 
@@ -152,7 +149,7 @@ def measure(paths, batch_size):
             write_atomic(base_path, record(f"base_{model_name}", {"model": model_name}, base_nll, tokens,
                                           n_text_tokens, None))
             print(f"base {model_name}: nll {base_nll:.4f} ({time.time() - started:.0f}s)", flush=True)
-        for (name, kind, rank), results in sorted(groups.items()):
+        for (name, kind, rank, alpha), results in sorted(groups.items()):
             if name != model_name:
                 continue
             todo = [result for result in results if not (OUT_DIR / f"{result['tag']}.json").exists()]
@@ -160,7 +157,7 @@ def measure(paths, batch_size):
                 continue
             first = todo[0]["args"]
             # lam only shapes training (the landing step); the forward pass does not read it
-            model = attach(fresh_base(model_name), kind, rank, first["alpha"], lam=first["lam"])
+            model = attach(fresh_base(model_name), kind, rank, alpha, lam=first["lam"])
             for result in todo:
                 started = time.time()
                 nll, tokens = mean_nll(swap_in(model, result), windows, batch_size)
@@ -173,16 +170,16 @@ def measure(paths, batch_size):
 
 
 def check(paths, batch_size, limit):
-    """For each adapter kind: swap two runs into one model; the second must score exactly as a fresh load_run."""
+    """For each adapter build: swap two runs into one model; the second must score exactly as a fresh load_run."""
     groups = group_runs(paths)
     failures = 0
-    for (model_name, kind, rank), results in sorted(groups.items()):
+    for (model_name, kind, rank, alpha), results in sorted(groups.items()):
         if len(results) < 2:
             continue
         first, second = results[0], results[1]
         tok = AutoTokenizer.from_pretrained(MODEL_DIR / model_name, trust_remote_code=True)
         windows, _ = wikitext_windows(tok)
-        model = attach(fresh_base(model_name), kind, rank, first["args"]["alpha"], lam=first["args"]["lam"])
+        model = attach(fresh_base(model_name), kind, rank, alpha, lam=first["args"]["lam"])
         swap_in(model, first)
         mean_nll(model, windows, batch_size, limit)
         swapped, _ = mean_nll(swap_in(model, second), windows, batch_size, limit)
@@ -193,10 +190,10 @@ def check(paths, batch_size, limit):
         torch.cuda.empty_cache()
         same = swapped == fresh
         failures += not same
-        print(f"{model_name} {kind} r{rank}: swapped {swapped:.10f} fresh {fresh:.10f} {'EQUAL' if same else 'DIFFERENT'}",
+        print(f"{model_name} {kind} r{rank} alpha {alpha:.4g}: swapped {swapped:.10f} fresh {fresh:.10f} {'EQUAL' if same else 'DIFFERENT'}",
               flush=True)
     if failures:
-        sys.exit(f"{failures} adapter kinds differ between swap and fresh load")
+        sys.exit(f"{failures} adapter builds differ between swap and fresh load")
 
 
 def main():

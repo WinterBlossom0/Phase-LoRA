@@ -11,7 +11,6 @@ setting of the main experiment (scripts/run_sweep.py). Results go to runs/lr_stu
 """
 
 import argparse
-import json
 import os
 import signal
 import subprocess
