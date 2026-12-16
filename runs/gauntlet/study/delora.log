@@ -1,0 +1,247 @@
+tune svamp DeLoRA 1/1: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 1/1 [1/1] ok     74s  delora_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_7a2e3fb7f6
+tune svamp DeLoRA 1/1: finished, 0 failed
+tune arc DeLoRA 1/1: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 1/1 [1/1] ok    136s  delora_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_c3752cdf99
+tune arc DeLoRA 1/1: finished, 0 failed
+tune svamp DeLoRA 2/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 2/25 [1/1] ok     21s  delora_r64_lr1.1644223751767869e-05_e5_svamp_qwen3-1.7b-base_s11_1389132971
+tune svamp DeLoRA 2/25: finished, 0 failed
+tune arc DeLoRA 2/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 2/25 [1/1] ok     35s  delora_r64_lr1.1644223751767869e-05_e5_arc_qwen3-1.7b-base_s11_4d09e13202
+tune arc DeLoRA 2/25: finished, 0 failed
+tune svamp DeLoRA 3/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 3/25 [1/1] ok     21s  delora_r64_lr0.0026701957668594603_e5_svamp_qwen3-1.7b-base_s11_479c782418
+tune svamp DeLoRA 3/25: finished, 0 failed
+tune arc DeLoRA 3/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 3/25 [1/1] ok    137s  delora_r64_lr0.0026701957668594603_e5_arc_qwen3-1.7b-base_s11_6cacd8fb40
+tune arc DeLoRA 3/25: finished, 0 failed
+tune svamp DeLoRA 4/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 4/25 [1/1] ok     23s  delora_r64_lr0.054990756614060846_e5_svamp_qwen3-1.7b-base_s11_aca2f4cab4
+tune svamp DeLoRA 4/25: finished, 0 failed
+tune arc DeLoRA 4/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 4/25 [1/1] ok    138s  delora_r64_lr0.054990756614060846_e5_arc_qwen3-1.7b-base_s11_27d8db405b
+tune arc DeLoRA 4/25: finished, 0 failed
+tune svamp DeLoRA 5/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 5/25 [1/1] ok     73s  delora_r64_lr0.02689162870914673_e5_svamp_qwen3-1.7b-base_s11_9b338ba150
+tune svamp DeLoRA 5/25: finished, 0 failed
+tune arc DeLoRA 5/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 5/25 [1/1] ok    139s  delora_r64_lr0.02689162870914673_e5_arc_qwen3-1.7b-base_s11_4581484f28
+tune arc DeLoRA 5/25: finished, 0 failed
+tune svamp DeLoRA 6/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 6/25 [1/1] ok     23s  delora_r64_lr5.042228030788945e-05_e5_svamp_qwen3-1.7b-base_s11_4a3cbc4668
+tune svamp DeLoRA 6/25: finished, 0 failed
+tune arc DeLoRA 6/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 6/25 [1/1] ok    140s  delora_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s11_de6e0596ce
+tune arc DeLoRA 6/25: finished, 0 failed
+tune svamp DeLoRA 7/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 7/25 [1/1] ok     73s  delora_r64_lr0.0001580693116829212_e5_svamp_qwen3-1.7b-base_s11_36e55dac61
+tune svamp DeLoRA 7/25: finished, 0 failed
+tune arc DeLoRA 7/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 7/25 [1/1] ok    139s  delora_r64_lr0.0001580693116829212_e5_arc_qwen3-1.7b-base_s11_8f4ef25d96
+tune arc DeLoRA 7/25: finished, 0 failed
+tune svamp DeLoRA 8/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 8/25 [1/1] ok     23s  delora_r64_lr3.1414713692677135e-05_e5_svamp_qwen3-1.7b-base_s11_682db382ad
+tune svamp DeLoRA 8/25: finished, 0 failed
+tune arc DeLoRA 8/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 8/25 [1/1] ok    139s  delora_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s11_fcbae9f62a
+tune arc DeLoRA 8/25: finished, 0 failed
+tune svamp DeLoRA 9/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 9/25 [1/1] ok     74s  delora_r64_lr0.0028942793492824363_e5_svamp_qwen3-1.7b-base_s11_7cf89ddd82
+tune svamp DeLoRA 9/25: finished, 0 failed
+tune arc DeLoRA 9/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 9/25 [1/1] ok    140s  delora_r64_lr0.0028942793492824363_e5_arc_qwen3-1.7b-base_s11_ac2c0cde7a
+tune arc DeLoRA 9/25: finished, 0 failed
+tune svamp DeLoRA 10/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 10/25 [1/1] ok     24s  delora_r64_lr0.08381878382308902_e5_svamp_qwen3-1.7b-base_s11_bf59a864c0
+tune svamp DeLoRA 10/25: finished, 0 failed
+tune arc DeLoRA 10/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 10/25 [1/1] ok    141s  delora_r64_lr0.08381878382308902_e5_arc_qwen3-1.7b-base_s11_701730feb1
+tune arc DeLoRA 10/25: finished, 0 failed
+tune svamp DeLoRA 11/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 11/25 [1/1] ok     23s  delora_r64_lr0.005539424963380894_e5_svamp_qwen3-1.7b-base_s11_47ce515b74
+tune svamp DeLoRA 11/25: finished, 0 failed
+tune arc DeLoRA 11/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 11/25 [1/1] ok     37s  delora_r64_lr0.002258639476353685_e5_arc_qwen3-1.7b-base_s11_07e4fa70e4
+tune arc DeLoRA 11/25: finished, 0 failed
+tune svamp DeLoRA 12/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 12/25 [1/1] ok     72s  delora_r64_lr0.0002154420354303057_e5_svamp_qwen3-1.7b-base_s11_77811268b0
+tune svamp DeLoRA 12/25: finished, 0 failed
+tune arc DeLoRA 12/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 12/25 [1/1] ok    140s  delora_r64_lr0.017070235020108487_e5_arc_qwen3-1.7b-base_s11_73c2af88ea
+tune arc DeLoRA 12/25: finished, 0 failed
+tune svamp DeLoRA 13/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 13/25 [1/1] ok     74s  delora_r64_lr0.0002450671739579608_e5_svamp_qwen3-1.7b-base_s11_a9a17c5268
+tune svamp DeLoRA 13/25: finished, 0 failed
+tune arc DeLoRA 13/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 13/25 [1/1] ok    141s  delora_r64_lr1.3623671219858356e-05_e5_arc_qwen3-1.7b-base_s11_f1a5421d83
+tune arc DeLoRA 13/25: finished, 0 failed
+tune svamp DeLoRA 14/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 14/25 [1/1] ok     74s  delora_r64_lr0.00023800729638839295_e5_svamp_qwen3-1.7b-base_s11_3401876629
+tune svamp DeLoRA 14/25: finished, 0 failed
+tune arc DeLoRA 14/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 14/25 [1/1] ok    142s  delora_r64_lr1.7786975778767868e-05_e5_arc_qwen3-1.7b-base_s11_98a15e1ab5
+tune arc DeLoRA 14/25: finished, 0 failed
+tune svamp DeLoRA 15/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 15/25 [1/1] ok     74s  delora_r64_lr0.00022393734290058012_e5_svamp_qwen3-1.7b-base_s11_84874c0dda
+tune svamp DeLoRA 15/25: finished, 0 failed
+tune arc DeLoRA 15/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 15/25 [1/1] ok    141s  delora_r64_lr1.6959809520177367e-05_e5_arc_qwen3-1.7b-base_s11_3e148cca34
+tune arc DeLoRA 15/25: finished, 0 failed
+tune svamp DeLoRA 16/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 16/25 [1/1] ok     74s  delora_r64_lr0.00014674324949153167_e5_svamp_qwen3-1.7b-base_s11_813523ac52
+tune svamp DeLoRA 16/25: finished, 0 failed
+tune arc DeLoRA 16/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 16/25 [1/1] ok    142s  delora_r64_lr0.000316662059915979_e5_arc_qwen3-1.7b-base_s11_3855d8b380
+tune arc DeLoRA 16/25: finished, 0 failed
+tune svamp DeLoRA 17/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 17/25 [1/1] ok     73s  delora_r64_lr0.0018695448752134387_e5_svamp_qwen3-1.7b-base_s11_6770289239
+tune svamp DeLoRA 17/25: finished, 0 failed
+tune arc DeLoRA 17/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 17/25 [1/1] ok    140s  delora_r64_lr3.505766028101501e-05_e5_arc_qwen3-1.7b-base_s11_b0708d1679
+tune arc DeLoRA 17/25: finished, 0 failed
+tune svamp DeLoRA 18/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 18/25 [1/1] ok     74s  delora_r64_lr0.00023314577084739213_e5_svamp_qwen3-1.7b-base_s11_eccdc0f505
+tune svamp DeLoRA 18/25: finished, 0 failed
+tune arc DeLoRA 18/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 18/25 [1/1] ok    141s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s11_29adbbf409
+tune arc DeLoRA 18/25: finished, 0 failed
+tune svamp DeLoRA 19/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 19/25 [1/1] ok     23s  delora_r64_lr4.8782197465840556e-05_e5_svamp_qwen3-1.7b-base_s11_fd28cf6b7d
+tune svamp DeLoRA 19/25: finished, 0 failed
+tune arc DeLoRA 19/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 19/25 [1/1] ok    140s  delora_r64_lr0.0002481472871329719_e5_arc_qwen3-1.7b-base_s11_9458dd861a
+tune arc DeLoRA 19/25: finished, 0 failed
+tune svamp DeLoRA 20/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 20/25 [1/1] ok     74s  delora_r64_lr0.0006284498738083224_e5_svamp_qwen3-1.7b-base_s11_daed06120f
+tune svamp DeLoRA 20/25: finished, 0 failed
+tune arc DeLoRA 20/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 20/25 [1/1] ok    141s  delora_r64_lr1.0646182875733297e-05_e5_arc_qwen3-1.7b-base_s11_fb4a9755ed
+tune arc DeLoRA 20/25: finished, 0 failed
+tune svamp DeLoRA 21/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 21/25 [1/1] ok     75s  delora_r64_lr1.8087105474338957e-05_e5_svamp_qwen3-1.7b-base_s11_9e23d92f38
+tune svamp DeLoRA 21/25: finished, 0 failed
+tune arc DeLoRA 21/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 21/25 [1/1] ok    144s  delora_r64_lr0.00013345315042345067_e5_arc_qwen3-1.7b-base_s11_ca93129df5
+tune arc DeLoRA 21/25: finished, 0 failed
+tune svamp DeLoRA 22/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 22/25 [1/1] ok     73s  delora_r64_lr3.6750761550233416e-05_e5_svamp_qwen3-1.7b-base_s11_6279dbf2e1
+tune svamp DeLoRA 22/25: finished, 0 failed
+tune arc DeLoRA 22/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 22/25 [1/1] ok    140s  delora_r64_lr0.00014663867734081266_e5_arc_qwen3-1.7b-base_s11_6358f8c051
+tune arc DeLoRA 22/25: finished, 0 failed
+tune svamp DeLoRA 23/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 23/25 [1/1] ok     73s  delora_r64_lr2.1692189288169017e-05_e5_svamp_qwen3-1.7b-base_s11_9de5e41378
+tune svamp DeLoRA 23/25: finished, 0 failed
+tune arc DeLoRA 23/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 23/25 [1/1] ok    140s  delora_r64_lr0.0002730744852995583_e5_arc_qwen3-1.7b-base_s11_b09d4056e4
+tune arc DeLoRA 23/25: finished, 0 failed
+tune svamp DeLoRA 24/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 24/25 [1/1] ok     73s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s11_d558e1dd1c
+tune svamp DeLoRA 24/25: finished, 0 failed
+tune arc DeLoRA 24/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 24/25 [1/1] ok    140s  delora_r64_lr2.061984768039142e-05_e5_arc_qwen3-1.7b-base_s11_d4453e98dc
+tune arc DeLoRA 24/25: finished, 0 failed
+tune svamp DeLoRA 25/25: 1 runs, 0 already done, 1 to run
+  tune svamp DeLoRA 25/25 [1/1] ok     73s  delora_r64_lr6.456288079610236e-05_e5_svamp_qwen3-1.7b-base_s11_c800b80528
+tune svamp DeLoRA 25/25: finished, 0 failed
+tune arc DeLoRA 25/25: 1 runs, 0 already done, 1 to run
+  tune arc DeLoRA 25/25 [1/1] ok    139s  delora_r64_lr1.779110829001855e-05_e5_arc_qwen3-1.7b-base_s11_c445bf8c51
+tune arc DeLoRA 25/25: finished, 0 failed
+final: 80 runs, 70 already done, 10 to run
+  final [1/10] ok     74s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s12_da017eafcc
+  final [2/10] ok    141s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s12_dbcf16e626
+  final [3/10] ok     73s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s13_1583ba4db2
+  final [4/10] ok    141s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s13_9ecfa6a7e5
+  final [5/10] ok     73s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s14_e73a6fb87d
+  final [6/10] ok    140s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s14_9e1a4f1150
+  final [7/10] ok     73s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s15_c85a5a9d88
+  final [8/10] ok    140s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s15_68c88595ef
+  final [9/10] ok     74s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s16_673a9fbc46
+  final [10/10] ok    140s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s16_ee4583c514
+final: finished, 0 failed
+score: 80 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6249.38it/s]
+  accuracy  77.33      9s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s12_da017eafcc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4434.27it/s]
+  accuracy  82.59      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s12_dbcf16e626
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4510.43it/s]
+  accuracy  79.33      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s13_1583ba4db2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5031.26it/s]
+  accuracy  82.00      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s13_9ecfa6a7e5
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6603.56it/s]
+  accuracy  76.33      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s14_e73a6fb87d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5745.98it/s]
+  accuracy  83.11      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s14_9e1a4f1150
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4182.12it/s]
+  accuracy  77.00      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s15_c85a5a9d88
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4336.17it/s]
+  accuracy  82.00      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s15_68c88595ef
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5356.40it/s]
+  accuracy  78.67      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s16_673a9fbc46
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4088.49it/s]
+  accuracy  82.68      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s16_ee4583c514
+score (final weights): 80 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9083.34it/s]
+  accuracy  78.00      8s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s12_da017eafcc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5326.14it/s]
+  accuracy  81.23      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s12_dbcf16e626
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5374.91it/s]
+  accuracy  79.33      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s13_1583ba4db2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4418.87it/s]
+  accuracy  81.74      7s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s13_9ecfa6a7e5
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7870.38it/s]
+  accuracy  79.00      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s14_e73a6fb87d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4949.43it/s]
+  accuracy  81.74      7s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s14_9e1a4f1150
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5029.78it/s]
+  accuracy  80.33      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s15_c85a5a9d88
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10457.59it/s]
+  accuracy  81.66      7s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s15_68c88595ef
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4417.64it/s]
+  accuracy  81.00      7s  delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s16_673a9fbc46
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4504.68it/s]
+  accuracy  81.40      8s  delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s16_ee4583c514
+forgetting: 80 runs
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6104.93it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s12_da017eafcc: nll 2.2462, forgetting +0.0057 (28s)
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s12_dbcf16e626: nll 2.2414, forgetting +0.0009 (28s)
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s13_1583ba4db2: nll 2.2482, forgetting +0.0078 (29s)
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s13_9ecfa6a7e5: nll 2.2417, forgetting +0.0013 (29s)
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s14_e73a6fb87d: nll 2.2484, forgetting +0.0079 (29s)
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s14_9e1a4f1150: nll 2.2418, forgetting +0.0013 (29s)
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s15_c85a5a9d88: nll 2.2484, forgetting +0.0079 (30s)
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s15_68c88595ef: nll 2.2412, forgetting +0.0008 (30s)
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s16_673a9fbc46: nll 2.2459, forgetting +0.0054 (30s)
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s16_ee4583c514: nll 2.2417, forgetting +0.0012 (30s)
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6120.07it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3528.39it/s]
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s12_dbcf16e626: MMLU 62.03  load 5s  score 147s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7784.58it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7303.95it/s]
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s13_9ecfa6a7e5: MMLU 61.60  load 2s  score 148s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7857.97it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8066.02it/s]
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s14_9e1a4f1150: MMLU 61.89  load 2s  score 149s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7614.53it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4802.72it/s]
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s15_68c88595ef: MMLU 61.65  load 2s  score 148s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4328.24it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4484.26it/s]
+delora_r64_lr0.00012479193433342426_e5_arc_qwen3-1.7b-base_s16_ee4583c514: MMLU 61.24  load 2s  score 148s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4697.55it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4768.77it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s12_da017eafcc: MMLU 59.23  load 3s  score 148s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5697.21it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6962.51it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s13_1583ba4db2: MMLU 59.82  load 2s  score 147s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5620.76it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 12285.48it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s14_e73a6fb87d: MMLU 59.72  load 2s  score 150s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4160.87it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7098.82it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s15_c85a5a9d88: MMLU 59.70  load 2s  score 149s
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9580.55it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5143.86it/s]
+delora_r64_lr0.00014197668083394758_e5_svamp_qwen3-1.7b-base_s16_673a9fbc46: MMLU 59.32  load 2s  score 148s

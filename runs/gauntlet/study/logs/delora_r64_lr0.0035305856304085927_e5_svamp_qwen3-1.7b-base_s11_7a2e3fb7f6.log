@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  19%|█▊        | 58/310 [00:00<00:00, 545.17it/s]Loading weights:  45%|████▍     | 139/310 [00:00<00:00, 652.63it/s]Loading weights:  66%|██████▌   | 205/310 [00:00<00:00, 596.76it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 901.44it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+delora: 12845.1K trainable, 600 examples, 3072 tokens/batch, 3-60 rows/step, 70 steps over 5 epochs
+  step    0  ep 0.00  eval 1.7036  (before training)
+  step     7  ep 0.50  eval 1.6621  train 2.1443  6s
+  step    14  ep 1.00  eval 0.5584  train 2.0064  11s
+  step    21  ep 1.50  eval 0.1545  train 1.7900  17s
+  step    28  ep 2.00  eval 0.1609  train 1.5789  22s
+  step    35  ep 2.50  eval 0.1248  train 1.3892  28s
+  step    42  ep 3.00  eval 0.1289  train 1.2239  33s
+  step    49  ep 3.50  eval 0.1539  train 1.0801  39s
+  step    56  ep 4.00  eval 0.1147  train 0.9471  45s
+  step    63  ep 4.50  eval 0.1031  train 0.8304  51s
+  step    70  ep 5.00  eval 0.1020  train 0.7270  58s
+  best eval 0.1020   -> runs/delora_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_7a2e3fb7f6.json
+  weights -> runs/delora_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_7a2e3fb7f6.pt
+  peak VRAM 8.98 GB used, 10.84 GB reserved

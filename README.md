@@ -142,17 +142,18 @@ p: permutation test; LoRA's is the planned test, the six added adapters' are Hol
 
 ### Tuned comparison
 
-Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new seeds. Accuracy (%), forgetting on Wikipedia text (lower is better) and MMLU change against the base model (higher is better). **Bold**: best per column (before rounding). $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better on that task; $\color{red}{\text{red}}$: Phase LoRA is significantly worse (Welch per task, Holm-corrected over the 10 tests of each measure, p < 0.05; chosen after the results; interim: over the five adapters shown). DeLoRA's tuned runs are still running; its row will then be added, and all tests here will include it.
+Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new seeds. Accuracy (%), forgetting on Wikipedia text (lower is better) and MMLU change against the base model (higher is better). **Bold**: best per column (before rounding). $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better on that task; $\color{red}{\text{red}}$: Phase LoRA is significantly worse (Welch per task, Holm-corrected over the 12 tests of each measure, p < 0.05; chosen after the results). DeLoRA was added after the other adapters' results.
 
 | Adapter | SVAMP | ARC | Forgetting SVAMP | Forgetting ARC | MMLU SVAMP | MMLU ARC |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| LoRA | 78.7 | **82.4** | $\color{red}{\mathbf{+0.007}}$ | +0.008 | **−0.2** | +0.6 |
-| **Phase LoRA** | 78.8 | 82.3 | +0.028 | +0.008 | −0.7 | **+0.9** |
+| LoRA | 78.7 | 82.4 | $\color{red}{\mathbf{+0.007}}$ | +0.008 | **−0.2** | +0.6 |
+| **Phase LoRA** | 78.8 | 82.3 | +0.028 | +0.008 | −0.7 | +0.9 |
 | DoRA | **80.1** | 82.4 | $\color{red}{+0.016}$ | $\color{red}{+0.006}$ | −0.4 | +0.8 |
 | PoLAR | 78.9 | $\color{blue}{80.9}$ | $\color{blue}{+0.065}$ | +0.012 | −1.3 | +0.3 |
 | Riemannian LoRA | 78.9 | 82.2 | $\color{blue}{+0.038}$ | $\color{blue}{+0.030}$ | −0.9 | +0.9 |
 | LoRA+ | 78.7 | 82.3 | $\color{blue}{+0.085}$ | $\color{blue}{+0.022}$ | −1.4 | +0.6 |
-| Phase LoRA Dual† | 77.6 | **82.4** | +0.135 | **+0.003** | −2.2 | +0.9 |
+| Phase LoRA Dual† | 77.6 | 82.4 | +0.135 | +0.003 | −2.2 | +0.9 |
+| DeLoRA | 77.7 | **82.5** | $\color{red}{+0.007}$ | $\color{red}{\mathbf{+0.001}}$ | −0.9 | **+1.2** |
 
 † Phase LoRA with separate learning rates for magnitudes and angles, added after the SVAMP results; its tests pool the two tasks, and only its MMLU change differs significantly from Phase LoRA's (lower, p = 0.04). The MMLU columns were added after the Wikipedia results.
 
@@ -250,7 +251,7 @@ The patch adds `PhaseLoraConfig` and `PolarConfig` as regular PEFT methods (with
 
 Data and model revisions are pinned and checked by checksum (`data_manifest.json`, `scripts/prepare_models.py`).
 
-**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3). The learning-rate study covers one model and two tasks; at its lowest rate Phase LoRA trails LoRA on SVAMP (71.8 vs 73.9); DeLoRA loses fewer points than Phase LoRA on SVAMP and more on ARC, and the average difference is not significant. Tuned, LoRA and DoRA forget significantly less than Phase LoRA on WikiText.
+**Scope.** With LFM3-1.7B the phase versions trail on translation (by 0.3–1.7 chrF++). The PoLAR pair is close. On the PEFT benchmark's default settings LoRA scores slightly higher (46.2 vs 45.3). The learning-rate study covers one model and two tasks; at its lowest rate Phase LoRA trails LoRA on SVAMP (71.8 vs 73.9); DeLoRA loses fewer points than Phase LoRA on SVAMP and more on ARC, and the average difference is not significant. Tuned, LoRA, DoRA and DeLoRA forget significantly less than Phase LoRA on WikiText.
 
 ## Repository layout
 

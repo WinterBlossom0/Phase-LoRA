@@ -1,0 +1,306 @@
+train: 16 runs, 14 already done, 2 to run
+  train [1/2] ok     70s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_55ee67e863
+  train [2/2] ok    140s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_fe5a763b0f
+train: finished, 0 failed
+train: 480 runs, 422 already done, 58 to run
+  train [1/58] ok     73s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_3d35104ef5
+  train [2/58] ok     72s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_98fd3f2532
+  train [3/58] ok     73s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_a80a959f1e
+  train [4/58] ok     74s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_9dab6e35b9
+  train [5/58] ok     73s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_f76948ebd7
+  train [6/58] ok    141s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_59894629ae
+  train [7/58] ok    140s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_c9a912ed97
+  train [8/58] ok    140s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_e8457385e1
+  train [9/58] ok    140s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_a21351df0d
+  train [10/58] ok    141s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_a88332ba01
+  train [11/58] ok     77s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_2b8c6139c0
+  train [12/58] ok     74s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_dd95ca13f1
+  train [13/58] ok     74s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_31ef98a792
+  train [14/58] ok     73s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_834e308df1
+  train [15/58] ok     78s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_dffe96a189
+  train [16/58] ok     75s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_cc97162d4d
+  train [17/58] ok    142s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_6c46fc410b
+  train [18/58] ok    141s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_e76b11b7ac
+  train [19/58] ok    140s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_f239f7a18e
+  train [20/58] ok    139s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_18767e8a08
+  train [21/58] ok    140s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_de9ec87977
+  train [22/58] ok    141s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_e6c7689814
+  train [23/58] ok     73s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_f81f2be0ea
+  train [24/58] ok     73s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_0e7846dc79
+  train [25/58] ok     73s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_47f39673a1
+  train [26/58] ok     73s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_722a18c237
+  train [27/58] ok     73s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_24b0206d07
+  train [28/58] ok     73s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_2dca9851e8
+  train [29/58] ok    140s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_0982a9d6f8
+  train [30/58] ok    140s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_9ae6bb5f2b
+  train [31/58] ok    141s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_91953418a9
+  train [32/58] ok    141s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_b7a1529044
+  train [33/58] ok    140s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_44900746f7
+  train [34/58] ok    140s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_0ebcd73642
+  train [35/58] ok     73s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_19a99df10f
+  train [36/58] ok     76s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_b76113adbb
+  train [37/58] ok     73s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_29ff45eecc
+  train [38/58] ok     74s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_2b5aef8b86
+  train [39/58] ok     74s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_7d469cfd9c
+  train [40/58] ok     73s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_78b8bd5896
+  train [41/58] ok    140s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c15f73055f
+  train [42/58] ok    140s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_68b66a0fc7
+  train [43/58] ok    141s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_9f72e1e162
+  train [44/58] ok    141s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_34c312fdce
+  train [45/58] ok    141s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_22ea096d8f
+  train [46/58] ok    141s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_472b8213a3
+  train [47/58] ok     74s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_5df904053e
+  train [48/58] ok     73s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_97b9db255a
+  train [49/58] ok     74s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_9d278eb463
+  train [50/58] ok     74s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_353c0a5b24
+  train [51/58] ok     72s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_f1ab3ba27c
+  train [52/58] ok     76s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_0351301fc6
+  train [53/58] ok    140s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_4424252260
+  train [54/58] ok    141s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_c0c9dccc41
+  train [55/58] ok    141s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_c8b2d8e7e4
+  train [56/58] ok    141s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_0e721b826a
+  train [57/58] ok    140s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_a1215c50c6
+  train [58/58] ok    141s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_029e606397
+train: finished, 0 failed
+score: 480 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9636.22it/s]
+  accuracy  80.00      9s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_55ee67e863
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5971.86it/s]
+  accuracy  78.00      6s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_3d35104ef5
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4793.70it/s]
+  accuracy  77.00      9s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_98fd3f2532
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7605.00it/s]
+  accuracy  71.33      7s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_a80a959f1e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5071.45it/s]
+  accuracy  69.33      6s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_9dab6e35b9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5263.55it/s]
+  accuracy  29.00      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_f76948ebd7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4476.45it/s]
+  accuracy  81.66      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_fe5a763b0f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4512.85it/s]
+  accuracy  80.55      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_59894629ae
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5569.96it/s]
+  accuracy  75.34     11s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_c9a912ed97
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5194.48it/s]
+  accuracy  24.66      7s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_e8457385e1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4508.24it/s]
+  accuracy  25.94      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_a21351df0d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4836.05it/s]
+  accuracy  27.05      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_a88332ba01
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5040.84it/s]
+  accuracy  83.00      9s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_2b8c6139c0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 11733.80it/s]
+  accuracy  79.67      7s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_dd95ca13f1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4548.87it/s]
+  accuracy  79.67      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_31ef98a792
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7929.37it/s]
+  accuracy  75.00      7s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_834e308df1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7610.25it/s]
+  accuracy  69.00      9s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_dffe96a189
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6659.84it/s]
+  accuracy  58.67      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_cc97162d4d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6172.19it/s]
+  accuracy  82.42      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_6c46fc410b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4280.78it/s]
+  accuracy  78.41      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_e76b11b7ac
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4153.97it/s]
+  accuracy  73.21     10s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_f239f7a18e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10359.28it/s]
+  accuracy  26.45      7s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_18767e8a08
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6321.82it/s]
+  accuracy  26.71      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_de9ec87977
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5254.79it/s]
+  accuracy  27.05      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_e6c7689814
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10074.65it/s]
+  accuracy  79.00      9s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_f81f2be0ea
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4998.23it/s]
+  accuracy  78.00      6s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_0e7846dc79
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4522.81it/s]
+  accuracy  76.00      7s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_47f39673a1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6622.56it/s]
+  accuracy  71.33      6s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_722a18c237
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6142.51it/s]
+  accuracy  70.67      9s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_24b0206d07
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4923.13it/s]
+  accuracy   1.00     12s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_2dca9851e8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6144.45it/s]
+  accuracy  80.89      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_0982a9d6f8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4129.90it/s]
+  accuracy  78.33     10s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_9ae6bb5f2b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4966.01it/s]
+  accuracy  76.88      7s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_91953418a9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4213.47it/s]
+  accuracy  74.74      7s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_b7a1529044
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6757.17it/s]
+  accuracy  23.12      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_44900746f7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5012.51it/s]
+  accuracy  24.40     10s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_0ebcd73642
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5592.29it/s]
+  accuracy  80.67      6s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_19a99df10f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4744.57it/s]
+  accuracy  78.67      6s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_b76113adbb
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6002.90it/s]
+  accuracy  73.67      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_29ff45eecc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5093.07it/s]
+  accuracy  71.67      9s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_2b5aef8b86
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6843.41it/s]
+  accuracy  59.33      6s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_7d469cfd9c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3827.39it/s]
+  accuracy  59.67      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_78b8bd5896
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4563.31it/s]
+  accuracy  80.72      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c15f73055f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8007.90it/s]
+  accuracy  78.50     10s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_68b66a0fc7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4920.79it/s]
+  accuracy  78.67      7s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_9f72e1e162
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4519.85it/s]
+  accuracy  26.96      7s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_34c312fdce
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3935.18it/s]
+  accuracy  23.04      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_22ea096d8f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5365.77it/s]
+  accuracy  27.73     10s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_472b8213a3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5922.03it/s]
+  accuracy  80.00      6s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_5df904053e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5811.80it/s]
+  accuracy  80.33      6s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_97b9db255a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6576.07it/s]
+  accuracy  78.00      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_9d278eb463
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6419.42it/s]
+  accuracy  75.00      9s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_353c0a5b24
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4765.63it/s]
+  accuracy   1.00     12s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_f1ab3ba27c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5366.48it/s]
+  accuracy  65.00      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_0351301fc6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5102.48it/s]
+  accuracy  80.46     10s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_4424252260
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6807.05it/s]
+  accuracy  80.55      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_c0c9dccc41
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4753.57it/s]
+  accuracy  77.47      7s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_c8b2d8e7e4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4825.24it/s]
+  accuracy  75.00      7s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_0e721b826a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5587.69it/s]
+  accuracy  26.28     10s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_a1215c50c6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7053.23it/s]
+  accuracy  26.54      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_029e606397
+score (final weights): 480 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5294.26it/s]
+  accuracy  82.00      9s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_55ee67e863
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5734.17it/s]
+  accuracy  79.33      9s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_3d35104ef5
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4628.04it/s]
+  accuracy  77.00      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_98fd3f2532
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10982.73it/s]
+  accuracy  73.67      6s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_a80a959f1e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5834.02it/s]
+  accuracy  69.33      6s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_9dab6e35b9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7184.77it/s]
+  accuracy  29.00      9s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_f76948ebd7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5856.41it/s]
+  accuracy  81.91      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_fe5a763b0f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4771.22it/s]
+  accuracy  82.42      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_59894629ae
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6116.48it/s]
+  accuracy  79.01      7s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_c9a912ed97
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7417.45it/s]
+  accuracy  25.85     10s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_e8457385e1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8805.77it/s]
+  accuracy  24.66      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_a21351df0d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 11356.25it/s]
+  accuracy  25.60      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_a88332ba01
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8037.40it/s]
+  accuracy  81.33      6s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_2b8c6139c0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4796.85it/s]
+  accuracy  80.33      9s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_dd95ca13f1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9625.87it/s]
+  accuracy  79.67      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_31ef98a792
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8277.48it/s]
+  accuracy  75.00      6s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_834e308df1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8050.94it/s]
+  accuracy  69.00      6s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_dffe96a189
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7183.61it/s]
+  accuracy  58.67      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_cc97162d4d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5703.03it/s]
+  accuracy  82.00     10s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_6c46fc410b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4630.23it/s]
+  accuracy  81.23      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_e76b11b7ac
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9441.01it/s]
+  accuracy  78.67      7s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_f239f7a18e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6720.88it/s]
+  accuracy  26.62     10s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_18767e8a08
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8247.44it/s]
+  accuracy  26.71      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_de9ec87977
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5346.36it/s]
+  accuracy  26.45      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_e6c7689814
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5977.02it/s]
+  accuracy  80.00      7s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_f81f2be0ea
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6846.55it/s]
+  accuracy  78.33      9s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_0e7846dc79
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4726.13it/s]
+  accuracy  77.00      6s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_47f39673a1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6107.80it/s]
+  accuracy  71.33      6s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_722a18c237
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5883.31it/s]
+  accuracy  70.33      7s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_24b0206d07
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3608.62it/s]
+  accuracy   0.00     20s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_2dca9851e8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7102.35it/s]
+  accuracy  81.40      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_0982a9d6f8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3757.19it/s]
+  accuracy  80.38      8s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_9ae6bb5f2b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3937.92it/s]
+  accuracy  79.27      8s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_91953418a9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4227.58it/s]
+  accuracy  76.88      8s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_b7a1529044
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4238.38it/s]
+  accuracy  26.54      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_44900746f7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3754.78it/s]
+  accuracy  26.54      7s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_0ebcd73642
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5910.24it/s]
+  accuracy  81.00      7s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_19a99df10f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4084.23it/s]
+  accuracy  80.67      7s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_b76113adbb
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4147.42it/s]
+  accuracy  78.33      7s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_29ff45eecc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5182.45it/s]
+  accuracy  71.00      7s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_2b5aef8b86
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4603.54it/s]
+  accuracy  59.33      7s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_7d469cfd9c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6105.42it/s]
+  accuracy  60.00      6s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_78b8bd5896
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4259.56it/s]
+  accuracy  81.14      7s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c15f73055f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4047.03it/s]
+  accuracy  81.48      7s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_68b66a0fc7
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4314.15it/s]
+  accuracy  79.78      8s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_9f72e1e162
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4504.88it/s]
+  accuracy  26.54      8s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_34c312fdce
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4596.25it/s]
+  accuracy  26.54      7s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_22ea096d8f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4490.36it/s]
+  accuracy  26.62      8s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_472b8213a3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8971.03it/s]
+  accuracy  81.33      7s  delora_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_5df904053e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7039.44it/s]
+  accuracy  82.67      7s  delora_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_97b9db255a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3959.58it/s]
+  accuracy  78.00      7s  delora_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_9d278eb463
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5622.39it/s]
+  accuracy  75.00      7s  delora_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_353c0a5b24
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4057.84it/s]
+  accuracy   0.00     18s  delora_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_f1ab3ba27c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3792.69it/s]
+  accuracy  65.00      7s  delora_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_0351301fc6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5286.24it/s]
+  accuracy  81.06      8s  delora_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_4424252260
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4091.37it/s]
+  accuracy  81.48      8s  delora_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_c0c9dccc41
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7754.81it/s]
+  accuracy  79.27      8s  delora_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_c8b2d8e7e4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6126.94it/s]
+  accuracy  76.37      8s  delora_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_0e721b826a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4100.96it/s]
+  accuracy  25.00      8s  delora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_a1215c50c6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4546.11it/s]
+  accuracy  26.54      8s  delora_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_029e606397
