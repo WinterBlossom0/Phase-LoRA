@@ -31,7 +31,7 @@ def train_version_ok(version, kind):
     return version == code_version(TRAIN_CODE) or kind in LEGACY_VERSIONS["train"].get(version, {}).get("kinds", [])
 
 
-KINDS = ["additive", "polar", "dora", "phase_dora", "stiefel", "phase_stiefel", "pissa"]
+KINDS = ["additive", "polar", "dora", "phase_dora", "stiefel", "phase_stiefel", "delora"]
 LAM_KINDS = ("stiefel", "phase_stiefel")
 
 
@@ -72,6 +72,12 @@ def parser():
     p.add_argument("--angle-lr", type=float, default=None,
                    help="Phase LoRA Dual (polar kind only): the phase angles train at this rate, "
                         "the lengths at --lr")
+    p.add_argument("--delora-lambda", type=float, default=None,
+                   help="DeLoRA (delora kind only): the start value of its learnable bound lambda; "
+                        "unset: train_utils.DELORA_LAMBDA")
+    p.add_argument("--lambda-lr", type=float, default=None,
+                   help="DeLoRA (delora kind only): lambda trains at this rate, the factors A and B at --lr; "
+                        "unset: lambda trains at --lr")
     p.add_argument("--prune-epoch", type=int, default=None,
                    help="stop at the first dev eval at or after this epoch if the dev loss has not yet "
                         "improved on the untrained model's")
@@ -89,11 +95,13 @@ def parse(argv=None):
         p.error("--precond (Riemannian preconditioned LoRA) needs --kind additive and no --lr-ratio")
     if args.angle_lr is not None and args.kind != "polar":
         p.error("--angle-lr (Phase LoRA Dual) needs --kind polar")
+    if (args.delora_lambda is not None or args.lambda_lr is not None) and args.kind != "delora":
+        p.error("--delora-lambda and --lambda-lr (DeLoRA) need --kind delora")
     return args
 
 
 # Added after the main experiment: left out of the hash while unset, so older runs keep their file names.
-OPTIONAL = ("decay", "lr_ratio", "precond", "prune_epoch", "angle_lr")
+OPTIONAL = ("decay", "lr_ratio", "precond", "prune_epoch", "angle_lr", "delora_lambda", "lambda_lr")
 
 
 def run_tag(settings):

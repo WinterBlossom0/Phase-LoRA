@@ -124,3 +124,32 @@ On 2026-12-13, before any run of the design (seeds 6-10), after a pilot and an i
 
 The plan and the code as they stood at the start of the runs are copied, with SHA-256 hashes, to
 `runs/lr_study/frozen/`.
+
+## Addition after the results (2026-12-15)
+
+DoRA and PoLAR were added after the LoRA and Phase LoRA results above were known. Same design: Qwen3-1.7B, SVAMP
+and ARC, the same six learning rates, seeds 6–10, rank 64, alpha = rank, every other setting as above. PoLAR's
+landing weight is fixed at λ = 5e-3, the value its authors use for language models (arXiv 2506.03133, appendix
+G.1 and F.5, and their official run scripts); only the learning rate varies. The planned tests above keep using
+only the LoRA and Phase LoRA runs. The new methods get the same statistic D with each as the baseline in place of
+LoRA (permutation p, bootstrap interval), Holm-corrected over the added methods; these are secondary results.
+
+Riemannian LoRA was added after the DoRA and PoLAR results, in the same way: PEFT's LoRA with the Riemannian
+preconditioner, its damping fixed at δ = 1e-6, the value its authors state for their language-generation runs
+(arXiv 2402.02347, appendix E.1.1) and the default of the scaled AdamW in their official code.
+
+LoRA+ was added after the Riemannian LoRA runs, in the same way: PEFT's LoRA with B's learning rate 8 times A's.
+The ratio 8 is the LoRA+ paper's value for LoRA's own start, B = 0: "of order 2^2-2^3" (arXiv 2402.12354, section
+5.3), and its best Llama-7b ratio with that start (figure 18b). As in the paper and its code, the study's learning
+rate is A's rate.
+
+Phase LoRA Dual was added after the LoRA+ runs, in the same way: Phase LoRA with the phase angles at their own
+learning rate, fixed at 90° per unit of rate (π/2 in radians, the unit of the angles) at every swept rate. The
+study's learning rate is the rate of the lengths.
+
+DeLoRA was added after the Phase LoRA Dual runs, in the same way: PEFT's DeLoRA, written by its first author
+(PEFT pull request 2780), with its start bound λ = 15, the default of that code and the value of its first author's
+MetaMathQA benchmark setting; λ trains at the study's learning rate, as in that setting. DeLoRA has no alpha.
+
+Chosen after all results, for the README's table: the per-rate test above (Welch, final weights, Holm over the 12
+cells) with each added method in LoRA's place.

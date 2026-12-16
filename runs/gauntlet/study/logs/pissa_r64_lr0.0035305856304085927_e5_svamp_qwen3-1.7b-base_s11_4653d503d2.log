@@ -1,17 +1,0 @@
-Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7093.32it/s]
-[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-pissa: 12845.1K trainable, 600 examples, 3072 tokens/batch, 3-60 rows/step, 70 steps over 5 epochs
-  step    0  ep 0.00  eval 1.7057  (before training)
-  step     7  ep 0.50  eval 0.3172  train 1.8089  6s
-  step    14  ep 1.00  eval 0.2804  train 1.6160  12s
-  step    21  ep 1.50  eval 0.2096  train 1.4321  21s
-  step    28  ep 2.00  eval 0.1865  train 1.2741  26s
-  step    35  ep 2.50  eval 0.1682  train 1.1232  32s
-  step    42  ep 3.00  eval 0.1538  train 0.9923  38s
-  step    49  ep 3.50  eval 0.1532  train 0.8739  43s
-  step    56  ep 4.00  eval 0.1285  train 0.7673  49s
-  step    63  ep 4.50  eval 0.1205  train 0.6720  57s
-  step    70  ep 5.00  eval 0.1201  train 0.5880  64s
-  best eval 0.1201   -> runs/pissa_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_4653d503d2.json
-  weights -> runs/pissa_r64_lr0.0035305856304085927_e5_svamp_qwen3-1.7b-base_s11_4653d503d2.pt
-  peak VRAM 8.98 GB used, 10.90 GB reserved

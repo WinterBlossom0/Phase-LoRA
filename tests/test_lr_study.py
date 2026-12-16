@@ -1,7 +1,7 @@
 """The learning-rate study: its design, its selection rule and its planned statistics."""
 import importlib.util
-import os
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -38,14 +38,31 @@ def test_design_has_every_run_once_with_the_main_settings(modules):
     study, _ = modules
     from phase_lora.run_config import parse, run_tag
     runs = [vars(parse(argv)) for argv in study.design(EVERY)]
-    assert len(runs) == 2 * 6 * 2 * 5 == 120
-    assert len({run_tag(s) for s in runs}) == 120
-    keys = {(s["kind"], s["dataset"], s["lr"], s["seed"]) for s in runs}
-    assert len(keys) == 120
+    assert len(runs) == 8 * 6 * 2 * 5 == 480
+    assert len({run_tag(s) for s in runs}) == 480
+    keys = {(study.method_of(s), s["dataset"], study.swept_lr(s), s["seed"]) for s in runs}
+    assert len(keys) == 480
     for s in runs:
         assert s["model"] == "qwen3-1.7b-base" and s["rank"] == s["alpha"] == 64 and s["epochs"] == 5
         assert s["max_tokens"] == 3072 and s["clip"] == 1.0 and s["patience"] == 0 and s["grad_ckpt"] == "on"
-        assert s["kind"] in ("additive", "polar") and s["lam"] is None
+        assert s["kind"] in ("additive", "polar", "dora", "stiefel", "delora")
+        assert s["lam"] == (5e-3 if s["kind"] == "stiefel" else None), "PoLAR at its authors' landing weight"
+        riemannian = study.method_of(s) == "riemannian"
+        assert s["precond"] == (1e-6 if riemannian else None), "Riemannian LoRA at its authors' damping"
+        assert not riemannian or s["kind"] == "additive"
+        loraplus = study.method_of(s) == "loraplus"
+        assert s["lr_ratio"] == (8.0 if loraplus else None), "LoRA+ at its authors' ratio for LoRA's start"
+        if loraplus:
+            # the swept rate is A's rate, as in the LoRA+ paper and code; B trains at 8 x A's rate
+            assert s["kind"] == "additive" and s["lr"] == pytest.approx(8 * study.swept_lr(s))
+        else:
+            assert s["lr"] == study.swept_lr(s)
+        dual = study.method_of(s) == "dual"
+        # the owner's angle rate, 90 degrees in radians, at every swept rate; the swept rate is the lengths' rate
+        assert s["angle_lr"] == (pytest.approx(math.pi / 2) if dual else None)
+        assert not dual or s["kind"] == "polar"
+    for method in study.METHODS:
+        assert sorted({study.swept_lr(s) for s in runs if study.method_of(s) == method}) == study.LEARNING_RATES
     seeds = [s["seed"] for s in runs]
     assert seeds == sorted(seeds), "seed by seed, so a stopped study holds complete seeds"
     assert set(seeds) == {6, 7, 8, 9, 10}, "fresh seeds, none shared with the main experiment"
@@ -121,7 +138,7 @@ def test_bootstrap_interval_contains_the_estimate_and_is_reproducible(modules):
 def test_each_seed_selects_its_own_rate_and_skips_diverged_runs(modules):
     _, analysis = modules
     def record(seed, lr, loss, diverged=False):
-        return {"kind": "polar", "dataset": "arc", "seed": seed, "lr": lr, "best_eval": loss, "diverged": diverged}
+        return {"method": "polar", "dataset": "arc", "seed": seed, "lr": lr, "best_eval": loss, "diverged": diverged}
     records = [record(1, 1e-3, 0.30), record(1, 3e-3, 0.25),
                record(2, 1e-3, 0.20), record(2, 3e-3, 0.25),
                record(3, 1e-3, 0.40), record(3, 1e-2, 0.10, diverged=True)]
@@ -163,3 +180,17 @@ def test_cross_fitted_statistic_matches_the_plain_one_without_noise(modules):
     _, analysis = modules
     t = table({1e-3: 70.0, 1e-2: 20.0}, {1e-3: 69.0, 1e-2: 60.0})
     assert analysis.cross_fitted_statistic(t) == pytest.approx(analysis.statistic(t))
+
+
+def test_added_methods_use_the_same_statistic_with_their_own_baseline(modules):
+    """DoRA and PoLAR are compared with Phase LoRA as LoRA is; the permutation swaps only that pair's runs."""
+    _, analysis = modules
+    cells = table({1e-3: 70, 1e-2: 40}, {1e-3: 70, 1e-2: 65})
+    for lr, value in {1e-3: 70, 1e-2: 60}.items():
+        cells[("dora", "svamp", lr)] = np.full(5, value, dtype=float)
+    assert analysis.statistic(cells) == pytest.approx(15 - 2.5)
+    assert analysis.statistic(cells, baseline="dora") == pytest.approx(5 - 2.5)
+    rng = np.random.default_rng(0)
+    function = lambda t: analysis.statistic(t, baseline="dora")  # noqa: E731
+    p = analysis.permutation_p(cells, 200, rng, function, baseline="dora")
+    assert 0 < p <= 1

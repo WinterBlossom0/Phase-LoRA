@@ -1,0 +1,306 @@
+train: 14 runs, 12 already done, 2 to run
+  train [1/2] ok     71s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_2b630bf5ec
+  train [2/2] ok    136s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_dc12e65cb0
+train: finished, 0 failed
+train: 420 runs, 362 already done, 58 to run
+  train [1/58] ok     70s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_0b971f9f4d
+  train [2/58] ok     72s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_79dd9906dc
+  train [3/58] ok     73s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_92b5aba73b
+  train [4/58] ok     73s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_c3de93e736
+  train [5/58] ok     73s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_4c28044630
+  train [6/58] ok    143s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_2c1e46cd30
+  train [7/58] ok    143s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_403441edaa
+  train [8/58] ok    145s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_efcb36185e
+  train [9/58] ok    143s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_c430fad515
+  train [10/58] ok    144s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_7daa088c4e
+  train [11/58] ok     76s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9fd7a2bec6
+  train [12/58] ok     76s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_e56a4d5936
+  train [13/58] ok     75s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_fb66d05b5a
+  train [14/58] ok     75s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_c03014429b
+  train [15/58] ok     75s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_417d54c04e
+  train [16/58] ok     75s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_fe2f2f0090
+  train [17/58] ok    145s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_ae20b6c611
+  train [18/58] ok    147s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_ad46ca0510
+  train [19/58] ok    144s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e70897be1
+  train [20/58] ok    144s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_6f9cab949c
+  train [21/58] ok    144s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_15122c9435
+  train [22/58] ok    144s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_62cd115568
+  train [23/58] ok     75s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_68b6b79d5f
+  train [24/58] ok     78s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_1d495108fc
+  train [25/58] ok     75s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_2f450ca7c0
+  train [26/58] ok     75s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_36d37ce2c9
+  train [27/58] ok     75s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_b4a04d953c
+  train [28/58] ok     74s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_6f6c3f2f76
+  train [29/58] ok    144s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_a9975462ce
+  train [30/58] ok    144s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_85b9d6948a
+  train [31/58] ok    143s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_2643dd78e2
+  train [32/58] ok    148s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_026ca265be
+  train [33/58] ok    144s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_743501e2cd
+  train [34/58] ok    144s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_ef52823d23
+  train [35/58] ok     75s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_5c52af3713
+  train [36/58] ok     75s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_8b49b90428
+  train [37/58] ok     76s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_0436c08608
+  train [38/58] ok     75s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_c1ca8322b8
+  train [39/58] ok     75s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_a4ea945816
+  train [40/58] ok     74s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_cbd1299bdc
+  train [41/58] ok    143s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_f70db562e3
+  train [42/58] ok    143s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_e3af025e07
+  train [43/58] ok    147s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_340eb00a9d
+  train [44/58] ok    144s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_3d9e10eef3
+  train [45/58] ok    144s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_94f149384f
+  train [46/58] ok    145s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_6605dce284
+  train [47/58] ok     75s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_1c3a3d6869
+  train [48/58] ok     75s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_458f820021
+  train [49/58] ok     78s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_38fab2b7c4
+  train [50/58] ok     76s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_854eba5d56
+  train [51/58] ok     75s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_a88e2f504f
+  train [52/58] ok     75s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_db47523359
+  train [53/58] ok    145s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_f3416c30c4
+  train [54/58] ok    144s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_0b6ee89eb8
+  train [55/58] ok    145s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_f5f8ddf045
+  train [56/58] ok    147s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_324c7ae488
+  train [57/58] ok    143s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_6ef23245a2
+  train [58/58] ok    145s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_de68063f77
+train: finished, 0 failed
+score: 420 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10456.50it/s]
+  accuracy  76.00      8s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_2b630bf5ec
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10695.09it/s]
+  accuracy  75.33      9s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_0b971f9f4d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3969.85it/s]
+  accuracy  78.00      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_79dd9906dc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4597.75it/s]
+  accuracy  69.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_92b5aba73b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4996.00it/s]
+  accuracy   1.00     13s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_c3de93e736
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6385.78it/s]
+  accuracy   1.00     15s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_4c28044630
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6019.13it/s]
+  accuracy  81.23      8s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_dc12e65cb0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4474.02it/s]
+  accuracy  80.55      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_2c1e46cd30
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4983.10it/s]
+  accuracy  81.74     10s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_403441edaa
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5674.11it/s]
+  accuracy  78.67      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_efcb36185e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5362.14it/s]
+  accuracy  26.54      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_c430fad515
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 11832.25it/s]
+  accuracy  26.54     10s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_7daa088c4e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8871.99it/s]
+  accuracy  76.33      7s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9fd7a2bec6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4707.17it/s]
+  accuracy  73.33      6s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_e56a4d5936
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6001.24it/s]
+  accuracy  79.00      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_fb66d05b5a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4407.30it/s]
+  accuracy  78.33      9s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_c03014429b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7070.95it/s]
+  accuracy   1.00     13s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_417d54c04e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4316.65it/s]
+  accuracy   1.00     12s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_fe2f2f0090
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6479.53it/s]
+  accuracy  82.59     10s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_ae20b6c611
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6133.70it/s]
+  accuracy  82.68      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_ad46ca0510
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5104.22it/s]
+  accuracy  81.74      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e70897be1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8268.53it/s]
+  accuracy  76.71      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_6f9cab949c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6123.19it/s]
+  accuracy  22.95      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_15122c9435
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8991.25it/s]
+  accuracy  26.37      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_62cd115568
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6999.12it/s]
+  accuracy  76.00      6s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_68b6b79d5f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5609.46it/s]
+  accuracy  73.33      9s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_1d495108fc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6460.57it/s]
+  accuracy  73.33      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_2f450ca7c0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3930.17it/s]
+  accuracy  76.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_36d37ce2c9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4243.70it/s]
+  accuracy   1.00     12s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_b4a04d953c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4301.74it/s]
+  accuracy   1.00     15s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_6f6c3f2f76
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6583.13it/s]
+  accuracy  83.11      7s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_a9975462ce
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4895.35it/s]
+  accuracy  82.68      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_85b9d6948a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7973.52it/s]
+  accuracy  80.46     10s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_2643dd78e2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6862.73it/s]
+  accuracy  79.01      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_026ca265be
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4364.67it/s]
+  accuracy  26.54      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_743501e2cd
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4262.99it/s]
+  accuracy  26.54      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_ef52823d23
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7652.49it/s]
+  accuracy  77.00      6s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_5c52af3713
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6793.50it/s]
+  accuracy  74.67      6s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_8b49b90428
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4375.02it/s]
+  accuracy  73.67      6s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_0436c08608
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4410.62it/s]
+  accuracy  69.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_c1ca8322b8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4662.29it/s]
+  accuracy   1.00     12s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_a4ea945816
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5354.42it/s]
+  accuracy   1.00     12s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_cbd1299bdc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4758.14it/s]
+  accuracy  81.66     10s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_f70db562e3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9540.62it/s]
+  accuracy  82.59      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_e3af025e07
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4953.18it/s]
+  accuracy  80.97      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_340eb00a9d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7182.34it/s]
+  accuracy  77.73      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_3d9e10eef3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9053.99it/s]
+  accuracy  26.54     10s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_94f149384f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8075.74it/s]
+  accuracy  27.39      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_6605dce284
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7600.78it/s]
+  accuracy  74.00      6s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_1c3a3d6869
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6941.54it/s]
+  accuracy  74.33      6s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_458f820021
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8145.45it/s]
+  accuracy  75.33      9s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_38fab2b7c4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5706.96it/s]
+  accuracy  75.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_854eba5d56
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6491.73it/s]
+  accuracy   1.00     12s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_a88e2f504f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4737.36it/s]
+  accuracy   1.00     15s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_db47523359
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4337.84it/s]
+  accuracy  82.08      7s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_f3416c30c4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5895.87it/s]
+  accuracy  80.72      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_0b6ee89eb8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5662.38it/s]
+  accuracy  79.78     10s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_f5f8ddf045
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5234.37it/s]
+  accuracy  78.24      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_324c7ae488
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4921.46it/s]
+  accuracy  24.40      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_6ef23245a2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4522.21it/s]
+  accuracy  24.66      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_de68063f77
+score (final weights): 420 runs
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4289.96it/s]
+  accuracy  76.00      8s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_2b630bf5ec
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6594.52it/s]
+  accuracy  75.33      6s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_0b971f9f4d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4249.41it/s]
+  accuracy  78.00      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_79dd9906dc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6505.79it/s]
+  accuracy  69.67      9s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_92b5aba73b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4252.08it/s]
+  accuracy   0.00     17s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_c3de93e736
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4204.07it/s]
+  accuracy   0.00     20s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_4c28044630
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7338.41it/s]
+  accuracy  82.76      8s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_dc12e65cb0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4356.36it/s]
+  accuracy  83.19      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_2c1e46cd30
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8246.08it/s]
+  accuracy  82.34     10s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_403441edaa
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7380.27it/s]
+  accuracy  78.67      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_efcb36185e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7400.39it/s]
+  accuracy  26.54      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_c430fad515
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7728.17it/s]
+  accuracy  26.54      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_7daa088c4e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5341.86it/s]
+  accuracy  76.33      9s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9fd7a2bec6
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4333.78it/s]
+  accuracy  73.33      7s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_e56a4d5936
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5486.45it/s]
+  accuracy  79.00      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_fb66d05b5a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5961.40it/s]
+  accuracy  78.33      7s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_c03014429b
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5328.96it/s]
+  accuracy   0.00     21s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_417d54c04e
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6235.93it/s]
+  accuracy   0.00     21s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_fe2f2f0090
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4326.97it/s]
+  accuracy  82.76      8s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_ae20b6c611
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5402.31it/s]
+  accuracy  82.76      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_ad46ca0510
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4104.75it/s]
+  accuracy  83.28      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e70897be1
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9352.52it/s]
+  accuracy  78.84     10s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_6f9cab949c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6458.45it/s]
+  accuracy  22.95      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_15122c9435
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4741.12it/s]
+  accuracy  26.37      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_62cd115568
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4324.46it/s]
+  accuracy  76.00      9s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_68b6b79d5f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4553.29it/s]
+  accuracy  73.33      7s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_1d495108fc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5134.88it/s]
+  accuracy  73.33      7s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_2f450ca7c0
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5613.14it/s]
+  accuracy  76.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_36d37ce2c9
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5281.17it/s]
+  accuracy   0.00     20s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_b4a04d953c
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4886.94it/s]
+  accuracy   0.00     17s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_6f6c3f2f76
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4548.68it/s]
+  accuracy  82.76     10s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_a9975462ce
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7394.80it/s]
+  accuracy  82.59      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_85b9d6948a
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3763.20it/s]
+  accuracy  81.83      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_2643dd78e2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9204.09it/s]
+  accuracy  79.01     10s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_026ca265be
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5683.36it/s]
+  accuracy  26.54      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_743501e2cd
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8150.35it/s]
+  accuracy  26.54      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_ef52823d23
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6707.15it/s]
+  accuracy  77.33      6s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_5c52af3713
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8398.69it/s]
+  accuracy  75.67      9s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_8b49b90428
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7080.03it/s]
+  accuracy  73.67      6s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_0436c08608
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4103.04it/s]
+  accuracy  69.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_c1ca8322b8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7223.72it/s]
+  accuracy   0.00     20s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_a4ea945816
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4016.30it/s]
+  accuracy   0.00     17s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_cbd1299bdc
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5475.75it/s]
+  accuracy  82.76     10s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_f70db562e3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8889.82it/s]
+  accuracy  82.94      7s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_e3af025e07
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6903.10it/s]
+  accuracy  81.83      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_340eb00a9d
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10407.87it/s]
+  accuracy  78.33      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_3d9e10eef3
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6515.05it/s]
+  accuracy  26.54     10s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_94f149384f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6567.04it/s]
+  accuracy  27.39      7s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_6605dce284
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7847.91it/s]
+  accuracy  72.00      6s  polar_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_1c3a3d6869
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4514.47it/s]
+  accuracy  74.33      6s  polar_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_458f820021
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 14190.98it/s]
+  accuracy  75.33      9s  polar_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_38fab2b7c4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5378.31it/s]
+  accuracy  75.67      6s  polar_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_854eba5d56
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7788.12it/s]
+  accuracy   0.00     17s  polar_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_a88e2f504f
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4104.77it/s]
+  accuracy   0.00     20s  polar_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_db47523359
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5071.77it/s]
+  accuracy  82.42      7s  polar_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_f3416c30c4
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4743.67it/s]
+  accuracy  82.59     10s  polar_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_0b6ee89eb8
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 9840.87it/s]
+  accuracy  81.40      7s  polar_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_f5f8ddf045
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6975.09it/s]
+  accuracy  78.24      7s  polar_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_324c7ae488
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 3815.75it/s]
+  accuracy  26.54      7s  polar_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_6ef23245a2
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4148.11it/s]
+  accuracy  26.54     10s  polar_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_de68063f77

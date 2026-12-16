@@ -64,7 +64,7 @@ def test_angle_lr_needs_phase_lora():
             "--epochs", "1", "--eval-every", "1", "--max-tokens", "64", "--grad-ckpt", "off", "--seed", "1",
             "--dataset", "svamp", "--clip", "1", "--patience", "0"]
     assert parse(base + ["--kind", "polar", "--angle-lr", "1e-2"]).angle_lr == 1e-2
-    for kind in ("additive", "dora", "phase_dora", "stiefel", "phase_stiefel", "pissa"):
+    for kind in ("additive", "dora", "phase_dora", "stiefel", "phase_stiefel"):
         with pytest.raises(SystemExit):
             parse(base + ["--kind", kind, "--angle-lr", "1e-2", "--lam", "0.1"])
 
@@ -157,7 +157,10 @@ def test_every_method_searches_the_same_range_for_a_shared_knob(gauntlet):
     assert gauntlet.knobs("LoRA+") == ["lr", "alpha", "decay", "lr_ratio"]
     assert gauntlet.knobs("Riemannian LoRA") == ["lr", "alpha", "decay", "precond"]
     assert gauntlet.knobs("Phase LoRA Dual") == ["lr", "alpha", "decay", "angle_lr"]
-    assert gauntlet.knobs("PiSSA") == ["lr", "alpha"] and len(gauntlet.METHODS) == 8
+    assert gauntlet.knobs("DeLoRA") == ["lr", "delora_lambda", "decay", "lambda_lr"]
+    assert gauntlet.SPACE["delora_lambda"] == gauntlet.SPACE["alpha"], "DeLoRA's bound searches alpha's range"
+    assert gauntlet.SPACE["lambda_lr"] == gauntlet.SPACE["lr"]
+    assert len(gauntlet.METHODS) == 8
 
 
 def test_seeds_are_new(gauntlet):
@@ -170,18 +173,19 @@ def test_tries_and_final_runs_parse_with_the_main_settings(gauntlet):
     tags = set()
     for method in gauntlet.METHODS:
         params = {"lr": 1e-3, "alpha": 64.0, "decay": 0.01, "lam": 0.1, "lr_ratio": 16.0, "precond": 1e-3,
-                  "angle_lr": 1e-2}
+                  "angle_lr": 1e-2, "delora_lambda": 15.0, "lambda_lr": 5e-3}
         params = {knob: params[knob] for knob in gauntlet.knobs(method)}
         for prune in (True, False):
             s = vars(parse(gauntlet.argv_for("svamp", method, params, 11, EVERY, prune)))
             assert s["kind"] == gauntlet.METHODS[method] and s["model"] == "qwen3-1.7b-base"
             assert s["rank"] == 64 and s["epochs"] == 5 and s["max_tokens"] == 3072 and s["clip"] == 1.0
             assert s["patience"] == 0 and s["alpha"] == 64.0
-            assert s["decay"] == (None if method == "PiSSA" else 0.01)
+            assert s["decay"] == 0.01
             assert s["prune_epoch"] == (1 if prune else None)
             assert (s["lr_ratio"] == 16.0) == (method == "LoRA+")
             assert (s["precond"] == 1e-3) == (method == "Riemannian LoRA")
             assert (s["angle_lr"] == 1e-2) == (method == "Phase LoRA Dual")
+            assert (s["delora_lambda"] == 15.0) == (s["lambda_lr"] == 5e-3) == (method == "DeLoRA")
             assert gauntlet.method_of(s) == method
             tags.add(run_tag(s))
     assert len(tags) == 2 * len(gauntlet.METHODS), "methods that share a kind must never share a file"
@@ -206,9 +210,10 @@ def test_best_try_breaks_ties_by_the_earlier_try(gauntlet):
 # ---- Optuna: replay and common random numbers ----
 
 def fake_loss(params):
-    """A smooth stand-in for the dev loss: best near lr 1e-3, alpha 64."""
+    """A smooth stand-in for the dev loss: best near lr 1e-3, alpha (or DeLoRA's bound in its place) 64."""
     import math
-    return (math.log10(params["lr"]) + 3) ** 2 + 0.1 * (math.log2(params["alpha"]) - 6) ** 2
+    scale = params["alpha"] if "alpha" in params else params["delora_lambda"]
+    return (math.log10(params["lr"]) + 3) ** 2 + 0.1 * (math.log2(scale) - 6) ** 2
 
 
 def asked(gauntlet, method, trials):
@@ -243,7 +248,9 @@ def test_every_method_starts_from_the_same_random_tries(gauntlet):
         for params in seen:
             assert all(gauntlet.SPACE[k][0] <= v <= gauntlet.SPACE[k][1] for k, v in params.items())
         assert {k: seen[10][k] for k in common} not in [{k: p[k] for k in common} for p in first]
-    assert "decay" not in tries["PiSSA"][0] and "decay" in tries["LoRA"][0]
+    assert all("decay" in seen[0] for seen in tries.values())
+    # DeLoRA's bound sits in alpha's place and takes alpha's starts
+    assert [p["delora_lambda"] for p in tries["DeLoRA"][:10]] == [p["alpha"] for p in tries["LoRA"][:10]]
 
 
 def test_the_number_of_tries_is_fixed_once(gauntlet, tmp_path, monkeypatch):
@@ -318,8 +325,8 @@ def analysis(gauntlet):
 def test_family_holm_and_welch(analysis):
     import math
     scores = {("svamp", "LoRA"): [70.0, 71.0, 72.0, 70.5, 71.5], ("svamp", "Phase LoRA"): [73.0, 74.0, 75.0, 73.5, 74.5],
-              ("svamp", "DoRA"): [70.0] * 5, ("svamp", "PiSSA"): [72.0] * 5}
-    rows = analysis.family(scores, [("svamp", "LoRA", "Phase LoRA"), ("svamp", "DoRA", "PiSSA")])
+              ("svamp", "DoRA"): [70.0] * 5, ("svamp", "PoLAR"): [72.0] * 5}
+    rows = analysis.family(scores, [("svamp", "LoRA", "Phase LoRA"), ("svamp", "DoRA", "PoLAR")])
     assert rows[0]["difference"] == pytest.approx(3.0) and rows[0]["p"] < 0.01
     assert rows[0]["ci95"][0] > 0
     assert math.isnan(rows[1]["p"]) and math.isnan(rows[1]["p_holm"])     # constant and unequal: untestable
@@ -376,10 +383,10 @@ def test_pooled_effect_matches_the_main_experiments_estimator(analysis):
     rng = __import__("numpy").random.default_rng(0)
     scores = {}
     for task in ("svamp", "arc"):
-        for method, shift in (("LoRA", 0.0), ("Phase LoRA", 1.0), ("DoRA", 0.0), ("PiSSA", 1.0)):
+        for method, shift in (("LoRA", 0.0), ("Phase LoRA", 1.0), ("DoRA", 0.0), ("PoLAR", 1.0)):
             scores[(task, method)] = list(70 + shift + rng.normal(0, 1, 5))
     result = analysis.pooled_effect(scores, [(t, o, p) for t in ("svamp", "arc")
-                                             for o, p in (("LoRA", "Phase LoRA"), ("DoRA", "PiSSA"))])
+                                             for o, p in (("LoRA", "Phase LoRA"), ("DoRA", "PoLAR"))])
     assert result["setups"] == 4 and result["effect_sd"] > 0 and result["ci95"][0] < result["effect_sd"]
     assert not result["level"]
     noise = [0.3, -1.1, 0.8, -0.2, 0.4]
@@ -388,7 +395,7 @@ def test_pooled_effect_matches_the_main_experiments_estimator(analysis):
     assert same["effect_sd"] == pytest.approx(0.0, abs=1e-9) and same["ci95"][0] < 0 < same["ci95"][1]
     assert not math.isnan(same["p"]) and not same["level"]          # 2 setups x 5 seeds cannot show "level"
     pairs = [(scores[(t, o)], scores[(t, p)]) for t in ("svamp", "arc") for o, p in (("LoRA", "Phase LoRA"),
-                                                                                       ("DoRA", "PiSSA"))]
+                                                                                       ("DoRA", "PoLAR"))]
     assert analysis.balanced_effect(pairs) == pytest.approx(result["effect_sd"])    # the permutation statistic
     assert 0 < result["p_permutation"] <= 1 and same["p_permutation"] > 0.5
     shifted = {k: [x + (3.0 if "Phase" in k[1] else 0.0) for x in v] for k, v in scores.items()}
@@ -410,17 +417,12 @@ def test_riemannian_preconditioner_matches_its_formula():
 
 
 def test_new_kinds_and_options_build_and_take_a_step():
-    """PiSSA keeps the model's output at the start; Riemannian LoRA and LoRA+ run through make_optimizer."""
+    """Phase LoRA Dual, Riemannian LoRA, LoRA+ and DeLoRA run through make_optimizer."""
     from transformers import Qwen3Config, Qwen3ForCausalLM
     from phase_lora.train_utils import attach, cosine_sum, decayed
     cfg = Qwen3Config(vocab_size=64, hidden_size=32, intermediate_size=64, num_hidden_layers=1,
                       num_attention_heads=2, num_key_value_heads=1, head_dim=16)
     ids = torch.randint(0, 64, (2, 8))
-    torch.manual_seed(0)
-    plain = Qwen3ForCausalLM(cfg).requires_grad_(False)
-    before = plain(input_ids=ids).logits
-    pissa = attach(plain, "pissa", 8, 8)
-    assert torch.allclose(pissa(input_ids=ids).logits, before, atol=1e-4)
     torch.manual_seed(0)
     model = attach(Qwen3ForCausalLM(cfg).requires_grad_(False), "polar", 8, 8)
     named = {n: q for n, q in model.named_parameters() if q.requires_grad}
@@ -449,6 +451,25 @@ def test_new_kinds_and_options_build_and_take_a_step():
         opt.step()
         assert all(torch.isfinite(q).all() for q in params)
         assert any(q.abs().sum() > 0 for n, q in named.items() if "lora_B" in n), "B moved off zero"
+    # DeLoRA: its bounds lambda at their own rate and decayed; A and B at lr and not decayed (they are normalised)
+    torch.manual_seed(0)
+    model = attach(Qwen3ForCausalLM(cfg).requires_grad_(False), "delora", 8, 8, delora_lambda=7.0)
+    named = {n: q for n, q in model.named_parameters() if q.requires_grad}
+    lambdas = [q for n, q in named.items() if ".delora_lambda." in n]
+    assert len(lambdas) == 2 and all(q.item() == 7.0 for q in lambdas)
+    assert [n for n in named if decayed(n)] == [n for n in named if ".delora_lambda." in n]
+    opt = make_optimizer(list(named.values()), 1e-3, 1.0, decay=0.5,
+                         decay_params=[q for n, q in named.items() if decayed(n)], schedule_sum=cosine_sum(10),
+                         lambdas=lambdas, lambda_lr=5e-3)
+    rates = {id(q): group["lr"] for group in opt.param_groups for q in group["params"]}
+    assert all(rates[id(q)] == (5e-3 if ".delora_lambda." in n else 1e-3) for n, q in named.items())
+    model(input_ids=ids, labels=ids).loss.backward()
+    opt.step()
+    assert all(torch.isfinite(q).all() for q in named.values())
+    assert any(q.abs().sum() > 0 for n, q in named.items() if "delora_B" in n), "B moved off zero"
+    with pytest.raises(ValueError):
+        make_optimizer(list(named.values()), 1e-3, 1.0, lambdas=lambdas, lambda_lr=5e-3, angles=lambdas,
+                       angle_lr=1e-2)
 
 
 def test_forgetting_counts_less_forgetting_as_better(analysis, tmp_path, monkeypatch):

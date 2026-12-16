@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6618.69it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+dora: 12931.1K trainable, 1119 examples, 3072 tokens/batch, 1-83 rows/step, 130 steps over 5 epochs
+  step    0  ep 0.00  eval 1.6471  (before training)
+  step    13  ep 0.50  eval 1.4422  train 2.5403  13s
+  step    26  ep 1.00  eval 1.2341  train 2.2990  24s
+  step    39  ep 1.50  eval 0.7706  train 2.1783  40s
+  step    52  ep 2.00  eval 0.7525  train 1.8543  52s
+  step    65  ep 2.50  eval 0.7405  train 1.5935  65s
+  step    78  ep 3.00  eval 0.7151  train 1.3917  80s
+  step    91  ep 3.50  eval 0.7105  train 1.2331  92s
+  step   104  ep 4.00  eval 0.7083  train 1.1108  108s
+  step   117  ep 4.50  eval 0.7080  train 1.0146  121s
+  step   130  ep 5.00  eval 0.7094  train 0.9385  133s
+  best eval 0.7080   -> runs/dora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_c964bd4c82.json
+  weights -> runs/dora_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_c964bd4c82.pt
+  peak VRAM 8.98 GB used, 10.86 GB reserved

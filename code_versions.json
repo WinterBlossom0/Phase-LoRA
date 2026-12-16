@@ -65,18 +65,48 @@
         "stiefel",
         "phase_stiefel"
       ],
-      "reason": "Later code adds the tuning study's options (decay, lr-ratio, precond, prune-epoch) and the pissa kind; all are off by default and left out of the run tag, and with them unset every kind runs the same statements. Checked on the GPU on 2026-12-13 for one stored run of each kind: the retrained run had the same dev losses and weights (Phase PoLAR compared with this version's own rerun). Other runs were not checked."
+      "reason": "Later code adds the tuning study's options (decay, lr-ratio, precond, prune-epoch); all are off by default and left out of the run tag, and with them unset every kind runs the same statements. Checked on the GPU on 2026-12-13 for one stored run of each kind: the retrained run had the same dev losses and weights (Phase PoLAR compared with this version's own rerun). Other runs were not checked."
     },
     "b30f1ce54f9e": {
       "kinds": [
         "additive",
         "polar",
         "dora",
-        "stiefel",
-        "pissa"
+        "stiefel"
       ],
       "study": true,
-      "reason": "Later code adds Phase LoRA Dual (--angle-lr, polar kind only), off by default and left out of the run tag; with it unset every kind runs the same statements. Checked on the GPU on 2026-12-14 for one stored SVAMP tuning try of each study method (LoRA, LoRA+, Riemannian LoRA, Phase LoRA, DoRA, PoLAR, PiSSA): the retrained try had the same dev losses, best-dev weights and last-step weights. Other runs were not checked."
+      "reason": "Later code adds Phase LoRA Dual (--angle-lr, polar kind only), off by default and left out of the run tag; with it unset every kind runs the same statements. Checked on the GPU on 2026-12-14 for one stored SVAMP tuning try of each study method (LoRA, LoRA+, Riemannian LoRA, Phase LoRA, DoRA, PoLAR): the retrained try had the same dev losses, best-dev weights and last-step weights. Other runs were not checked."
+    },
+    "d6f98375aa53": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "stiefel"
+      ],
+      "study": true,
+      "reason": "Later code changes attach only for a kind that no current result uses; every kind used here runs the same statements (checked by reading the change, not by a rerun)."
+    },
+    "931165572b81": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "stiefel"
+      ],
+      "study": true,
+      "reason": "Later code adds the DeLoRA kind (PEFT's DeloraConfig, one new branch in attach and the kind name); every existing kind runs the same statements. Checked on the CPU on 2026-12-16 with a small Qwen3 in bfloat16: LoRA, Phase LoRA, DoRA and PoLAR gave equal losses and weights after three optimizer steps under old and new code. Not rerun on the GPU."
+    },
+    "2248edf8d9ef": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "stiefel",
+        "delora"
+      ],
+      "study": true,
+      "reason": "Later code adds DeLoRA's start bound and bound rate (--delora-lambda, --lambda-lr; off by default and left out of the run tag), a lambda group in make_optimizer and decay on DeLoRA's bound; with them unset every kind runs the same statements. Checked on the CPU on 2026-12-16 with a small Qwen3 in bfloat16: LoRA, Phase LoRA, DoRA, PoLAR and DeLoRA, and LoRA, Phase LoRA, DoRA and PoLAR with decay, LoRA+, Riemannian LoRA and Phase LoRA Dual, gave equal losses and bitwise-equal weights after three optimizer steps under old and new code. Not rerun on the GPU."
     }
   },
   "score": {
@@ -169,7 +199,7 @@
         "norepeat",
         "loss"
       ],
-      "reason": "Later code changes only the training code above (the tuning study's options, off by default, and the pissa kind); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
+      "reason": "Later code changes only the training code above (the tuning study's options, off by default); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
     },
     "e19fe181577e": {
       "datasets": [
@@ -184,6 +214,48 @@
         "loss"
       ],
       "reason": "Later code changes only the training code (Phase LoRA Dual's option, off by default); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
+    },
+    "8dc1e02af549": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code changes only the training code, for a kind that no current result uses; score_test.py is unchanged and scoring of every kind used here runs the same statements."
+    },
+    "81189568abd9": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code changes only the training code (the DeLoRA kind added); score_test.py is unchanged and scoring of the existing kinds runs the same statements."
+    },
+    "9bfec6ee3497": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code changes only the training code (DeLoRA's tuning options); score_test.py is unchanged and scoring of every kind runs the same statements."
     }
   }
 }

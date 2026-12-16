@@ -8,35 +8,30 @@ final: 35 runs, 0 already done, 35 to run
   final [4/35] ok    139s  stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s12_389ac56139
   final [5/35] ok    135s  additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s12_0114ca2d4d
   final [6/35] ok    159s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s12_94e023ba44
-  final [7/35] ok    149s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s12_f64c3e42c4
   final [8/35] ok    135s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s13_8b26bb3012
   final [9/35] ok    142s  polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s13_3212c79ccb
   final [10/35] ok    147s  dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s13_179d34eb16
   final [11/35] ok    140s  stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s13_dc90dc82c8
   final [12/35] ok    134s  additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s13_c11135b2aa
   final [13/35] ok    159s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s13_8712962982
-  final [14/35] ok    148s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s13_31ca3c5843
   final [15/35] ok    135s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s14_24db2d0ace
   final [16/35] ok    143s  polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s14_25ccdbb22d
   final [17/35] ok    146s  dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s14_229c76551c
   final [18/35] ok    141s  stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s14_3fbfee6612
   final [19/35] ok    134s  additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s14_84509de2f1
   final [20/35] ok    158s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s14_51cff371da
-  final [21/35] ok    149s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s14_3757e2ae31
   final [22/35] ok    134s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s15_5772e821c9
   final [23/35] ok    143s  polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s15_8abe3041ea
   final [24/35] ok    148s  dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s15_1d3aebe894
   final [25/35] ok    139s  stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s15_016d232e45
   final [26/35] ok    134s  additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s15_6551b07013
   final [27/35] ok    160s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s15_25be5d843e
-  final [28/35] ok    150s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s15_d537040dab
   final [29/35] ok    134s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s16_7f77f046c5
   final [30/35] ok    142s  polar_r64_lr0.0004266729662312697_e5_arc_qwen3-1.7b-base_s16_a117912023
   final [31/35] ok    147s  dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s16_50558311c2
   final [32/35] ok    140s  stiefel_r64_lr0.0005832941502668836_e5_lam0.26348873093930225_arc_qwen3-1.7b-base_s16_334265bc46
   final [33/35] ok    134s  additive_r64_lr2.0664847698318317e-05_e5_arc_qwen3-1.7b-base_s16_2dde18c6b3
   final [34/35] ok    159s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s16_3a01d7b451
-  final [35/35] ok    148s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s16_e79bb5d653
 final: finished, 0 failed
 09:50:19 phase score
 score: 35 runs
@@ -53,7 +48,6 @@ score: 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6340.32it/s]
   accuracy  81.57      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s12_94e023ba44
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7301.49it/s]
-  accuracy  82.34      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s12_f64c3e42c4
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5392.25it/s]
   accuracy  82.59      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s13_8b26bb3012
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5549.73it/s]
@@ -67,7 +61,6 @@ score: 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5554.11it/s]
   accuracy  83.45      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s13_8712962982
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5212.17it/s]
-  accuracy  82.17      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s13_31ca3c5843
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5225.75it/s]
   accuracy  82.68      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s14_24db2d0ace
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7049.56it/s]
@@ -81,7 +74,6 @@ score: 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6331.21it/s]
   accuracy  82.68      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s14_51cff371da
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8721.49it/s]
-  accuracy  83.02      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s14_3757e2ae31
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7938.18it/s]
   accuracy  82.17      8s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s15_5772e821c9
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8588.87it/s]
@@ -95,7 +87,6 @@ score: 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 16431.83it/s]
   accuracy  82.00      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s15_25be5d843e
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10271.47it/s]
-  accuracy  81.31      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s15_d537040dab
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6065.63it/s]
   accuracy  82.08      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s16_7f77f046c5
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5513.39it/s]
@@ -109,7 +100,6 @@ score: 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4701.01it/s]
   accuracy  81.48      8s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s16_3a01d7b451
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5270.23it/s]
-  accuracy  81.91      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s16_e79bb5d653
 score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8964.97it/s]
   accuracy  82.00      9s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s12_c6d92ae23e
@@ -124,7 +114,6 @@ score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4293.00it/s]
   accuracy  81.57      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s12_94e023ba44
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8287.29it/s]
-  accuracy  81.74      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s12_f64c3e42c4
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6116.42it/s]
   accuracy  81.74      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s13_8b26bb3012
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4677.77it/s]
@@ -138,7 +127,6 @@ score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8384.82it/s]
   accuracy  81.66      8s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s13_8712962982
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 11493.78it/s]
-  accuracy  80.97      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s13_31ca3c5843
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6813.36it/s]
   accuracy  81.74      8s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s14_24db2d0ace
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4845.98it/s]
@@ -152,7 +140,6 @@ score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8379.63it/s]
   accuracy  82.76      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s14_51cff371da
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8537.04it/s]
-  accuracy  81.57      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s14_3757e2ae31
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 10159.35it/s]
   accuracy  82.34      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s15_5772e821c9
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5360.88it/s]
@@ -166,7 +153,6 @@ score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6444.72it/s]
   accuracy  81.91      7s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s15_25be5d843e
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7876.39it/s]
-  accuracy  82.25      8s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s15_d537040dab
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4348.86it/s]
   accuracy  82.25      7s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s16_7f77f046c5
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 4856.62it/s]
@@ -180,5 +166,4 @@ score (final weights): 35 runs
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 7822.51it/s]
   accuracy  81.48      8s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s16_3a01d7b451
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 6738.85it/s]
-  accuracy  81.66      7s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s16_e79bb5d653
 10:03:47 arc gauntlet complete

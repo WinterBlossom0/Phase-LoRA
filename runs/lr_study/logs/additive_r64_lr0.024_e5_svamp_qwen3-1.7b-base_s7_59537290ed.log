@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 5229.99it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+additive: 12845.1K trainable, 600 examples, 3072 tokens/batch, 3-60 rows/step, 70 steps over 5 epochs
+  step    0  ep 0.00  eval 1.7036  (before training)
+  step     7  ep 0.50  eval 8.8024  train 2.1359  6s
+  step    14  ep 1.00  eval 3.3937  train 2.4116  12s
+  step    21  ep 1.50  eval 2.9554  train 2.4931  18s
+  step    28  ep 2.00  eval 2.7348  train 2.5359  24s
+  step    35  ep 2.50  eval 2.7262  train 2.5675  30s
+  step    42  ep 3.00  eval 2.7053  train 2.5858  36s
+  step    49  ep 3.50  eval 2.6866  train 2.6024  42s
+  step    56  ep 4.00  eval 2.6678  train 2.6120  48s
+  step    63  ep 4.50  eval 2.6376  train 2.6162  55s
+  step    70  ep 5.00  eval 2.6299  train 2.6194  61s
+  best eval 1.7036   -> runs/additive_r64_lr0.024_e5_svamp_qwen3-1.7b-base_s7_59537290ed.json
+  weights: never improved on base, nothing saved
+  peak VRAM 8.98 GB used, 10.82 GB reserved

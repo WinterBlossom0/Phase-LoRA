@@ -85,7 +85,7 @@ def main():
 
     model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, trust_remote_code=True).cuda()
     model.requires_grad_(False)
-    model = attach(model, a.kind, a.rank, a.alpha, lam=a.lam)
+    model = attach(model, a.kind, a.rank, a.alpha, lam=a.lam, delora_lambda=a.delora_lambda)
     if a.grad_ckpt == "on":
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
@@ -109,10 +109,13 @@ def main():
     # Phase LoRA Dual: the phase angles phi_a and phi_b get their own rate
     angles = [q for name, q in named.items()
               if q.requires_grad and name.rsplit(".", 1)[-1] in ("phi_a", "phi_b")] if a.angle_lr is not None else ()
+    # DeLoRA with its own rate for its bounds lambda (PEFT's name: ...delora_lambda.default)
+    lambdas = [q for name, q in named.items()
+               if q.requires_grad and ".delora_lambda." in name] if a.lambda_lr is not None else ()
     opt = make_optimizer(params, a.lr, a.clip, landing=landing_modules(model), decay=a.decay,
                          decay_params=shrunk, schedule_sum=cosine_sum(steps) if a.decay else None,
                          fast=fast, lr_ratio=a.lr_ratio, precond_pairs=pairs, precond=a.precond,
-                         angles=angles, angle_lr=a.angle_lr)
+                         angles=angles, angle_lr=a.angle_lr, lambdas=lambdas, lambda_lr=a.lambda_lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     print(f"{a.kind}: {sum(q.numel() for q in params)/1e3:.1f}K trainable, "
           f"{len(tr)} examples, {a.max_tokens} tokens/batch, "

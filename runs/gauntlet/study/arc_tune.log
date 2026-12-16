@@ -18,9 +18,6 @@ tune arc LoRA+ 1/25: finished, 0 failed
 tune arc Riemannian LoRA 1/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 1/25 [1/1] ok    163s  additive_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_5cf8c106e2
 tune arc Riemannian LoRA 1/25: finished, 0 failed
-tune arc PiSSA 1/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 1/25 [1/1] ok    149s  pissa_r64_lr0.0035305856304085927_e5_arc_qwen3-1.7b-base_s11_1baa0c6321
-tune arc PiSSA 1/25: finished, 0 failed
 tune arc LoRA 2/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 2/25 [1/1] ok    136s  additive_r64_lr1.1644223751767869e-05_e5_arc_qwen3-1.7b-base_s11_da9f66d6f6
 tune arc LoRA 2/25: finished, 0 failed
@@ -39,9 +36,6 @@ tune arc LoRA+ 2/25: finished, 0 failed
 tune arc Riemannian LoRA 2/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 2/25 [1/1] ok    159s  additive_r64_lr1.1644223751767869e-05_e5_arc_qwen3-1.7b-base_s11_726303baf0
 tune arc Riemannian LoRA 2/25: finished, 0 failed
-tune arc PiSSA 2/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 2/25 [1/1] ok    150s  pissa_r64_lr1.1644223751767869e-05_e5_arc_qwen3-1.7b-base_s11_991eaa3a0d
-tune arc PiSSA 2/25: finished, 0 failed
 tune arc LoRA 3/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 3/25 [1/1] ok    134s  additive_r64_lr0.0026701957668594603_e5_arc_qwen3-1.7b-base_s11_6d680da40b
 tune arc LoRA 3/25: finished, 0 failed
@@ -60,9 +54,6 @@ tune arc LoRA+ 3/25: finished, 0 failed
 tune arc Riemannian LoRA 3/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 3/25 [1/1] ok    171s  additive_r64_lr0.0026701957668594603_e5_arc_qwen3-1.7b-base_s11_3c4170a13a
 tune arc Riemannian LoRA 3/25: finished, 0 failed
-tune arc PiSSA 3/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 3/25 [1/1] ok    215s  pissa_r64_lr0.0026701957668594603_e5_arc_qwen3-1.7b-base_s11_e9955bd640
-tune arc PiSSA 3/25: finished, 0 failed
 tune arc LoRA 4/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 4/25 [1/1] ok     35s  additive_r64_lr0.054990756614060846_e5_arc_qwen3-1.7b-base_s11_2b93efd22c
 tune arc LoRA 4/25: finished, 0 failed
@@ -81,9 +72,6 @@ tune arc LoRA+ 4/25: finished, 0 failed
 tune arc Riemannian LoRA 4/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 4/25 [1/1] ok    162s  additive_r64_lr0.054990756614060846_e5_arc_qwen3-1.7b-base_s11_e8d77459a4
 tune arc Riemannian LoRA 4/25: finished, 0 failed
-tune arc PiSSA 4/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 4/25 [1/1] ok     50s  pissa_r64_lr0.054990756614060846_e5_arc_qwen3-1.7b-base_s11_34fa024601
-tune arc PiSSA 4/25: finished, 0 failed
 tune arc LoRA 5/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 5/25 [1/1] ok     35s  additive_r64_lr0.02689162870914673_e5_arc_qwen3-1.7b-base_s11_0187a3dbd5
 tune arc LoRA 5/25: finished, 0 failed
@@ -102,9 +90,6 @@ tune arc LoRA+ 5/25: finished, 0 failed
 tune arc Riemannian LoRA 5/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 5/25 [1/1] ok    162s  additive_r64_lr0.02689162870914673_e5_arc_qwen3-1.7b-base_s11_d13db62dcd
 tune arc Riemannian LoRA 5/25: finished, 0 failed
-tune arc PiSSA 5/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 5/25 [1/1] ok    150s  pissa_r64_lr0.02689162870914673_e5_arc_qwen3-1.7b-base_s11_5bd1c43d08
-tune arc PiSSA 5/25: finished, 0 failed
 tune arc LoRA 6/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 6/25 [1/1] ok    135s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s11_9a4d218cf9
 tune arc LoRA 6/25: finished, 0 failed
@@ -123,9 +108,6 @@ tune arc LoRA+ 6/25: finished, 0 failed
 tune arc Riemannian LoRA 6/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 6/25 [1/1] ok    159s  additive_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s11_10ee5af364
 tune arc Riemannian LoRA 6/25: finished, 0 failed
-tune arc PiSSA 6/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 6/25 [1/1] ok    150s  pissa_r64_lr5.042228030788945e-05_e5_arc_qwen3-1.7b-base_s11_7e352617e0
-tune arc PiSSA 6/25: finished, 0 failed
 tune arc LoRA 7/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 7/25 [1/1] ok    135s  additive_r64_lr0.0001580693116829212_e5_arc_qwen3-1.7b-base_s11_f515bbe7af
 tune arc LoRA 7/25: finished, 0 failed
@@ -144,9 +126,6 @@ tune arc LoRA+ 7/25: finished, 0 failed
 tune arc Riemannian LoRA 7/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 7/25 [1/1] ok    160s  additive_r64_lr0.0001580693116829212_e5_arc_qwen3-1.7b-base_s11_a47e31b8bb
 tune arc Riemannian LoRA 7/25: finished, 0 failed
-tune arc PiSSA 7/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 7/25 [1/1] ok    150s  pissa_r64_lr0.0001580693116829212_e5_arc_qwen3-1.7b-base_s11_3537dc4486
-tune arc PiSSA 7/25: finished, 0 failed
 tune arc LoRA 8/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 8/25 [1/1] ok    134s  additive_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s11_cdbb3a8d37
 tune arc LoRA 8/25: finished, 0 failed
@@ -165,9 +144,6 @@ tune arc LoRA+ 8/25: finished, 0 failed
 tune arc Riemannian LoRA 8/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 8/25 [1/1] ok    159s  additive_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s11_e782eb0de0
 tune arc Riemannian LoRA 8/25: finished, 0 failed
-tune arc PiSSA 8/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 8/25 [1/1] ok    150s  pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s11_d9f9aed474
-tune arc PiSSA 8/25: finished, 0 failed
 tune arc LoRA 9/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 9/25 [1/1] ok    136s  additive_r64_lr0.0028942793492824363_e5_arc_qwen3-1.7b-base_s11_4314c8bee3
 tune arc LoRA 9/25: finished, 0 failed
@@ -186,9 +162,6 @@ tune arc LoRA+ 9/25: finished, 0 failed
 tune arc Riemannian LoRA 9/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 9/25 [1/1] ok    162s  additive_r64_lr0.0028942793492824363_e5_arc_qwen3-1.7b-base_s11_f29f4634a9
 tune arc Riemannian LoRA 9/25: finished, 0 failed
-tune arc PiSSA 9/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 9/25 [1/1] ok    150s  pissa_r64_lr0.0028942793492824363_e5_arc_qwen3-1.7b-base_s11_e9f5cab0d0
-tune arc PiSSA 9/25: finished, 0 failed
 tune arc LoRA 10/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 10/25 [1/1] ok    136s  additive_r64_lr0.08381878382308902_e5_arc_qwen3-1.7b-base_s11_c468b60663
 tune arc LoRA 10/25: finished, 0 failed
@@ -207,9 +180,6 @@ tune arc LoRA+ 10/25: finished, 0 failed
 tune arc Riemannian LoRA 10/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 10/25 [1/1] ok     41s  additive_r64_lr0.08381878382308902_e5_arc_qwen3-1.7b-base_s11_47f814d08e
 tune arc Riemannian LoRA 10/25: finished, 0 failed
-tune arc PiSSA 10/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 10/25 [1/1] ok     50s  pissa_r64_lr0.08381878382308902_e5_arc_qwen3-1.7b-base_s11_76283808e6
-tune arc PiSSA 10/25: finished, 0 failed
 tune arc LoRA 11/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 11/25 [1/1] ok    136s  additive_r64_lr1.881641485706674e-05_e5_arc_qwen3-1.7b-base_s11_0d71f1dece
 tune arc LoRA 11/25: finished, 0 failed
@@ -228,9 +198,6 @@ tune arc LoRA+ 11/25: finished, 0 failed
 tune arc Riemannian LoRA 11/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 11/25 [1/1] ok    158s  additive_r64_lr2.1630466520757803e-05_e5_arc_qwen3-1.7b-base_s11_12a5290c12
 tune arc Riemannian LoRA 11/25: finished, 0 failed
-tune arc PiSSA 11/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 11/25 [1/1] ok    150s  pissa_r64_lr0.002404179555616367_e5_arc_qwen3-1.7b-base_s11_38a6fe93c7
-tune arc PiSSA 11/25: finished, 0 failed
 tune arc LoRA 12/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 12/25 [1/1] ok    135s  additive_r64_lr5.1317377025200655e-05_e5_arc_qwen3-1.7b-base_s11_28f8f3989e
 tune arc LoRA 12/25: finished, 0 failed
@@ -249,9 +216,6 @@ tune arc LoRA+ 12/25: finished, 0 failed
 tune arc Riemannian LoRA 12/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 12/25 [1/1] ok    160s  additive_r64_lr4.723033236607108e-05_e5_arc_qwen3-1.7b-base_s11_bc7c0d7d93
 tune arc Riemannian LoRA 12/25: finished, 0 failed
-tune arc PiSSA 12/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 12/25 [1/1] ok    149s  pissa_r64_lr7.625664076528424e-05_e5_arc_qwen3-1.7b-base_s11_550ce7aaee
-tune arc PiSSA 12/25: finished, 0 failed
 tune arc LoRA 13/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 13/25 [1/1] ok    136s  additive_r64_lr3.130727410586347e-05_e5_arc_qwen3-1.7b-base_s11_90774fe35d
 tune arc LoRA 13/25: finished, 0 failed
@@ -270,9 +234,6 @@ tune arc LoRA+ 13/25: finished, 0 failed
 tune arc Riemannian LoRA 13/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 13/25 [1/1] ok    162s  additive_r64_lr0.0006295072113461248_e5_arc_qwen3-1.7b-base_s11_0b2d6d7510
 tune arc Riemannian LoRA 13/25: finished, 0 failed
-tune arc PiSSA 13/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 13/25 [1/1] ok    150s  pissa_r64_lr1.0648358222210903e-05_e5_arc_qwen3-1.7b-base_s11_89d5a3d2ad
-tune arc PiSSA 13/25: finished, 0 failed
 tune arc LoRA 14/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 14/25 [1/1] ok    135s  additive_r64_lr0.0003277359091585747_e5_arc_qwen3-1.7b-base_s11_454fcb57bf
 tune arc LoRA 14/25: finished, 0 failed
@@ -291,9 +252,6 @@ tune arc LoRA+ 14/25: finished, 0 failed
 tune arc Riemannian LoRA 14/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 14/25 [1/1] ok    160s  additive_r64_lr3.28380637894503e-05_e5_arc_qwen3-1.7b-base_s11_3428b2d08c
 tune arc Riemannian LoRA 14/25: finished, 0 failed
-tune arc PiSSA 14/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 14/25 [1/1] ok    150s  pissa_r64_lr1.0610871727842221e-05_e5_arc_qwen3-1.7b-base_s11_620ecea430
-tune arc PiSSA 14/25: finished, 0 failed
 tune arc LoRA 15/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 15/25 [1/1] ok    134s  additive_r64_lr3.754417963028927e-05_e5_arc_qwen3-1.7b-base_s11_c453da4271
 tune arc LoRA 15/25: finished, 0 failed
@@ -312,9 +270,6 @@ tune arc LoRA+ 15/25: finished, 0 failed
 tune arc Riemannian LoRA 15/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 15/25 [1/1] ok    159s  additive_r64_lr0.0004830661357400076_e5_arc_qwen3-1.7b-base_s11_7293bdd155
 tune arc Riemannian LoRA 15/25: finished, 0 failed
-tune arc PiSSA 15/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 15/25 [1/1] ok    150s  pissa_r64_lr2.1298834553625982e-05_e5_arc_qwen3-1.7b-base_s11_4d1aafe4d2
-tune arc PiSSA 15/25: finished, 0 failed
 tune arc LoRA 16/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 16/25 [1/1] ok    134s  additive_r64_lr0.00011193658752226622_e5_arc_qwen3-1.7b-base_s11_852d2edb92
 tune arc LoRA 16/25: finished, 0 failed
@@ -333,9 +288,6 @@ tune arc LoRA+ 16/25: finished, 0 failed
 tune arc Riemannian LoRA 16/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 16/25 [1/1] ok    159s  additive_r64_lr0.0003024185200210152_e5_arc_qwen3-1.7b-base_s11_8d827d22cf
 tune arc Riemannian LoRA 16/25: finished, 0 failed
-tune arc PiSSA 16/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 16/25 [1/1] ok    149s  pissa_r64_lr1.3312558431870546e-05_e5_arc_qwen3-1.7b-base_s11_3e658deaab
-tune arc PiSSA 16/25: finished, 0 failed
 tune arc LoRA 17/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 17/25 [1/1] ok    134s  additive_r64_lr0.00023881271829040562_e5_arc_qwen3-1.7b-base_s11_dc8132afa7
 tune arc LoRA 17/25: finished, 0 failed
@@ -354,9 +306,6 @@ tune arc LoRA+ 17/25: finished, 0 failed
 tune arc Riemannian LoRA 17/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 17/25 [1/1] ok    157s  additive_r64_lr4.000891827790209e-05_e5_arc_qwen3-1.7b-base_s11_023bceaded
 tune arc Riemannian LoRA 17/25: finished, 0 failed
-tune arc PiSSA 17/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 17/25 [1/1] ok    150s  pissa_r64_lr0.0006743416875402342_e5_arc_qwen3-1.7b-base_s11_7bee080997
-tune arc PiSSA 17/25: finished, 0 failed
 tune arc LoRA 18/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 18/25 [1/1] ok    135s  additive_r64_lr0.00013001242367996184_e5_arc_qwen3-1.7b-base_s11_2b31bdb7b0
 tune arc LoRA 18/25: finished, 0 failed
@@ -375,9 +324,6 @@ tune arc LoRA+ 18/25: finished, 0 failed
 tune arc Riemannian LoRA 18/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 18/25 [1/1] ok    167s  additive_r64_lr0.0008720736874685518_e5_arc_qwen3-1.7b-base_s11_6e3eb42721
 tune arc Riemannian LoRA 18/25: finished, 0 failed
-tune arc PiSSA 18/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 18/25 [1/1] ok    149s  pissa_r64_lr0.00027779844821181597_e5_arc_qwen3-1.7b-base_s11_0bea60133d
-tune arc PiSSA 18/25: finished, 0 failed
 tune arc LoRA 19/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 19/25 [1/1] ok     36s  additive_r64_lr0.0018570545006038211_e5_arc_qwen3-1.7b-base_s11_bb9e765121
 tune arc LoRA 19/25: finished, 0 failed
@@ -396,9 +342,6 @@ tune arc LoRA+ 19/25: finished, 0 failed
 tune arc Riemannian LoRA 19/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 19/25 [1/1] ok    161s  additive_r64_lr0.0001618618938742436_e5_arc_qwen3-1.7b-base_s11_ee1613e6ae
 tune arc Riemannian LoRA 19/25: finished, 0 failed
-tune arc PiSSA 19/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 19/25 [1/1] ok    151s  pissa_r64_lr1.656462570034821e-05_e5_arc_qwen3-1.7b-base_s11_fd46e52e8c
-tune arc PiSSA 19/25: finished, 0 failed
 tune arc LoRA 20/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 20/25 [1/1] ok    135s  additive_r64_lr0.00031309747002574264_e5_arc_qwen3-1.7b-base_s11_02b7359aae
 tune arc LoRA 20/25: finished, 0 failed
@@ -417,9 +360,6 @@ tune arc LoRA+ 20/25: finished, 0 failed
 tune arc Riemannian LoRA 20/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 20/25 [1/1] ok    158s  additive_r64_lr0.0005653553503664363_e5_arc_qwen3-1.7b-base_s11_715e13dbf6
 tune arc Riemannian LoRA 20/25: finished, 0 failed
-tune arc PiSSA 20/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 20/25 [1/1] ok    149s  pissa_r64_lr0.0001989368459403513_e5_arc_qwen3-1.7b-base_s11_01b2b74d61
-tune arc PiSSA 20/25: finished, 0 failed
 tune arc LoRA 21/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 21/25 [1/1] ok    134s  additive_r64_lr0.0008312504147156537_e5_arc_qwen3-1.7b-base_s11_b0fb06389f
 tune arc LoRA 21/25: finished, 0 failed
@@ -438,9 +378,6 @@ tune arc LoRA+ 21/25: finished, 0 failed
 tune arc Riemannian LoRA 21/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 21/25 [1/1] ok    160s  additive_r64_lr0.00020263048597540312_e5_arc_qwen3-1.7b-base_s11_273b95f471
 tune arc Riemannian LoRA 21/25: finished, 0 failed
-tune arc PiSSA 21/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 21/25 [1/1] ok    150s  pissa_r64_lr5.162367556091423e-05_e5_arc_qwen3-1.7b-base_s11_63d0dc13ee
-tune arc PiSSA 21/25: finished, 0 failed
 tune arc LoRA 22/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 22/25 [1/1] ok    135s  additive_r64_lr4.183650672642798e-05_e5_arc_qwen3-1.7b-base_s11_6cc761635d
 tune arc LoRA 22/25: finished, 0 failed
@@ -459,9 +396,6 @@ tune arc LoRA+ 22/25: finished, 0 failed
 tune arc Riemannian LoRA 22/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 22/25 [1/1] ok    158s  additive_r64_lr0.0005155994876874262_e5_arc_qwen3-1.7b-base_s11_ef93dae23d
 tune arc Riemannian LoRA 22/25: finished, 0 failed
-tune arc PiSSA 22/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 22/25 [1/1] ok    150s  pissa_r64_lr1.4406625065135841e-05_e5_arc_qwen3-1.7b-base_s11_cd44e9a141
-tune arc PiSSA 22/25: finished, 0 failed
 tune arc LoRA 23/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 23/25 [1/1] ok    135s  additive_r64_lr1.0260792765240088e-05_e5_arc_qwen3-1.7b-base_s11_a098f34286
 tune arc LoRA 23/25: finished, 0 failed
@@ -480,9 +414,6 @@ tune arc LoRA+ 23/25: finished, 0 failed
 tune arc Riemannian LoRA 23/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 23/25 [1/1] ok    160s  additive_r64_lr0.0001365833936432004_e5_arc_qwen3-1.7b-base_s11_da51f9318c
 tune arc Riemannian LoRA 23/25: finished, 0 failed
-tune arc PiSSA 23/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 23/25 [1/1] ok    148s  pissa_r64_lr3.108170075931078e-05_e5_arc_qwen3-1.7b-base_s11_2b81ee2840
-tune arc PiSSA 23/25: finished, 0 failed
 tune arc LoRA 24/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 24/25 [1/1] ok    135s  additive_r64_lr7.882996533751339e-05_e5_arc_qwen3-1.7b-base_s11_e163ce42b2
 tune arc LoRA 24/25: finished, 0 failed
@@ -501,9 +432,6 @@ tune arc LoRA+ 24/25: finished, 0 failed
 tune arc Riemannian LoRA 24/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 24/25 [1/1] ok    160s  additive_r64_lr0.00017811096405020922_e5_arc_qwen3-1.7b-base_s11_a935a35284
 tune arc Riemannian LoRA 24/25: finished, 0 failed
-tune arc PiSSA 24/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 24/25 [1/1] ok    149s  pissa_r64_lr2.2056006718839803e-05_e5_arc_qwen3-1.7b-base_s11_cec1b89228
-tune arc PiSSA 24/25: finished, 0 failed
 tune arc LoRA 25/25: 1 runs, 0 already done, 1 to run
   tune arc LoRA 25/25 [1/1] ok    135s  additive_r64_lr0.0003335670351833756_e5_arc_qwen3-1.7b-base_s11_9965eb2c27
 tune arc LoRA 25/25: finished, 0 failed
@@ -522,6 +450,3 @@ tune arc LoRA+ 25/25: finished, 0 failed
 tune arc Riemannian LoRA 25/25: 1 runs, 0 already done, 1 to run
   tune arc Riemannian LoRA 25/25 [1/1] ok    159s  additive_r64_lr0.0005716707661581552_e5_arc_qwen3-1.7b-base_s11_bdb45fc25c
 tune arc Riemannian LoRA 25/25: finished, 0 failed
-tune arc PiSSA 25/25: 1 runs, 0 already done, 1 to run
-  tune arc PiSSA 25/25 [1/1] ok    149s  pissa_r64_lr3.136998300066725e-05_e5_arc_qwen3-1.7b-base_s11_7afde020a6
-tune arc PiSSA 25/25: finished, 0 failed

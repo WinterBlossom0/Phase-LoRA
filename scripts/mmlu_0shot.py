@@ -46,8 +46,9 @@ def merged_weights(model, kind):
     for name, module in model.named_modules():
         if (kind, type(module).__name__) in (("polar", "PolarLoRALinear"), ("stiefel", "PolarStiefel")):
             merged[name] = module.base.weight.float() + module.delta_weight().float()
-        elif kind in ("additive", "dora", "pissa") and "default" in getattr(module, "lora_A", {}):
-            # PiSSA: base_layer holds the residual weights that the rebuilt model starts from
+        elif kind == "delora" and "default" in getattr(module, "delora_A", {}):
+            merged[name] = module.base_layer.weight.float() + module.get_delta_weight("default").float()
+        elif kind in ("additive", "dora") and "default" in getattr(module, "lora_A", {}):
             w = module.base_layer.weight.float() + module.get_delta_weight("default").float()
             if kind == "dora":
                 m = module.lora_magnitude_vector["default"].weight.float().view(-1)

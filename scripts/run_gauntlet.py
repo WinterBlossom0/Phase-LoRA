@@ -39,10 +39,10 @@ from phase_lora.run_config import LEGACY_VERSIONS, TRAIN_CODE, code_version, par
 MODEL = "qwen3-1.7b-base"
 DATASETS = ["svamp", "arc"]
 # method -> kind. LoRA+ (B factors faster) and Riemannian LoRA (preconditioned gradients) are PEFT's LoRA with
-# another optimizer; PiSSA is PEFT's LoRA started from the top singular directions of each weight. Phase LoRA Dual
-# is Phase LoRA with separate rates for the lengths and the phase angles.
+# another optimizer. Phase LoRA Dual is Phase LoRA with separate rates for the lengths and the phase angles.
+# DeLoRA is PEFT's, by its first author.
 METHODS = {"LoRA": "additive", "Phase LoRA": "polar", "DoRA": "dora", "PoLAR": "stiefel", "LoRA+": "additive",
-           "Riemannian LoRA": "additive", "PiSSA": "pissa", "Phase LoRA Dual": "polar"}
+           "Riemannian LoRA": "additive", "Phase LoRA Dual": "polar", "DeLoRA": "delora"}
 TRIALS = 25
 TUNE_SEED = 11                       # seeds 1-5: main experiment; 6-10: learning-rate study
 FINAL_SEEDS = [12, 13, 14, 15, 16]
@@ -59,18 +59,21 @@ PRUNE_EPOCH = 1                      # a try still at the untrained dev loss aft
 #   lam: PoLAR's landing weight; lr_ratio: LoRA+, B's rate over A's (1 = LoRA; 2048 = the model width)
 #   precond: Riemannian LoRA's damping delta; 1e-8 to 1e2 holds every value its authors used, centred on none
 #   angle_lr: Phase LoRA Dual's rate of the phase angles (lr is then the rate of the lengths); searched over the lr range
+#   delora_lambda: DeLoRA's start bound, in alpha's place (DeLoRA has no alpha); alpha's range, which holds every
+#     value its authors used (4 to 640) and is centred on none, and alpha's random starts
+#   lambda_lr: DeLoRA's rate of its bounds lambda (lr is then the rate of A and B); searched over the lr range
 SPACE = {"lr": (1e-5, 1e-1), "alpha": (4.0, 2048.0), "decay": (1e-3, 3.0),
-         "lam": (1e-4, 10.0), "lr_ratio": (1.0, 2048.0), "precond": (1e-8, 1e2), "angle_lr": (1e-5, 1e-1)}
-EXTRA = {"PoLAR": "lam", "LoRA+": "lr_ratio", "Riemannian LoRA": "precond", "Phase LoRA Dual": "angle_lr"}
+         "lam": (1e-4, 10.0), "lr_ratio": (1.0, 2048.0), "precond": (1e-8, 1e2), "angle_lr": (1e-5, 1e-1),
+         "delora_lambda": (4.0, 2048.0), "lambda_lr": (1e-5, 1e-1)}
+EXTRA = {"PoLAR": "lam", "LoRA+": "lr_ratio", "Riemannian LoRA": "precond", "Phase LoRA Dual": "angle_lr",
+         "DeLoRA": "lambda_lr"}
+SCALE = {"DeLoRA": "delora_lambda"}  # a method's knob in alpha's place; the rest tune alpha
 STUDY_FILE = RUNS_DIR / "tuning.json"
-
-
-NO_DECAY = ("PiSSA",)                # PiSSA's factors start as the weight's top directions: decay would erase them
 
 
 def knobs(method):
     """The knobs Optuna tunes for a method, in a fixed order."""
-    return ["lr", "alpha", *([] if method in NO_DECAY else ["decay"]), *([EXTRA[method]] if method in EXTRA else [])]
+    return ["lr", SCALE.get(method, "alpha"), "decay", *([EXTRA[method]] if method in EXTRA else [])]
 
 
 def method_of(settings):
@@ -88,8 +91,9 @@ def distributions(method):
 
 
 def argv_for(dataset, method, params, seed, every, prune):
+    # DeLoRA does not read alpha; it is set to the rank, as in the learning-rate study
     values = {**run_sweep.FIXED, "kind": METHODS[method], "model": MODEL, "dataset": dataset, "rank": RANK,
-              "alpha": params["alpha"], "lr": params["lr"], "seed": seed, "epochs": EPOCHS,
+              "alpha": params.get("alpha", RANK), "lr": params["lr"], "seed": seed, "epochs": EPOCHS,
               "eval-every": every[dataset]}
     if "decay" in params:
         values["decay"] = params["decay"]
@@ -101,6 +105,10 @@ def argv_for(dataset, method, params, seed, every, prune):
         values["precond"] = params["precond"]
     if "angle_lr" in params:
         values["angle-lr"] = params["angle_lr"]
+    if "delora_lambda" in params:
+        values["delora-lambda"] = params["delora_lambda"]
+    if "lambda_lr" in params:
+        values["lambda-lr"] = params["lambda_lr"]
     if prune:
         values["prune-epoch"] = PRUNE_EPOCH
     return [item for key, value in values.items() for item in (f"--{key}", str(value))]
@@ -118,9 +126,12 @@ def objective(result):
 
 def start_settings(method):
     """The STARTS random starting tries of a method, log-uniform in SPACE. Learning rate, alpha and D come from one
-    seeded generator and each extra knob from its own, so every method starts from the same lr, alpha and D."""
+    seeded generator and each extra knob from its own, so every method starts from the same lr, alpha and D. A knob
+    in alpha's place (SCALE) takes alpha's starts."""
     shared = np.random.default_rng(SAMPLER_SEED).random((STARTS, 3))
     columns = {knob: shared[:, i] for i, knob in enumerate(("lr", "alpha", "decay"))}
+    if method in SCALE:
+        columns[SCALE[method]] = columns["alpha"]
     columns = {knob: columns[knob] for knob in knobs(method) if knob in columns}
     for knob in knobs(method):
         if knob not in columns:

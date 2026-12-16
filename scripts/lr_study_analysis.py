@@ -21,7 +21,11 @@ import run_lr_study as study                              # noqa: E402  (sets th
 from phase_lora import RUNS_DIR                           # noqa: E402
 from phase_lora.run_config import parse, run_tag          # noqa: E402
 
-NAMES = {"additive": "LoRA", "polar": "Phase LoRA"}
+NAMES = {"additive": "LoRA", "polar": "Phase LoRA", "dora": "DoRA", "stiefel": "PoLAR",
+         "riemannian": "Riemannian LoRA", "loraplus": "LoRA+", "dual": "Phase LoRA Dual",
+         "delora": "DeLoRA"}
+# added after the planned LoRA-vs-Phase LoRA results: secondary comparisons only
+ADDED = ("dora", "stiefel", "riemannian", "loraplus", "dual", "delora")
 DRAWS = 10_000
 GOOD_ZONE_POINTS = 2.0
 
@@ -41,7 +45,8 @@ def load(every, allow_partial, seeds=study.SEEDS):
             continue
         result = json.loads(paths["result"].read_text())
         records.append({
-            "kind": settings["kind"], "dataset": settings["dataset"], "lr": settings["lr"], "seed": settings["seed"],
+            "method": study.method_of(settings), "dataset": settings["dataset"], "lr": study.swept_lr(settings),
+            "seed": settings["seed"],
             "best_eval": result["best_eval"], "diverged": result["diverged_at"] is not None,
             "final_dev": math.inf if result["diverged_at"] else result["hist"][-1][1],
             "untrained_dev": result["hist"][0][1], "never_improved": result["weights"] is None,
@@ -53,10 +58,10 @@ def load(every, allow_partial, seeds=study.SEEDS):
 
 
 def cells(records, field):
-    """{(kind, dataset, lr): [score of seed 1, ..., seed 5]}, seeds in order."""
+    """{(method, dataset, lr): [score of seed 1, ..., seed 5]}, seeds in order."""
     out = {}
     for record in sorted(records, key=lambda r: r["seed"]):
-        out.setdefault((record["kind"], record["dataset"], record["lr"]), []).append(record[field])
+        out.setdefault((record["method"], record["dataset"], record["lr"]), []).append(record[field])
     return out
 
 
@@ -76,24 +81,24 @@ def regret(means_by_rate, side="all"):
 
 
 def means(table):
-    """{(kind, dataset): {lr: mean score over seeds}}."""
+    """{(method, dataset): {lr: mean score over seeds}}."""
     grouped = {}
-    for (kind, dataset, lr), scores in table.items():
-        grouped.setdefault((kind, dataset), {})[lr] = float(np.mean(scores))
+    for (method, dataset, lr), scores in table.items():
+        grouped.setdefault((method, dataset), {})[lr] = float(np.mean(scores))
     return grouped
 
 
 def regrets(table, side="all"):
-    """{(kind, dataset): R} from a {(kind, dataset, lr): seed scores} table."""
+    """{(method, dataset): R} from a {(method, dataset, lr): seed scores} table."""
     return {key: regret(by_rate, side) for key, by_rate in means(table).items()}
 
 
-def statistic(table, side="all", datasets=None):
-    """D: LoRA's regret minus Phase LoRA's, averaged over tasks (or over the given tasks). Positive: Phase LoRA
-    is more robust."""
+def statistic(table, side="all", datasets=None, baseline="additive"):
+    """D: the baseline's regret (LoRA's unless named) minus Phase LoRA's, averaged over tasks (or over the given
+    tasks). Positive: Phase LoRA is more robust."""
     by = regrets(table, side)
     datasets = datasets or sorted({dataset for _, dataset in by})
-    return float(np.mean([by[("additive", d)] - by[("polar", d)] for d in datasets]))
+    return float(np.mean([by[(baseline, d)] - by[("polar", d)] for d in datasets]))
 
 
 def contributions(table):
@@ -110,8 +115,8 @@ def cross_fitted_statistic(table):
     """D with the best rate chosen on the other seeds: for each held-out seed, the best rate is the one with the
     highest mean over the remaining seeds, and the held-out seed's regret is measured against it. Removes the
     upward bias that taking the maximum of noisy means gives to the regret."""
-    def method_regret(kind, dataset):
-        rows = {lr: np.asarray(s, dtype=float) for (k, d, lr), s in table.items() if k == kind and d == dataset}
+    def method_regret(method, dataset):
+        rows = {lr: np.asarray(s, dtype=float) for (k, d, lr), s in table.items() if k == method and d == dataset}
         seeds = len(next(iter(rows.values())))
         values = []
         for held in range(seeds):
@@ -123,11 +128,12 @@ def cross_fitted_statistic(table):
     return float(np.mean([method_regret("additive", d) - method_regret("polar", d) for d in datasets]))
 
 
-def permutation_p(table, draws, rng, statistic=statistic):
-    """Two-sided p: swap the two methods' runs of the same task, rate and seed with probability 1/2."""
+def permutation_p(table, draws, rng, statistic=statistic, baseline="additive"):
+    """Two-sided p: swap the baseline's and Phase LoRA's runs of the same task, rate and seed with probability 1/2."""
+    table = {key: scores for key, scores in table.items() if key[0] in (baseline, "polar")}
     observed = statistic(table)
     keys = sorted({(dataset, lr) for _, dataset, lr in table})
-    lora = np.array([table[("additive", d, lr)] for d, lr in keys])     # (settings, seeds)
+    lora = np.array([table[(baseline, d, lr)] for d, lr in keys])       # (settings, seeds)
     phase = np.array([table[("polar", d, lr)] for d, lr in keys])
     extreme = 0
     for _ in range(draws):
@@ -135,7 +141,7 @@ def permutation_p(table, draws, rng, statistic=statistic):
         new_lora, new_phase = np.where(swap, phase, lora), np.where(swap, lora, phase)
         permuted = {}
         for index, (d, lr) in enumerate(keys):
-            permuted[("additive", d, lr)] = new_lora[index]
+            permuted[(baseline, d, lr)] = new_lora[index]
             permuted[("polar", d, lr)] = new_phase[index]
         # >= with a tolerance, so ties with the observed value count as extreme
         extreme += abs(statistic(permuted)) >= abs(observed) - 1e-12
@@ -173,19 +179,44 @@ def welch(a, b):
     return float(np.mean(b) - np.mean(a)), float(stats.ttest_ind(b, a, equal_var=False).pvalue)
 
 
+def welch_interval(a, b):
+    """95% Welch interval of mean(b) - mean(a) (Welch-Satterthwaite degrees of freedom)."""
+    va, vb = np.var(a, ddof=1) / len(a), np.var(b, ddof=1) / len(b)
+    df = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+    half = float(stats.t.ppf(0.975, df) * math.sqrt(va + vb))
+    difference = float(np.mean(b) - np.mean(a))
+    return [difference - half, difference + half]
+
+
+def per_rate_tests(table, baseline):
+    """Welch's test of Phase LoRA against the baseline at each task and rate (final-weight scores), Holm over the
+    12. difference: Phase LoRA minus the baseline."""
+    rows, p_values = [], []
+    for dataset in study.DATASETS:
+        for lr in study.LEARNING_RATES:
+            difference, p_value = welch(table[(baseline, dataset, lr)], table[("polar", dataset, lr)])
+            rows.append({"dataset": dataset, "lr": lr, "difference": difference, "p": p_value})
+            p_values.append(p_value)
+    if any(math.isnan(p) for p in p_values):
+        raise ValueError(f"an untestable cell against {baseline}: the family would be smaller than the 12 reported")
+    for row, adjusted in zip(rows, holm(p_values)):
+        row["p_holm"] = adjusted
+    return rows
+
+
 def select_per_seed(records):
     """For each method, task and seed: the run with the lowest best dev loss among the rates (diverged: infinite)."""
     picks = {}
     for record in records:
-        key = (record["kind"], record["dataset"], record["seed"])
+        key = (record["method"], record["dataset"], record["seed"])
         loss = math.inf if record["diverged"] else record["best_eval"]
         if key not in picks or loss < picks[key][0]:
             picks[key] = (loss, record)
     return {key: record for key, (_, record) in picks.items()}
 
 
-def good_zone(table, kind, dataset):
-    means = {lr: float(np.mean(s)) for (k, d, lr), s in table.items() if k == kind and d == dataset}
+def good_zone(table, method, dataset):
+    means = {lr: float(np.mean(s)) for (k, d, lr), s in table.items() if k == method and d == dataset}
     best = max(means.values())
     return sum(value >= best - GOOD_ZONE_POINTS for value in means.values())
 
@@ -193,12 +224,12 @@ def good_zone(table, kind, dataset):
 def describe(records):
     """Per cell: mean and sd of both test scores and both dev losses, and failure counts."""
     out = []
-    for (kind, dataset, lr), rows in sorted(group(records).items()):
+    for (method, dataset, lr), rows in sorted(group(records).items()):
         def summary(field):
             values = [row[field] for row in rows]
             finite = len(values) > 1 and all(math.isfinite(value) for value in values)
             return {"mean": float(np.mean(values)), "sd": float(np.std(values, ddof=1)) if finite else None}
-        out.append({"method": NAMES[kind], "dataset": dataset, "lr": lr, "seeds": len(rows),
+        out.append({"method": NAMES[method], "dataset": dataset, "lr": lr, "seeds": len(rows),
                      "test_final": summary("test_final"), "test_best": summary("test_best"),
                      "best_dev": summary("best_eval"), "final_dev": summary("final_dev"),
                      "diverged": sum(row["diverged"] for row in rows),
@@ -210,7 +241,7 @@ def describe(records):
 def group(records):
     out = {}
     for record in records:
-        out.setdefault((record["kind"], record["dataset"], record["lr"]), []).append(record)
+        out.setdefault((record["method"], record["dataset"], record["lr"]), []).append(record)
     return out
 
 
@@ -222,13 +253,15 @@ def figure(records, path):
     fig, axes = plt.subplots(1, len(study.DATASETS), figsize=(6.75, 2.4))
     titles = {"svamp": "SVAMP", "arc": "ARC-Challenge"}
     for axis, dataset in zip(axes, study.DATASETS):
-        for kind, style in (("additive", "o--"), ("polar", "s-")):
-            rows = {lr: [r["test_final"] for r in records if r["kind"] == kind and r["dataset"] == dataset
+        for method, style in (("additive", "o--"), ("polar", "s-"), ("dora", "^:"), ("stiefel", "v-."),
+                             ("riemannian", "D-"), ("loraplus", "x--"), ("dual", "*-"),
+                             ("delora", "P:")):
+            rows = {lr: [r["test_final"] for r in records if r["method"] == method and r["dataset"] == dataset
                          and r["lr"] == lr] for lr in study.LEARNING_RATES}
             rates = [lr for lr in study.LEARNING_RATES if rows[lr]]
             means = [np.mean(rows[lr]) for lr in rates]
             sds = [np.std(rows[lr], ddof=1) if len(rows[lr]) > 1 else 0.0 for lr in rates]
-            axis.errorbar(rates, means, yerr=sds, fmt=style, capsize=2, markersize=3, label=NAMES[kind])
+            axis.errorbar(rates, means, yerr=sds, fmt=style, capsize=2, markersize=3, label=NAMES[method])
         axis.set_xscale("log")
         axis.set_xlabel("learning rate")
         axis.set_title(titles[dataset])
@@ -257,7 +290,10 @@ def main():
     figure(records, RUNS_DIR / "fig_lr_curves.pdf")
     if not missing:
         rng = np.random.default_rng(0)
-        final, best = cells(records, "test_final"), cells(records, "test_best")
+        everything = cells(records, "test_final")
+        # the planned tests see only LoRA and Phase LoRA, so their numbers (and random draws) stay as planned
+        planned = [r for r in records if r["method"] in ("additive", "polar")]
+        final, best = cells(planned, "test_final"), cells(planned, "test_best")
         def tested(function):
             """The statistic with its permutation p and bootstrap interval, each from generator seed 0."""
             return {"value": function(final),
@@ -273,33 +309,45 @@ def main():
             "regret_below": {f"{NAMES[k]}|{d}": v for (k, d), v in regrets(final, "below").items()},
             "regret_above": {f"{NAMES[k]}|{d}": v for (k, d), v in regrets(final, "above").items()},
             "contribution_per_rate": contributions(final)}
-        picks = select_per_seed(records)
+        picks = select_per_seed(planned)
         h2, p_values = {}, []
         for dataset in study.DATASETS:
             lora = [picks[("additive", dataset, s)]["test_best"] for s in study.SEEDS]
             phase = [picks[("polar", dataset, s)]["test_best"] for s in study.SEEDS]
             difference, p_value = welch(lora, phase)
             p_values.append(p_value)
-            h2[dataset] = {"LoRA": lora, "Phase LoRA": phase, "difference": difference, "p": p_value,
+            h2[dataset] = {"LoRA": lora, "Phase LoRA": phase, "difference": difference,
+                           "ci95": welch_interval(lora, phase), "p": p_value,
                            "LoRA_lr": [picks[("additive", dataset, s)]["lr"] for s in study.SEEDS],
                            "Phase LoRA_lr": [picks[("polar", dataset, s)]["lr"] for s in study.SEEDS]}
         for dataset, adjusted in zip(study.DATASETS, holm(p_values)):
             h2[dataset]["p_holm"] = adjusted
         out["H2"] = h2
-        per_rate, p_values = [], []
-        for dataset in study.DATASETS:
-            for lr in study.LEARNING_RATES:
-                difference, p_value = welch(final[("additive", dataset, lr)], final[("polar", dataset, lr)])
-                per_rate.append({"dataset": dataset, "lr": lr, "difference": difference, "p": p_value})
-                p_values.append(p_value)
-        for row, adjusted in zip(per_rate, holm(p_values)):
-            row["p_holm"] = adjusted
+        per_rate = per_rate_tests(final, "additive")
         out["secondary"] = {
             "D_best_dev_scores": statistic(best),
             "D_cross_fitted": cross_fitted_statistic(final),
             "regret_best_dev_scores": {f"{NAMES[k]}|{d}": v for (k, d), v in regrets(best).items()},
-            "good_zone_final": {f"{NAMES[k]}|{d}": good_zone(final, k, d) for k in study.KINDS for d in study.DATASETS},
+            "good_zone_final": {f"{NAMES[k]}|{d}": good_zone(everything, k, d)
+                                for k in study.METHODS for d in study.DATASETS},
             "per_rate_final": per_rate}
+        # DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA Dual and DeLoRA, added after the results above: the same
+        # statistic D with each as the baseline, Holm over the added methods; and, chosen after the results, the
+        # per-rate test above with each as the baseline, Holm over each method's 12 rates and tasks
+        added = {}
+        for method in [k for k in ADDED if k in study.METHODS]:
+            function = lambda t, method=method: statistic(t, baseline=method)  # noqa: E731
+            added[NAMES[method]] = {
+                "D": function(everything),
+                "regret": {f"{NAMES[method]}|{d}": regrets(everything)[(method, d)] for d in study.DATASETS},
+                "p_permutation": permutation_p(everything, DRAWS, np.random.default_rng(0), function, baseline=method),
+                "ci_bootstrap": bootstrap_ci({k: v for k, v in everything.items() if k[0] in (method, "polar")}, DRAWS,
+                                             np.random.default_rng(0), function),
+                "per_rate_final": per_rate_tests(everything, method)}
+        for row, adjusted in zip(added.values(), holm([row["p_permutation"] for row in added.values()])):
+            row["p_holm"] = adjusted
+        if added:
+            out["added_methods"] = added
     path = RUNS_DIR / "analysis.json"
     path.write_text(json.dumps(out, indent=1))
     print(json.dumps({key: value for key, value in out.items() if key != "cells"}, indent=1))

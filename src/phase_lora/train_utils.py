@@ -5,13 +5,17 @@ import math
 from functools import partial
 
 import torch
-from peft import LoraConfig, get_peft_model
+from peft import DeloraConfig, LoraConfig, get_peft_model
 
 from .paths import DATA_DIR
 from .polar import PhaseDoRALinear, PolarLoRALinear
 from .stiefel import PhaseStiefel, PolarStiefel, install_batched_charts
 
 TARGETS = ("q_proj", "v_proj")
+# DeLoRA's start value of its learnable bound lambda: the value of its first author's PEFT code (DeloraConfig's
+# default and the MetaMathQA benchmark config, PEFT PR #2780; "typical values around 10/15", PEFT docs). DeLoRA has
+# no alpha: lambda takes its place.
+DELORA_LAMBDA = 15
 
 
 # The split that early stopping scores: dev, so the test split stays for the reported score.
@@ -138,8 +142,9 @@ def landing_modules(model):
 
 # The parameters that set the size of the update; weight decay pulls them, and so the update, toward zero. Not
 # decayed: Phase angles (decay would turn them toward 0, not shrink anything), DoRA magnitudes (they start at the
-# pretrained row norms), PoLAR's Stiefel factors (decay would fight the landing step).
-DECAYED = ("lora_A", "lora_B", "rho_a", "rho_b", "theta")
+# pretrained row norms), PoLAR's Stiefel factors (decay would fight the landing step), DeLoRA's A and B (DeLoRA
+# normalises them, so their size does not reach the update; its bound lambda sets the size and is decayed).
+DECAYED = ("lora_A", "lora_B", "rho_a", "rho_b", "theta", "delora_lambda")
 
 
 def decayed(name):
@@ -168,7 +173,8 @@ def riemannian_precondition(pairs, damping):
 
 
 def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), schedule_sum=None, fast=(),
-                   lr_ratio=None, precond_pairs=(), precond=None, angles=(), angle_lr=None):
+                   lr_ratio=None, precond_pairs=(), precond=None, angles=(), angle_lr=None, lambdas=(),
+                   lambda_lr=None):
     """Adam with gradient-norm clipping before each step, the same for every arm; then, for PoLAR and Phase
     PoLAR, the landing field of the clipped gradients, the order of the official PoLAR code.
 
@@ -186,16 +192,23 @@ def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), sc
     preconditioned with damping precond before Adam's moments see them (riemannian_precondition).
     angles and angle_lr: Phase LoRA Dual; the phase angles in angles train at angle_lr, the other
     parameters (the lengths) at lr.
+    lambdas and lambda_lr: DeLoRA; its bounds lambda in lambdas train at lambda_lr, the other parameters (A and B)
+    at lr.
     """
     if precond is not None and not precond_pairs:
         raise ValueError("precond needs precond_pairs")
     if angle_lr is not None and lr_ratio is not None:
         raise ValueError("angle_lr and lr_ratio cannot be combined")
-    if decay is None and lr_ratio is None and angle_lr is None:
+    if lambda_lr is not None and (lr_ratio is not None or angle_lr is not None):
+        raise ValueError("lambda_lr cannot be combined with lr_ratio or angle_lr")
+    if decay is None and lr_ratio is None and angle_lr is None and lambda_lr is None:
         opt = torch.optim.Adam(params, lr=lr, weight_decay=0.0)
     else:
         fast_ids, decay_ids = {id(q) for q in fast}, {id(q) for q in decay_params}
         angle_ids = {id(q) for q in angles}
+        lambda_ids = {id(q) for q in lambdas}
+        if lambda_lr is not None and (not lambda_ids or not lambda_ids <= {id(q) for q in params}):
+            raise ValueError("lambda_lr needs lambdas, a non-empty subset of params")
         if angle_lr is not None and (not angle_ids or not angle_ids <= {id(q) for q in params}):
             raise ValueError("angle_lr needs angles, a non-empty subset of params")
         if lr_ratio is not None and (not fast_ids or not fast_ids <= {id(q) for q in params}):
@@ -206,6 +219,8 @@ def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), sc
         for q in params:
             if angle_lr is not None:
                 rate = angle_lr if id(q) in angle_ids else lr
+            elif lambda_lr is not None:
+                rate = lambda_lr if id(q) in lambda_ids else lr
             else:
                 rate = lr if lr_ratio is None or id(q) in fast_ids else lr / lr_ratio
             shrink = decay is not None and id(q) in decay_ids
@@ -227,16 +242,18 @@ def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), sc
     return opt
 
 
-def attach(model, kind, r, alpha, lam=None):
-    """LoRA and DoRA are PEFT's own implementations. The other kinds replace q_proj and v_proj with the
-    modules of this package, since PEFT has no polar or Stiefel factors."""
-    if kind in ("additive", "dora", "pissa"):
-        # PiSSA (Meng et al., NeurIPS 2024): PEFT's exact-SVD start; it rewrites the base weights to the residual,
-        # the same way at every build, so scoring rebuilds the run's model
-        init = "pissa" if kind == "pissa" else True
+def attach(model, kind, r, alpha, lam=None, delora_lambda=None):
+    """LoRA, DoRA and DeLoRA are PEFT's own implementations. The other kinds replace q_proj and v_proj with the
+    modules of this package, since PEFT has no polar or Stiefel factors. delora_lambda: DeLoRA's start bound
+    (unset: DELORA_LAMBDA); lambda is a trained parameter, so a run's saved weights hold its trained value."""
+    if kind == "delora":
+        return get_peft_model(model, DeloraConfig(
+            r=r, delora_lambda=DELORA_LAMBDA if delora_lambda is None else delora_lambda, module_dropout=0.0,
+            bias="none", target_modules=list(TARGETS), task_type="CAUSAL_LM"))
+    if kind in ("additive", "dora"):
         return get_peft_model(model, LoraConfig(
             r=r, lora_alpha=alpha, lora_dropout=0.0, bias="none", use_dora=kind == "dora",
-            init_lora_weights=init, target_modules=list(TARGETS), task_type="CAUSAL_LM"))
+            target_modules=list(TARGETS), task_type="CAUSAL_LM"))
     for block in model.model.layers:
         # LFM3 convolution layers have no attention, so no q_proj or v_proj; every Qwen3 layer has attention
         if not hasattr(block, "self_attn"):

@@ -1,0 +1,190 @@
+=== riemannian smoke Tue Dec 15 10:18:33 UTC 2026
+train: 10 runs, 8 already done, 2 to run
+  train [1/2] ok     81s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_57d4a6fbb8
+  train [2/2] ok    158s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_89b3b3a1d7
+train: finished, 0 failed
+exit 0
+=== riemannian full Tue Dec 15 10:22:50 UTC 2026
+train: 300 runs, 242 already done, 58 to run
+  train [1/58] ok     84s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_64fd28d7b3
+  train [2/58] ok     83s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_3d5a67e64f
+  train [3/58] ok     84s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_0be9733d8b
+  train [4/58] ok     84s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_a8524e6b73
+  train [5/58] ok     84s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_8cf9e6088d
+  train [6/58] ok    160s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_3757d14c6c
+  train [7/58] ok    160s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_4d74a1c734
+  train [8/58] ok    161s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_33ecc7522b
+  train [9/58] ok    162s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_24ae903c5e
+  train [10/58] ok    161s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_4c8a91e1a6
+  train [11/58] ok     84s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9c055e38f7
+  train [12/58] ok     85s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_af18c2a411
+  train [13/58] ok     84s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_155b6e7431
+  train [14/58] ok     85s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_f2ebedbfb4
+  train [15/58] ok     84s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_31eac0fbea
+  train [16/58] ok     84s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_8bc2d30560
+  train [17/58] ok    160s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_d82e9b40d2
+  train [18/58] ok    165s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_51c5c908ce
+  train [19/58] ok    165s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e4f796fe7
+  train [20/58] ok    164s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_e520d2a968
+  train [21/58] ok    163s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_828f092318
+  train [22/58] ok    163s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_6879bfd168
+  train [23/58] ok     85s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_3c84d80c03
+  train [24/58] ok     85s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_b09625e58e
+  train [25/58] ok     85s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_16b891b4d0
+  train [26/58] ok     86s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_d475635c7e
+  train [27/58] ok     85s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_8671745cb6
+  train [28/58] ok     84s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_b729b8aa89
+  train [29/58] ok    161s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_4a4f77835c
+  train [30/58] ok    161s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_5cb05b90c8
+  train [31/58] ok    161s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_78e0e1d1e5
+  train [32/58] ok    161s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_1d9358dc1a
+  train [33/58] ok    162s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_252ec11c48
+  train [34/58] ok    162s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_04ea847a26
+  train [35/58] ok     85s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_b8e0f34399
+  train [36/58] ok     85s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_a885ebc80c
+  train [37/58] ok     85s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_184052659a
+  train [38/58] ok     85s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_b384f4ef8f
+  train [39/58] ok     85s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_6d296312c1
+  train [40/58] ok     85s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_23eeeca881
+  train [41/58] ok    162s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c009dbe5b0
+  train [42/58] ok    164s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_c25b2b8b70
+  train [43/58] ok    162s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_cf6cb7dd08
+  train [44/58] ok    161s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_2703e91e94
+  train [45/58] ok    163s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_7b678c63b7
+  train [46/58] ok    161s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_696f46d2d2
+  train [47/58] ok     85s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_a170d2f58c
+  train [48/58] ok     85s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_aebe01d3b5
+  train [49/58] ok     85s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_36d8805429
+  train [50/58] ok     84s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_d85fc3a5a0
+  train [51/58] ok     85s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_30edef22cc
+  train [52/58] ok     85s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_72dd248f94
+  train [53/58] ok    161s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_706869375b
+  train [54/58] ok    161s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_b0486ec545
+  train [55/58] ok    161s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_22105df773
+  train [56/58] ok    162s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_51d06bc2c9
+  train [57/58] ok    164s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_39a8819a7c
+  train [58/58] ok    162s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_441b23e91c
+train: finished, 0 failed
+score: 300 runs
+  accuracy  73.33      8s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_57d4a6fbb8
+  accuracy  75.33      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_64fd28d7b3
+  accuracy  77.00      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_3d5a67e64f
+  accuracy  65.67      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_0be9733d8b
+  accuracy   1.00     12s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_a8524e6b73
+  accuracy   1.00     12s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_8cf9e6088d
+  accuracy  82.08      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_89b3b3a1d7
+  accuracy  82.08      7s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_3757d14c6c
+  accuracy  81.40      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_4d74a1c734
+  accuracy  47.44      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_33ecc7522b
+  accuracy  28.07      8s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_24ae903c5e
+  accuracy  26.45      7s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_4c8a91e1a6
+  accuracy  71.33      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9c055e38f7
+  accuracy  76.00      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_af18c2a411
+  accuracy  75.67      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_155b6e7431
+  accuracy  70.00      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_f2ebedbfb4
+  accuracy   1.00     12s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_31eac0fbea
+  accuracy   1.00     12s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_8bc2d30560
+  accuracy  80.55      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_d82e9b40d2
+  accuracy  81.91      8s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_51c5c908ce
+  accuracy  78.33      7s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e4f796fe7
+  accuracy  63.31      7s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_e520d2a968
+  accuracy  26.28      8s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_828f092318
+  accuracy  26.45      7s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_6879bfd168
+  accuracy  74.00      7s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_3c84d80c03
+  accuracy  75.33      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_b09625e58e
+  accuracy  75.00      7s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_16b891b4d0
+  accuracy  64.67      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_d475635c7e
+  accuracy   0.00     17s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_8671745cb6
+  accuracy   1.00     12s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_b729b8aa89
+  accuracy  81.14      7s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_4a4f77835c
+  accuracy  81.23      8s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_5cb05b90c8
+  accuracy  79.44      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_78e0e1d1e5
+  accuracy  60.75      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_1d9358dc1a
+  accuracy  26.54      8s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_252ec11c48
+  accuracy  26.45      8s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_04ea847a26
+  accuracy  73.33      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_b8e0f34399
+  accuracy  73.67      7s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_a885ebc80c
+  accuracy  78.00      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_184052659a
+  accuracy  65.67      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_b384f4ef8f
+  accuracy   1.00     11s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_6d296312c1
+  accuracy   1.00     11s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_23eeeca881
+  accuracy  81.57      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c009dbe5b0
+  accuracy  80.89      8s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_c25b2b8b70
+  accuracy  77.90      7s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_cf6cb7dd08
+  accuracy  57.34      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_2703e91e94
+  accuracy  24.40      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_7b678c63b7
+  accuracy  26.54      7s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_696f46d2d2
+  accuracy  73.00      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_a170d2f58c
+  accuracy  73.67      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_aebe01d3b5
+  accuracy  76.67      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_36d8805429
+  accuracy  65.33      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_d85fc3a5a0
+  accuracy   1.00     11s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_30edef22cc
+  accuracy   1.00     11s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_72dd248f94
+  accuracy  80.55      7s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_706869375b
+  accuracy  81.14      7s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_b0486ec545
+  accuracy  77.82      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_22105df773
+  accuracy  52.99      7s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_51d06bc2c9
+  accuracy  26.54      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_39a8819a7c
+  accuracy  26.54      8s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_441b23e91c
+score (final weights): 300 runs
+  accuracy  73.33      8s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s6_57d4a6fbb8
+  accuracy  76.33      7s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s6_64fd28d7b3
+  accuracy  76.67      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s6_3d5a67e64f
+  accuracy  65.00      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s6_0be9733d8b
+  accuracy   0.00     17s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s6_a8524e6b73
+  accuracy   0.00     17s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s6_8cf9e6088d
+  accuracy  81.57      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s6_89b3b3a1d7
+  accuracy  82.25      7s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s6_3757d14c6c
+  accuracy  80.12      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s6_4d74a1c734
+  accuracy  58.02      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s6_33ecc7522b
+  accuracy  28.07      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s6_24ae903c5e
+  accuracy  26.45      8s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s6_4c8a91e1a6
+  accuracy  72.00      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s7_9c055e38f7
+  accuracy  76.00      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s7_af18c2a411
+  accuracy  75.00      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s7_155b6e7431
+  accuracy  70.00      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s7_f2ebedbfb4
+  accuracy   2.00      5s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s7_31eac0fbea
+  accuracy   0.00     16s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s7_8bc2d30560
+  accuracy  81.74      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s7_d82e9b40d2
+  accuracy  83.28      7s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s7_51c5c908ce
+  accuracy  78.92      7s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s7_8e4f796fe7
+  accuracy  58.53      7s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s7_e520d2a968
+  accuracy  26.37      8s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s7_828f092318
+  accuracy  26.45      7s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s7_6879bfd168
+  accuracy  74.00      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s8_3c84d80c03
+  accuracy  75.33      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s8_b09625e58e
+  accuracy  75.00      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s8_16b891b4d0
+  accuracy  63.33      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s8_d475635c7e
+  accuracy   0.00     16s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s8_8671745cb6
+  accuracy   0.00     16s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s8_b729b8aa89
+  accuracy  81.74      7s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s8_4a4f77835c
+  accuracy  81.14      8s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s8_5cb05b90c8
+  accuracy  78.84      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s8_78e0e1d1e5
+  accuracy  62.80      7s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s8_1d9358dc1a
+  accuracy  26.54      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s8_252ec11c48
+  accuracy  26.54      8s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s8_04ea847a26
+  accuracy  73.33      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s9_b8e0f34399
+  accuracy  74.00      7s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s9_a885ebc80c
+  accuracy  78.00      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s9_184052659a
+  accuracy  66.00      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s9_b384f4ef8f
+  accuracy   0.00     17s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s9_6d296312c1
+  accuracy   0.00     17s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s9_23eeeca881
+  accuracy  82.25      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s9_c009dbe5b0
+  accuracy  82.25      8s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s9_c25b2b8b70
+  accuracy  78.92      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s9_cf6cb7dd08
+  accuracy  63.14      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s9_2703e91e94
+  accuracy  24.40      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s9_7b678c63b7
+  accuracy  26.54      8s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s9_696f46d2d2
+  accuracy  73.00      6s  additive_r64_lr0.0001_e5_svamp_qwen3-1.7b-base_s10_a170d2f58c
+  accuracy  75.00      6s  additive_r64_lr0.0003_e5_svamp_qwen3-1.7b-base_s10_aebe01d3b5
+  accuracy  76.67      6s  additive_r64_lr0.001_e5_svamp_qwen3-1.7b-base_s10_36d8805429
+  accuracy  64.00      6s  additive_r64_lr0.003_e5_svamp_qwen3-1.7b-base_s10_d85fc3a5a0
+  accuracy   0.00     17s  additive_r64_lr0.01_e5_svamp_qwen3-1.7b-base_s10_30edef22cc
+  accuracy   0.00     17s  additive_r64_lr0.03_e5_svamp_qwen3-1.7b-base_s10_72dd248f94
+  accuracy  82.00      8s  additive_r64_lr0.0001_e5_arc_qwen3-1.7b-base_s10_706869375b
+  accuracy  81.40      7s  additive_r64_lr0.0003_e5_arc_qwen3-1.7b-base_s10_b0486ec545
+  accuracy  78.58      8s  additive_r64_lr0.001_e5_arc_qwen3-1.7b-base_s10_22105df773
+  accuracy  63.57      8s  additive_r64_lr0.003_e5_arc_qwen3-1.7b-base_s10_51d06bc2c9
+  accuracy  26.54      7s  additive_r64_lr0.01_e5_arc_qwen3-1.7b-base_s10_39a8819a7c
+  accuracy  26.54      7s  additive_r64_lr0.03_e5_arc_qwen3-1.7b-base_s10_441b23e91c
+exit 0

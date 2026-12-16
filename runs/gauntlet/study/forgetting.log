@@ -51,17 +51,7 @@ dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s14_229c76551c: nll 2.2
 dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s15_1d3aebe894: nll 2.2468, forgetting +0.0063 (32s)
 dora_r64_lr0.00023689644775683582_e5_arc_qwen3-1.7b-base_s16_50558311c2: nll 2.2459, forgetting +0.0054 (32s)
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8893.41it/s]
-pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s12_95c9087061: nll 2.3203, forgetting +0.0798 (30s)
-pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s13_7aa99c8fa9: nll 2.3090, forgetting +0.0685 (29s)
-pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s14_41eca1aa8e: nll 2.3355, forgetting +0.0950 (30s)
-pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s15_aa051b5daa: nll 2.3258, forgetting +0.0853 (30s)
-pissa_r64_lr0.00018871028551663526_e5_svamp_qwen3-1.7b-base_s16_a4167528c7: nll 2.3228, forgetting +0.0823 (30s)
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8797.85it/s]
-pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s12_f64c3e42c4: nll 2.2446, forgetting +0.0042 (30s)
-pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s13_31ca3c5843: nll 2.2458, forgetting +0.0054 (29s)
-pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s14_3757e2ae31: nll 2.2471, forgetting +0.0066 (30s)
-pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s15_d537040dab: nll 2.2437, forgetting +0.0033 (29s)
-pissa_r64_lr3.1414713692677135e-05_e5_arc_qwen3-1.7b-base_s16_e79bb5d653: nll 2.2473, forgetting +0.0068 (29s)
 Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 8147.85it/s]
 polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s12_873233e7ea: nll 2.2603, forgetting +0.0198 (30s)
 polar_r64_lr0.007724616492472393_e5_svamp_qwen3-1.7b-base_s13_d0b5f2866f: nll 2.2717, forgetting +0.0313 (31s)

@@ -1,0 +1,17 @@
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 11106.66it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+additive: 12845.1K trainable, 1119 examples, 3072 tokens/batch, 1-83 rows/step, 130 steps over 5 epochs
+  step    0  ep 0.00  eval 1.6525  (before training)
+  step    13  ep 0.50  eval 0.2804  train 1.2900  13s
+  step    26  ep 1.00  eval 0.4092  train 1.0657  25s
+  step    39  ep 1.50  eval 0.5659  train 0.8339  37s
+  step    52  ep 2.00  eval 0.3191  train 0.6570  50s
+  step    65  ep 2.50  eval 0.6754  train 0.5081  63s
+  step    78  ep 3.00  eval 0.7207  train 0.3936  75s
+  step    91  ep 3.50  eval 0.6440  train 0.3032  88s
+  step   104  ep 4.00  eval 0.6225  train 0.2348  101s
+  step   117  ep 4.50  eval 0.6283  train 0.1806  113s
+  step   130  ep 5.00  eval 0.6301  train 0.1389  126s
+  best eval 0.2804   -> runs/additive_r64_lr0.0024_e5_arc_qwen3-1.7b-base_s9_025f20e042.json
+  weights -> runs/additive_r64_lr0.0024_e5_arc_qwen3-1.7b-base_s9_025f20e042.pt
+  peak VRAM 8.98 GB used, 10.82 GB reserved

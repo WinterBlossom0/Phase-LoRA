@@ -1,4 +1,4 @@
-"""The dora, phase_dora and phase_stiefel kinds: they attach to a real Qwen3 graph, train, keep their
+"""The dora, phase_dora, phase_stiefel and delora kinds: they attach to a real Qwen3 graph, train, keep their
 parameter counts, and the batched-chart path with gradient checkpointing gives the plain path's
 gradients. Also the repetition block of the scorer and the record of valid older code versions."""
 import importlib.util
@@ -20,7 +20,7 @@ spec.loader.exec_module(score)
 
 CONFIG = Qwen3Config(vocab_size=128, hidden_size=64, intermediate_size=128, num_hidden_layers=2,
                      num_attention_heads=4, num_key_value_heads=2, head_dim=16, max_position_embeddings=64)
-NEW_KINDS = ["phase_stiefel", "dora", "phase_dora"]
+NEW_KINDS = ["phase_stiefel", "dora", "phase_dora", "delora"]
 RANK = 8
 
 
@@ -46,7 +46,7 @@ def expected_count(kind):
     total = 0
     for in_f, out_f in ((64, 64), (64, 32)):
         total += RANK * (in_f + out_f)
-        total += {"phase_stiefel": RANK ** 2, "dora": out_f, "phase_dora": out_f}[kind]
+        total += {"phase_stiefel": RANK ** 2, "dora": out_f, "phase_dora": out_f, "delora": 1}[kind]
     return CONFIG.num_hidden_layers * total
 
 
