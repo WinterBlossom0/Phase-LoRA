@@ -7,13 +7,12 @@
 
 ## Highlights
 
-- **The best of six adapters** across three models from two families (Qwen3-0.6B, Qwen3-1.7B, LFM3-1.7B) and four tasks: significantly ahead of LoRA, DoRA, PoLAR and Phase PoLAR, with exactly LoRA's number of parameters.
+- **The best of six adapters** across three models from two families (Qwen3-0.6B, Qwen3-1.7B, LFM3-1.7B) and four tasks: significantly ahead of LoRA, DoRA, PoLAR and Phase PoLAR (chosen after the results), with exactly LoRA's number of parameters.
 - **The phase version beats the original in 25 of 36 head-to-head comparisons** with LoRA, DoRA and PoLAR.
 - **Up to +3.35 chrF++** in translation (Qwen3-0.6B) and **+5.5 points** on SVAMP math (LFM3-1.7B).
 - **Forgets 1.5–3.7× less than LoRA** in 11 of 12 settings: the model stays much closer to the original on ordinary Wikipedia text.
 - **Holds up when every method is tuned:** after a 25-try search each, no rival scores significantly higher, and Phase LoRA forgets significantly less than PoLAR, LoRA+ and Riemannian LoRA.
 - **Wider learning-rate range:** a badly chosen learning rate costs Phase LoRA significantly fewer points than LoRA, DoRA, PoLAR, Riemannian LoRA and LoRA+; it keeps working where LoRA breaks (Qwen3-1.7B, ARC-Challenge at 3e-3: 78.1 vs 26.5).
-- **Steadier:** Phase LoRA varies less between random seeds than LoRA in 10 of 12 settings.
 - **Drop-in:** no extra parameters and no change to what the adapter can express. It also matched LoRA's best accuracy on Hugging Face PEFT's own benchmark and forgot less there too.
 
 ## How it works
@@ -62,7 +61,7 @@ Rank 64, mean of 5 seeds. Translation (En→Tsn = English→Setswana, En→Lug =
 | Phase PoLAR | $\color{blue}{\mathbf{+1.42}}$ | [+0.92, +1.92] | 7 × 10⁻⁷ |
 | Phase DoRA | +0.04 | [−0.33, +0.41] | 0.83 |
 
-Over all three models and four tasks. The effect is how far Phase LoRA is ahead, in units of the normal run-to-run variation: 1 means ahead by about as much as one run typically differs from its method's average. $\color{blue}{\text{Blue}}$: significant (Holm, p < 0.05). Phase DoRA, the other phase adapter, is level with it.
+Over all three models and four tasks. The effect is how far Phase LoRA is ahead, in units of the normal run-to-run variation: 1 means ahead by about as much as one run typically differs from its method's average. $\color{blue}{\text{Blue}}$: significant (Holm, p < 0.05; chosen after the results). Phase DoRA, the other phase adapter, is level with it.
 
 ### Forgetting
 
@@ -155,7 +154,7 @@ Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new
 | Phase LoRA Dual† | 77.6 | 82.4 | +0.135 | +0.003 | −2.2 | +0.9 |
 | DeLoRA | 77.7 | **82.5** | $\color{red}{+0.007}$ | $\color{red}{\mathbf{+0.001}}$ | −0.9 | **+1.2** |
 
-† Phase LoRA with separate learning rates for magnitudes and angles; its tests pool the two tasks, and only its MMLU change differs significantly from Phase LoRA's (lower, p = 0.04).
+† Phase LoRA with separate learning rates for magnitudes and angles; its tests pool the two tasks, and only its MMLU change differs significantly from Phase LoRA's (lower, p = 0.04; chosen after the results).
 
 ---
 
