@@ -1,4 +1,4 @@
-"""The learning-rate study: its design, its selection rule and its planned statistics."""
+"""The learning-rate study: its design, its selection rule and its statistics."""
 import importlib.util
 import math
 import os
@@ -58,7 +58,7 @@ def test_design_has_every_run_once_with_the_main_settings(modules):
         else:
             assert s["lr"] == study.swept_lr(s)
         dual = study.method_of(s) == "dual"
-        # the owner's angle rate, 90 degrees in radians, at every swept rate; the swept rate is the lengths' rate
+        # the fixed angle rate, 90 degrees in radians, at every swept rate; the swept rate is the lengths' rate
         assert s["angle_lr"] == (pytest.approx(math.pi / 2) if dual else None)
         assert not dual or s["kind"] == "polar"
     for method in study.METHODS:

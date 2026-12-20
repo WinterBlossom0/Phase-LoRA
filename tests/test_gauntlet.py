@@ -105,7 +105,7 @@ def test_decay_shrinks_only_the_chosen_parameters_by_exp_minus_d_over_the_run():
         make_optimizer(params_pair(), 1e-3, 1.0, decay=0.5, decay_params=[], schedule_sum=10.0)
 
 
-def test_decayed_names_match_the_plan():
+def test_decayed_names_match_the_design():
     from phase_lora.train_utils import decayed
     assert decayed("base_model.model.layers.0.self_attn.q_proj.lora_A.default.weight")
     assert decayed("base_model.model.layers.0.self_attn.q_proj.lora_B.default.weight")
@@ -333,7 +333,7 @@ def test_family_holm_and_welch(analysis):
     assert rows[0]["p_holm"] == pytest.approx(rows[0]["p"])                # one testable comparison
 
 
-def test_comparison_families_have_the_planned_sizes(analysis, gauntlet):
+def test_comparison_families_have_their_sizes(analysis, gauntlet):
     method = [(d, o, "Phase LoRA") for d in gauntlet.DATASETS for o in gauntlet.METHODS
               if o not in ("Phase LoRA", analysis.DUAL)]
     assert len(method) == 12      # 6 other methods x 2 tasks; Phase LoRA Dual is never in the primary family

@@ -93,9 +93,9 @@ Phase LoRA forgets less than LoRA in 11 of the 12 columns and the least of all s
 
 ### Learning-rate range
 
-Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each, each at its authors' settings except Phase LoRA Dual, whose angles' rate is fixed at π/2 ([plan](docs/lr_study_plan.md)). Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
+Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each, each at its authors' settings except Phase LoRA Dual, whose angles' rate is fixed at π/2. Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
 
-$\color{blue}{\text{Blue}}$: Phase LoRA is significantly better at that rate; $\color{red}{\text{red}}$: significantly worse (Welch, Holm-corrected over each adapter's 12 cells, p < 0.05; planned for LoRA, chosen after the results for the others). \*: still improving when training stopped (in at least 3 of 5 runs).
+$\color{blue}{\text{Blue}}$: Phase LoRA is significantly better at that rate; $\color{red}{\text{red}}$: significantly worse (Welch, Holm-corrected over each adapter's 12 cells, p < 0.05; chosen after the results for every adapter except LoRA). \*: still improving when training stopped (in at least 3 of 5 runs).
 
 **SVAMP**
 
@@ -138,7 +138,7 @@ Points below each adapter's own best learning rate, averaged over the six rates 
 | Phase LoRA Dual | 25.9 | 19.7 | +0.1 | 0.74 |
 | DeLoRA | **13.0** | 24.7 | −3.8 | 0.49 |
 
-p: permutation test; LoRA's is the planned test, the other six adapters' are Holm-corrected over the six. Counted as the plan set out before the runs, LoRA and Phase LoRA have equally wide good zones (rates within 2 points of their best: SVAMP 2, ARC 3, for both); at the rates below their best rate, Phase LoRA loses 0.4 points more (averaged as in the table; p = 0.005).
+p: permutation test; for the six adapters other than LoRA, chosen after the results and Holm-corrected over the six. Counted as rates within 2 points of their own best, LoRA and Phase LoRA have equally wide good zones (SVAMP 2, ARC 3, for both); at the rates below their best rate, Phase LoRA loses 0.4 points more (averaged as in the table; p = 0.005).
 
 ### Tuned comparison
 
@@ -261,7 +261,6 @@ src/phase_lora/       the adapters: polar.py (Phase LoRA, Phase DoRA), stiefel.p
 scripts/              data and model preparation, training, sweep, scoring, analysis, verify_baseline.sh
 tests/                CPU tests
 runs/                 every run's training record, test scores and log (runs/lr_study/, runs/gauntlet/: the two studies)
-docs/                 the plan of the learning-rate study
 peft_benchmark/       PEFT patch and MetaMathQA results
 ```
 

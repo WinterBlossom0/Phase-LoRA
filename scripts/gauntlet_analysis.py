@@ -22,7 +22,7 @@ from phase_lora import RUNS_DIR                           # noqa: E402
 
 LEVEL_SD = 0.5                # "level": the 95% interval of the effect lies within +-0.5 seed SD
 PERMUTATIONS = 10_000
-DUAL = "Phase LoRA Dual"      # added after SVAMP's results: secondary tests only, never in the primary family
+DUAL = "Phase LoRA Dual"      # chosen after the results: secondary tests only, never in the primary family
 
 
 def standardised(baseline, method):
@@ -242,7 +242,7 @@ def main():
             "optimism": {f"{d}|{m}": {"tuning_best_dev": g.best_try(records[(d, m)])["value"],
                                       "final_mean_best_dev": float(np.mean([r["best_eval"] for r in rows]))}
                          for (d, m), rows in final.items()}}
-        # Fixed before any forgetting was measured: the same test as for accuracy, on minus the forgetting
+        # The same test as for accuracy, on minus the forgetting
         # (positive effect: Phase LoRA forgets less), Holm over the 6 comparisons; Phase LoRA Dual on its own, as
         # for accuracy.
         forget = forgetting_scores(final)

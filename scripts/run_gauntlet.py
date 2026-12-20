@@ -200,10 +200,10 @@ def rounds(records):
 
 def fixed_tries(every, datasets=DATASETS, fix=False, dry_run=False, time_limit=False):
     """The tries the final runs use. The first final phase of a dataset fixes their number for that dataset: all its
-    complete rounds (25 unless the time limit stopped tuning), stored in tuning.json. Later phases and the analysis
+    complete rounds (25 unless a time limit stopped tuning), stored in tuning.json. Later phases and the analysis
     read it from there, so the number can never be chosen after seeing results. Each dataset is fixed on its own,
     so one dataset's final runs can start while the other is still tuning. Fewer than TRIALS tries are fixed only
-    with time_limit (the plan's time limit was reached), so a final phase started by mistake during tuning stops.
+    with time_limit (the time limit was reached), so a final phase started by mistake during tuning stops.
     A method added to a dataset whose number is already fixed must reach that same number, and is then stored too.
     Tries already fixed must replay exactly as stored."""
     records = {}
@@ -229,7 +229,7 @@ def fixed_tries(every, datasets=DATASETS, fix=False, dry_run=False, time_limit=F
                 sys.exit(f"no complete round of tries for {dataset}; run --phase tune")
             if complete < TRIALS and not time_limit:
                 sys.exit(f"{dataset}: only {complete} of {TRIALS} rounds of tries are complete; finish tuning, or "
-                         "pass --time-limit-reached if the plan's time limit stopped it")
+                         "pass --time-limit-reached if a time limit stopped it")
             fixed[dataset] = complete
         if complete < fixed[dataset]:
             sys.exit(f"{dataset}: {complete} complete rounds of tries, but {fixed[dataset]} were fixed; "
@@ -309,7 +309,7 @@ def main():
     p.add_argument("--phase", choices=["tune", "final", "score", "all", "forgetting"], required=True)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--time-limit-reached", action="store_true",
-                   help="final phase only: fix fewer than 25 tries because the plan's time limit stopped tuning")
+                   help="final phase only: fix fewer than 25 tries because a time limit stopped tuning")
     p.add_argument("--trials", type=int, default=TRIALS, help="fewer tries for a quick test run; the design has 25")
     p.add_argument("--datasets", nargs="+", choices=DATASETS, default=DATASETS)
     p.add_argument("--methods", nargs="+", choices=list(METHODS), default=list(METHODS))

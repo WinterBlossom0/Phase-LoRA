@@ -36,7 +36,7 @@ from phase_lora import MODEL_DIR, RUNS_DIR
 from phase_lora.run_config import LAM_KINDS, TRAIN_CODE, code_version, parse, run_tag, train_version_ok
 from phase_lora.train_utils import build_data, token_batches
 
-# The protocol. Each value is a decision of the owner.
+# The protocol.
 # The whole design runs end to end in about 43 GPU-hours on one 16 GB laptop GPU (see scripts/reproduce.sh).
 MODELS = ["qwen3-0.6b-base", "qwen3-1.7b-base", "lfm3-1.7b-base"]
 # LFM3-1.7B needs transformers >= 5.18 (its model code), so its runs use .venv-lfm3 (requirements-lfm3.txt);

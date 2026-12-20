@@ -178,7 +178,7 @@ def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), sc
     """Adam with gradient-norm clipping before each step, the same for every arm; then, for PoLAR and Phase
     PoLAR, the landing field of the clipped gradients, the order of the official PoLAR code.
 
-    The main experiment uses no weight decay, a choice of the owner: decay would also pull the phase angles
+    The main experiment uses no weight decay: decay would also pull the phase angles
     toward 0, which the real arms do not get. At zero decay AdamW and Adam make the same update.
 
     The two studies add the options below; with all of them unset, this is the optimizer of the main experiment,

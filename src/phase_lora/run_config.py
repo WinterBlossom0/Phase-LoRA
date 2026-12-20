@@ -100,7 +100,7 @@ def parse(argv=None):
     return args
 
 
-# Added after the main experiment: left out of the hash while unset, so older runs keep their file names.
+# Left out of the hash while unset, so runs without them keep their file names.
 OPTIONAL = ("decay", "lr_ratio", "precond", "prune_epoch", "angle_lr", "delora_lambda", "lambda_lr")
 
 

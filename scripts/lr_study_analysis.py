@@ -1,8 +1,8 @@
-"""Analysis of the learning-rate study, as fixed in docs/lr_study_plan.md.
+"""Analysis of the learning-rate study.
 
   python scripts/lr_study_analysis.py                    # every run must be trained and scored
   python scripts/lr_study_analysis.py --allow-partial    # descriptive tables of what exists (smoke test)
-  python scripts/lr_study_analysis.py --seeds 6 7 8      # complete seeds only (the plan's rule if time runs out)
+  python scripts/lr_study_analysis.py --seeds 6 7 8      # complete seeds only
 
 Writes runs/lr_study/analysis.json and runs/lr_study/fig_lr_curves.pdf.
 """
@@ -24,7 +24,7 @@ from phase_lora.run_config import parse, run_tag          # noqa: E402
 NAMES = {"additive": "LoRA", "polar": "Phase LoRA", "dora": "DoRA", "stiefel": "PoLAR",
          "riemannian": "Riemannian LoRA", "loraplus": "LoRA+", "dual": "Phase LoRA Dual",
          "delora": "DeLoRA"}
-# added after the planned LoRA-vs-Phase LoRA results: secondary comparisons only
+# the other adapters: each compared with Phase LoRA on its own
 ADDED = ("dora", "stiefel", "riemannian", "loraplus", "dual", "delora")
 DRAWS = 10_000
 GOOD_ZONE_POINTS = 2.0
@@ -282,7 +282,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--allow-partial", action="store_true", help="describe what exists; no tests")
     p.add_argument("--seeds", nargs="+", type=int, default=study.SEEDS,
-                   help="analyse these seeds only (the plan's rule when the time limit stops the study)")
+                   help="analyse these seeds only (complete seeds when a time limit stops the study)")
     a = p.parse_args()
     seeds = sorted(a.seeds)
     if not set(seeds) <= set(study.SEEDS):
@@ -291,15 +291,15 @@ def main():
     records, missing = load(every, a.allow_partial, seeds)
     if not records:
         sys.exit("no trained and scored runs yet")
-    out = {"plan": "docs/lr_study_plan.md", "seeds": seeds, "runs": len(records), "missing": len(missing),
+    out = {"seeds": seeds, "runs": len(records), "missing": len(missing),
            "cells": describe(records)}
     figure(records, RUNS_DIR / "fig_lr_curves.pdf")
     if not missing:
         rng = np.random.default_rng(0)
         everything = cells(records, "test_final")
-        # the planned tests see only LoRA and Phase LoRA, so their numbers (and random draws) stay as planned
-        planned = [r for r in records if r["method"] in ("additive", "polar")]
-        final, best = cells(planned, "test_final"), cells(planned, "test_best")
+        # the LoRA-vs-Phase LoRA tests see only those two, so the other adapters change none of their numbers or draws
+        pair = [r for r in records if r["method"] in ("additive", "polar")]
+        final, best = cells(pair, "test_final"), cells(pair, "test_best")
         def tested(function):
             """The statistic with its permutation p and bootstrap interval, each from generator seed 0."""
             return {"value": function(final),
@@ -315,7 +315,7 @@ def main():
             "regret_below": {f"{NAMES[k]}|{d}": v for (k, d), v in regrets(final, "below").items()},
             "regret_above": {f"{NAMES[k]}|{d}": v for (k, d), v in regrets(final, "above").items()},
             "contribution_per_rate": contributions(final)}
-        picks = select_per_seed(planned)
+        picks = select_per_seed(pair)
         h2, p_values = {}, []
         for dataset in study.DATASETS:
             lora = [picks[("additive", dataset, s)]["test_best"] for s in seeds]
@@ -337,9 +337,9 @@ def main():
             "good_zone_final": {f"{NAMES[k]}|{d}": good_zone(everything, k, d)
                                 for k in study.METHODS for d in study.DATASETS},
             "per_rate_final": per_rate}
-        # DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA Dual and DeLoRA, added after the results above: the same
-        # statistic D with each as the baseline, Holm over the added methods; and, chosen after the results, the
-        # per-rate test above with each as the baseline, Holm over each method's 12 rates and tasks
+        # chosen after the results: for DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA Dual and DeLoRA, the same
+        # statistic D with each as the baseline, Holm over these six; and the per-rate test above with each as the
+        # baseline, Holm over each method's 12 rates and tasks
         added = {}
         for method in [k for k in ADDED if k in study.METHODS]:
             function = lambda t, method=method: statistic(t, baseline=method)  # noqa: E731

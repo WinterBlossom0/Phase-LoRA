@@ -7,9 +7,8 @@ Inputs:  the design of scripts/run_sweep.py and runs/selected_hparams.json (whic
          runs/test/ (greedy: SVAMP, ARC, and translation seed 1), runs/test_loss/ (teacher-forced test loss),
          runs/test*/base_*.json (untrained models).
 Outputs: paper/generated/numbers.json, tab_*.tex, fig_*.pdf.
-The tests and sensitivity analyses were fixed before the Setswana, SVAMP and ARC runs and apply unchanged to Luganda,
-which was added after those results. The "post_hoc" entry of numbers.json holds analyses added after the results were
-seen; the paper reports them as such.
+The "post_hoc" entry of numbers.json holds analyses chosen after the results were seen; the paper reports them as
+such.
 """
 
 import json
@@ -326,7 +325,7 @@ def trainable(kind, model, rank):
 
 
 # ---------------------------------------------------------------- post-hoc analyses
-# Added after the results were seen; reported as post hoc.
+# Chosen after the results were seen; reported as post hoc.
 
 def setup_effects(runs):
     """setup -> standardised phase-minus-real difference (Cohen's d, pooled sd) of the task metric, and its variance."""

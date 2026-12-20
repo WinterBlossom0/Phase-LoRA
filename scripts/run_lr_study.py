@@ -1,5 +1,5 @@
-"""Learning-rate study: LoRA and Phase LoRA at six learning rates, five seeds each; DoRA, PoLAR, Riemannian LoRA,
-LoRA+, Phase LoRA Dual and DeLoRA added after the first results. Resumable.
+"""Learning-rate study: LoRA, Phase LoRA, DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA Dual and DeLoRA at six
+learning rates, five seeds each. Resumable.
 
   python scripts/run_lr_study.py --phase train          # the 480 training runs
   python scripts/run_lr_study.py --phase score          # test scores of the best-dev and the final weights
@@ -7,10 +7,10 @@ LoRA+, Phase LoRA Dual and DeLoRA added after the first results. Resumable.
   python scripts/run_lr_study.py --phase all --dry-run  # list what is left, start nothing
   python scripts/run_lr_study.py --phase train --only-seed 6 --only-lr 1e-3 3e-2   # a subset
 
-The plan, fixed before the first run: docs/lr_study_plan.md. Every setting other than the learning rate is the
+Every setting other than the learning rate is the
 setting of the main experiment (scripts/run_sweep.py); PoLAR's landing weight, Riemannian LoRA's damping,
 LoRA+'s rate ratio and DeLoRA's start bound are fixed at their authors' values; Phase LoRA Dual's angle rate is
-fixed at the owner's value. Results go to runs/lr_study/, apart from the main runs.
+fixed at 90 degrees. Results go to runs/lr_study/, apart from the main runs.
 """
 
 import argparse
@@ -34,8 +34,8 @@ from phase_lora.run_config import parse, run_tag          # noqa: E402
 
 MODEL = "qwen3-1.7b-base"
 DATASETS = ["svamp", "arc"]
-# the study's methods, named by their kind: LoRA, Phase LoRA; DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA
-# Dual and DeLoRA added after the results. "riemannian" and "loraplus" are not kinds of their own: both are the
+# the study's methods, named by their kind: LoRA, Phase LoRA, DoRA, PoLAR, Riemannian LoRA, LoRA+, Phase LoRA
+# Dual and DeLoRA. "riemannian" and "loraplus" are not kinds of their own: both are the
 # additive kind (PEFT's LoRA), with the Riemannian preconditioner on (--precond) or with B's rate a multiple of A's
 # (--lr-ratio).
 # "dual" is the polar kind with the phase angles at their own rate (--angle-lr).
@@ -52,7 +52,7 @@ RIEMANNIAN_DAMPING = 1e-6
 # its code, the study's learning rate is A's rate and B trains at ratio x that rate. train_compare.py takes B's rate
 # as --lr and trains A at --lr / --lr-ratio, so the study passes --lr as the swept rate x the ratio.
 LORAPLUS_RATIO = 8.0
-# Phase LoRA Dual's angle rate: 90 degrees, the owner's value, in radians (the unit of the phase angles), the same
+# Phase LoRA Dual's angle rate: 90 degrees in radians (the unit of the phase angles), the same
 # at every swept rate; the study's learning rate is the rate of the lengths.
 DUAL_ANGLE_LR = math.pi / 2
 LEARNING_RATES = [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2]
