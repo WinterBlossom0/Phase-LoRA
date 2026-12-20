@@ -278,4 +278,4 @@ peft_benchmark/       PEFT patch and MetaMathQA results
 
 ## License
 
-MIT for the code. The translation adapters are trained on MAFAND-MT (CC BY-NC 4.0), so they are for non-commercial use.
+MIT for the code and the adapters, except that the translation adapters (English→Setswana, English→Luganda) are for non-commercial use, since they are trained on MAFAND-MT (CC BY-NC 4.0). Using an adapter also means using its base model, under that model's license: Apache-2.0 (Qwen3) or the LFM Open License v1.0 (LFM3). Other training data: SVAMP (MIT), ARC (CC BY-SA 4.0).

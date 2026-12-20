@@ -238,6 +238,7 @@ def model_card(by_model, studies):
     return f"""---
 license: other
 license_name: mixed
+license_link: https://huggingface.co/WinterBlossom/{REPO}#license
 base_model:
 {bases}
 tags:
@@ -316,8 +317,11 @@ layers have no `q_proj` or `v_proj`, so its adapters sit on its 11 attention lay
 
 ## License
 
-Base models: {licenses}. Training data: MAFAND-MT (CC BY-NC 4.0, so the translation adapters are for
-non-commercial use), SVAMP (MIT), ARC (CC BY-SA 4.0).
+Adapters: MIT, the license of the code ([LICENSE]({GITHUB}/blob/main/LICENSE)), except that the translation adapters
+(`en-setswana`, `en-luganda`) are for non-commercial use, since their training data, MAFAND-MT, is CC BY-NC 4.0. Using an adapter also means using
+its base model, under that model's license.
+
+Base models: {licenses}. Training data: MAFAND-MT (CC BY-NC 4.0), SVAMP (MIT), ARC (CC BY-SA 4.0).
 
 ## Citation
 
