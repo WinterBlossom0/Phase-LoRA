@@ -2,7 +2,7 @@
 
 **Low-rank adapters in polar coordinates: every weight of the adapter becomes a magnitude and an angle. Same parameters, same expressiveness, better fine-tuning.**
 
-**Paper:** [Phase LoRA: Low-Rank Adapters in Polar Coordinates](https://doi.org/10.5281/zenodo.24393045) (preprint, Zenodo, DOI [10.5281/zenodo.24393045](https://doi.org/10.5281/zenodo.24393045))
+**Paper:** [Phase LoRA: Low-Rank Adapters in Polar Coordinates](https://doi.org/10.5281/zenodo.25455455) (preprint, Zenodo, DOI [10.5281/zenodo.25455455](https://doi.org/10.5281/zenodo.25455455))
 **Adapters:** the 920 adapters of the main experiment, the learning-rate study and the tuned comparison on Hugging Face: [WinterBlossom/phase-lora](https://huggingface.co/WinterBlossom/phase-lora)
 
 ## Highlights
@@ -271,8 +271,8 @@ peft_benchmark/       PEFT patch and MetaMathQA results
   author    = {Ovalekar, Vihaan},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24393045},
-  url       = {https://doi.org/10.5281/zenodo.24393045}
+  doi       = {10.5281/zenodo.25455455},
+  url       = {https://doi.org/10.5281/zenodo.25455455}
 }
 ```
 

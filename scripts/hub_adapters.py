@@ -38,7 +38,7 @@ from phase_lora import RUNS_DIR
 from phase_lora.train_utils import attach
 
 GITHUB = "https://github.com/WinterBlossom0/Phase-LoRA"
-PAPER = "https://doi.org/10.5281/zenodo.24393045"
+PAPER = "https://doi.org/10.5281/zenodo.25455455"
 # Hub repository and pinned revision of each base model, as scripts/prepare_models.py downloads them
 BASES = {"qwen3-0.6b-base": ("Qwen/Qwen3-0.6B-Base", "da87bfb608c14b7cf20ba1ce41287e8de496c0cd"),
          "qwen3-1.7b-base": ("Qwen/Qwen3-1.7B-Base", "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"),
@@ -331,7 +331,7 @@ Base models: {licenses}. Training data: MAFAND-MT (CC BY-NC 4.0), SVAMP (MIT), A
   author    = {{Ovalekar, Vihaan}},
   year      = {{2026}},
   publisher = {{Zenodo}},
-  doi       = {{10.5281/zenodo.24393045}},
+  doi       = {{10.5281/zenodo.25455455}},
   url       = {{{PAPER}}}
 }}
 ```
