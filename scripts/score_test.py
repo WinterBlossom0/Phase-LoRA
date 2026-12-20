@@ -14,7 +14,7 @@ arc:        the option letter with the highest next-token logit after the prompt
 loss mode:  every dataset's teacher-forced test loss, computed as train_compare computes the
             dev loss (mean loss per reply token, end token included), to runs/test_loss/.
 
-Runs under python3 (the default env has sacrebleu). Takes the shared GPU lock for
+Runs in .venv (.venv-lfm3 for LFM3-1.7B runs). Takes the shared GPU lock for
 its whole run. Per-item results go to runs/<mode dir>/<tag>.json, so two methods can be
 compared question by question; a score that is current for its run is never redone.
 """
@@ -94,10 +94,11 @@ def load_run(result, device="cuda", weights_key="weights"):
     tok = AutoTokenizer.from_pretrained(model_dir, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(model_dir, dtype=torch.bfloat16, trust_remote_code=True).to(device)
     model.requires_grad_(False)
-    model = attach(model, args["kind"], args["rank"], args["alpha"], lam=args["lam"])
+    model = attach(model, args["kind"], args["rank"], args["alpha"], lam=args["lam"],
+                   delora_lambda=args.get("delora_lambda"))
     if result[weights_key] is not None:
         weights = torch.load(RUNS_DIR / result[weights_key], map_location=device)
-        missing_keys, unexpected = model.load_state_dict(weights, strict=False)
+        _, unexpected = model.load_state_dict(weights, strict=False)
         names = {name for name, _ in model.named_parameters()}
         if unexpected or not set(weights) <= names:
             sys.exit(f"{result['tag']}: saved weights do not fit the rebuilt adapter: {unexpected[:3]}")
@@ -190,7 +191,7 @@ def generate(tok, model, prompts, max_new_tokens):
     batching = ContinuousBatchingConfig(num_blocks=CB_BLOCKS, block_size=CB_BLOCK_SIZE, max_batch_tokens=CB_BATCH_TOKENS,
                                         max_requests_per_batch=CB_REQUESTS, use_async_batching=False,
                                         use_cuda_graph=False, allow_block_sharing=False)
-    inner = model.get_base_model() if hasattr(model, "get_base_model") else model   # PEFT wraps additive
+    inner = model.get_base_model() if hasattr(model, "get_base_model") else model   # PEFT wraps additive, dora and delora
     manager = inner.init_continuous_batching(generation_config=config, continuous_batching_config=batching)
     request_ids = manager.add_requests(inputs=ids, max_new_tokens=max_new_tokens)
     manager.start()

@@ -42,6 +42,8 @@ def test_prompt_batches_left_pad_and_keep_every_prompt(monkeypatch):
 
 @pytest.fixture(scope="module")
 def tok():
+    if not (score.MODEL_DIR / "qwen3-0.6b-base").is_dir():
+        pytest.skip("needs the tokenizer (scripts/prepare_models.py)")
     from transformers import AutoTokenizer
     return AutoTokenizer.from_pretrained(score.MODEL_DIR / "qwen3-0.6b-base")
 
@@ -55,6 +57,8 @@ def test_newline_tokens_end_a_reply_at_its_first_newline(tok):
 
 def test_fixed_kv_cache_holds_every_generation_task(tok):
     """A full cache evicts requests, which would make outputs depend on timing."""
+    if not (ROOT / "data" / "MANIFEST.json").exists():
+        pytest.skip("needs the prepared data (scripts/prepare_data.py)")
     for dataset in (*score.TRANSLATION, "svamp"):
         lengths = [len(tok(prompt, add_special_tokens=False)["input_ids"])
                    for split in ("dev", "test") for prompt, _ in score.LOCAL_PAIRS[dataset](split)]

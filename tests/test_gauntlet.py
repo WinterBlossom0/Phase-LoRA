@@ -43,7 +43,7 @@ def test_stored_runs_keep_their_file_names():
         if "tag" not in result:
             continue
         settings = {**result["args"], "decay": None, "lr_ratio": None, "precond": None, "prune_epoch": None,
-                    "angle_lr": None}
+                    "angle_lr": None, "delora_lambda": None, "lambda_lr": None}
         assert run_tag(settings) == result["tag"]
         checked += 1
     if not checked:

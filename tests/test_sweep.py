@@ -44,14 +44,14 @@ def runs_dir(tmp_path, monkeypatch):
 def test_selects_lowest_dev_loss(runs_dir):
     write_grid(runs_dir)
     chosen = sweep.select(EVERY)
-    arms = [arm for block in sweep.BLOCKS for arm in sweep.block_arms(block)]
-    assert len(chosen) == len(arms) == len(set(arms)), "one selection per arm, no arm in two blocks"
+    arms = list(sweep.arms())
+    assert len(chosen) == len(arms) == len(set(arms)), "one selection per arm"
     for key, entry in chosen.items():
         assert entry["selected"]["lr"] == 1e-3, key
         expected_lam = 5e-3 if key.split("|")[2] in LAM_KINDS else None
         assert entry["selected"]["lam"] == expected_lam, key
     main = list(sweep.main_runs(EVERY, chosen))
-    assert len(main) == sum(len(list(sweep.block_arms(block))) * len(block["seeds"]) for block in sweep.BLOCKS)
+    assert len(main) == len(arms) * len(sweep.SEEDS)
     assert all(vars(parse(argv))["lr"] == 1e-3 for argv in main)
 
 
@@ -140,7 +140,7 @@ def test_list_phase_prints_every_main_run_once_and_filters(runs_dir, monkeypatch
         return capsys.readouterr().out.split()
 
     everything = listed()
-    expected = sum(len(list(sweep.block_arms(block))) * len(block["seeds"]) for block in sweep.BLOCKS)
+    expected = len(list(sweep.arms())) * len(sweep.SEEDS)
     assert len(everything) == len(set(everything)) == expected == 360
     seed1_translation = listed("--datasets", "mafand_tsn", "--seeds", "1")
     assert len(seed1_translation) == 3 * 6, "3 models x 6 kinds"

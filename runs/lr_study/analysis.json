@@ -33,7 +33,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA",
@@ -58,7 +59,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA",
@@ -83,7 +85,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA",
@@ -108,7 +111,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA",
@@ -133,7 +137,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "LoRA",
@@ -158,7 +163,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "LoRA",
@@ -183,7 +189,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "LoRA",
@@ -208,7 +215,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "LoRA",
@@ -233,7 +241,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "LoRA",
@@ -258,7 +267,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "LoRA",
@@ -283,7 +293,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "LoRA",
@@ -308,7 +319,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -333,7 +345,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -358,7 +371,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -383,7 +397,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -408,7 +423,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -433,7 +449,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "DeLoRA",
@@ -458,7 +475,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -483,7 +501,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -508,7 +527,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DeLoRA",
@@ -533,7 +553,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "DeLoRA",
@@ -558,7 +579,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "DeLoRA",
@@ -583,7 +605,8 @@
    },
    "diverged": 0,
    "broke_down": 1,
-   "never_improved": 1
+   "never_improved": 1,
+   "still_improving": 3
   },
   {
    "method": "DeLoRA",
@@ -608,7 +631,8 @@
    },
    "diverged": 0,
    "broke_down": 1,
-   "never_improved": 1
+   "never_improved": 1,
+   "still_improving": 2
   },
   {
    "method": "DoRA",
@@ -633,7 +657,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DoRA",
@@ -658,7 +683,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DoRA",
@@ -683,7 +709,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DoRA",
@@ -708,7 +735,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "DoRA",
@@ -733,7 +761,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "DoRA",
@@ -758,7 +787,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "DoRA",
@@ -783,7 +813,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "DoRA",
@@ -808,7 +839,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "DoRA",
@@ -833,7 +865,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "DoRA",
@@ -858,7 +891,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 4
   },
   {
    "method": "DoRA",
@@ -883,7 +917,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "DoRA",
@@ -908,7 +943,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA Dual",
@@ -933,7 +969,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA Dual",
@@ -958,7 +995,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA Dual",
@@ -983,7 +1021,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA Dual",
@@ -1008,7 +1047,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Phase LoRA Dual",
@@ -1033,7 +1073,8 @@
    },
    "diverged": 0,
    "broke_down": 1,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Phase LoRA Dual",
@@ -1058,7 +1099,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Phase LoRA Dual",
@@ -1083,7 +1125,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Phase LoRA Dual",
@@ -1108,7 +1151,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Phase LoRA Dual",
@@ -1133,7 +1177,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 5
   },
   {
    "method": "Phase LoRA Dual",
@@ -1158,7 +1203,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 5
   },
   {
    "method": "Phase LoRA Dual",
@@ -1183,7 +1229,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA Dual",
@@ -1208,7 +1255,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1233,7 +1281,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1258,7 +1307,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1283,7 +1333,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1308,7 +1359,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 4
   },
   {
    "method": "LoRA+",
@@ -1333,7 +1385,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "LoRA+",
@@ -1358,7 +1411,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1383,7 +1437,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "LoRA+",
@@ -1408,7 +1463,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 4
   },
   {
    "method": "LoRA+",
@@ -1433,7 +1489,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "LoRA+",
@@ -1458,7 +1515,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1483,7 +1541,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "LoRA+",
@@ -1508,7 +1567,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA",
@@ -1533,7 +1593,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA",
@@ -1558,7 +1619,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA",
@@ -1583,7 +1645,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA",
@@ -1608,7 +1671,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Phase LoRA",
@@ -1633,7 +1697,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Phase LoRA",
@@ -1658,7 +1723,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Phase LoRA",
@@ -1683,7 +1749,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Phase LoRA",
@@ -1708,7 +1775,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Phase LoRA",
@@ -1733,7 +1801,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "Phase LoRA",
@@ -1758,7 +1827,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "Phase LoRA",
@@ -1783,7 +1853,8 @@
    },
    "diverged": 0,
    "broke_down": 1,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 4
   },
   {
    "method": "Phase LoRA",
@@ -1808,7 +1879,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "Riemannian LoRA",
@@ -1833,7 +1905,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Riemannian LoRA",
@@ -1858,7 +1931,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Riemannian LoRA",
@@ -1883,7 +1957,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Riemannian LoRA",
@@ -1908,7 +1983,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "Riemannian LoRA",
@@ -1933,7 +2009,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Riemannian LoRA",
@@ -1958,7 +2035,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Riemannian LoRA",
@@ -1983,7 +2061,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "Riemannian LoRA",
@@ -2008,7 +2087,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Riemannian LoRA",
@@ -2033,7 +2113,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 2
   },
   {
    "method": "Riemannian LoRA",
@@ -2058,7 +2139,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "Riemannian LoRA",
@@ -2083,7 +2165,8 @@
    },
    "diverged": 0,
    "broke_down": 4,
-   "never_improved": 4
+   "never_improved": 4,
+   "still_improving": 1
   },
   {
    "method": "Riemannian LoRA",
@@ -2108,7 +2191,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   },
   {
    "method": "PoLAR",
@@ -2133,7 +2217,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "PoLAR",
@@ -2158,7 +2243,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "PoLAR",
@@ -2183,7 +2269,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "PoLAR",
@@ -2208,7 +2295,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 0
   },
   {
    "method": "PoLAR",
@@ -2233,7 +2321,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "PoLAR",
@@ -2258,7 +2347,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "PoLAR",
@@ -2283,7 +2373,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 5
   },
   {
    "method": "PoLAR",
@@ -2308,7 +2399,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 3
   },
   {
    "method": "PoLAR",
@@ -2333,7 +2425,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 4
   },
   {
    "method": "PoLAR",
@@ -2358,7 +2451,8 @@
    },
    "diverged": 0,
    "broke_down": 0,
-   "never_improved": 0
+   "never_improved": 0,
+   "still_improving": 1
   },
   {
    "method": "PoLAR",
@@ -2383,7 +2477,8 @@
    },
    "diverged": 0,
    "broke_down": 4,
-   "never_improved": 4
+   "never_improved": 4,
+   "still_improving": 1
   },
   {
    "method": "PoLAR",
@@ -2408,7 +2503,8 @@
    },
    "diverged": 0,
    "broke_down": 5,
-   "never_improved": 5
+   "never_improved": 5,
+   "still_improving": 0
   }
  ],
  "H1": {

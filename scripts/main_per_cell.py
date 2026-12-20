@@ -24,10 +24,10 @@ def values():
     selected = json.loads((pa.RUNS / "selected_hparams.json").read_text())
     every = {model: pa.run_sweep.eval_every(model) for model in pa.MODELS}
     out = {}
-    for seed in pa.MAIN["seeds"]:
-        for model, dataset, rank, kind in pa.run_sweep.block_arms(pa.MAIN):
-            pick = selected[f"{model}|{dataset}|{kind}|{rank}"]["selected"]
-            argv = pa.run_sweep.argv_for(model, dataset, kind, rank, pick["lr"], pick["lam"], seed,
+    for seed in pa.run_sweep.SEEDS:
+        for model, dataset, kind in pa.run_sweep.arms():
+            pick = selected[f"{model}|{dataset}|{kind}|{pa.MAIN_RANK}"]["selected"]
+            argv = pa.run_sweep.argv_for(model, dataset, kind, pa.MAIN_RANK, pick["lr"], pick["lam"], seed,
                                          pa.run_sweep.EPOCHS, every[model][dataset])
             tag = pa.run_tag(vars(pa.parse(argv)))
             run = json.loads((pa.RUNS / f"{tag}.json").read_text())
@@ -53,10 +53,10 @@ def tests(arms, field, higher_is_better):
         for model in pa.MODELS:
             for dataset in pa.DATASETS:
                 phase, rival = arms[("polar", dataset, model)][field], arms[(other, dataset, model)][field]
-                better = statistics.mean(phase) > statistics.mean(rival)
+                difference = statistics.mean(phase) - statistics.mean(rival)
                 rows.append({"model": model, "dataset": dataset, "phase_lora": statistics.mean(phase),
                              "other": statistics.mean(rival),
-                             "phase_better": better if higher_is_better else not better,
+                             "phase_better": difference > 0 if higher_is_better else difference < 0,
                              "p": float(stats.ttest_ind(phase, rival, equal_var=False).pvalue)})
         if any(math.isnan(row["p"]) for row in rows):
             raise ValueError(f"an untestable cell against {other}: the family would be smaller than the 12 reported")

@@ -110,7 +110,6 @@ class PhaseStiefel(nn.Module):
         super().__init__()
         self.base = base.requires_grad_(False)
         out_f, in_f = base.weight.shape
-        self.r = r
         for name, d in (("x", out_f), ("y", in_f)):
             # The stacked real form starts on St(d, 2r), as real PoLAR's factors do at rank 2r;
             # rho and phi are its polar coordinates.

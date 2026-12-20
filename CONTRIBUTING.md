@@ -3,7 +3,7 @@
 Thanks for helping. The most useful contributions are:
 
 - **Bug reports**: something crashes or gives a wrong result.
-- **Reproduction reports**: you reran a result from the README. Tell us your numbers, whether they match, your GPU and your library versions.
+- **Reproduction reports**: you reran a result from the README. Tell me your numbers, whether they match, your GPU and your library versions.
 - **Fixes** to code or documentation.
 
 The experiments behind the paper are finished. A change that would alter the reported numbers needs a rerun, so please open an issue first.

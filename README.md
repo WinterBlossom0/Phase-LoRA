@@ -3,7 +3,7 @@
 **Low-rank adapters in polar coordinates: every weight of the adapter becomes a magnitude and an angle. Same parameters, same expressiveness, better fine-tuning.**
 
 **Paper:** [Phase LoRA: Low-Rank Adapters in Polar Coordinates](https://doi.org/10.5281/zenodo.24393045) (preprint, Zenodo, DOI [10.5281/zenodo.24393045](https://doi.org/10.5281/zenodo.24393045))
-**Adapters:** all 360 trained adapters on Hugging Face: [WinterBlossom/phase-lora](https://huggingface.co/WinterBlossom/phase-lora)
+**Adapters:** the 360 adapters of the main experiment on Hugging Face: [WinterBlossom/phase-lora](https://huggingface.co/WinterBlossom/phase-lora)
 
 ## Highlights
 
@@ -93,7 +93,7 @@ Phase LoRA forgets less than LoRA in 11 of the 12 columns and the least of all s
 
 ### Learning-rate range
 
-Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each. LoRA and Phase LoRA were planned; the other six were added after the LoRA and Phase LoRA results, each at its authors' settings ([plan](docs/lr_study_plan.md)). Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
+Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each. LoRA and Phase LoRA were planned; the other six were added after the LoRA and Phase LoRA results: each other method at its authors' settings, and Phase LoRA Dual with its angles' rate fixed at π/2 ([plan](docs/lr_study_plan.md)). Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
 
 $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better at that rate; $\color{red}{\text{red}}$: significantly worse (Welch, Holm-corrected over each adapter's 12 cells, p < 0.05; planned for LoRA, chosen after the results for the others). \*: still improving when training stopped (in at least 3 of 5 runs).
 
@@ -138,7 +138,7 @@ Points below each adapter's own best learning rate, averaged over the six rates 
 | Phase LoRA Dual | 25.9 | 19.7 | +0.1 | 0.74 |
 | DeLoRA | **13.0** | 24.7 | −3.8 | 0.49 |
 
-p: permutation test; LoRA's is the planned test, the six added adapters' are Holm-corrected over the six.
+p: permutation test; LoRA's is the planned test, the six added adapters' are Holm-corrected over the six. Counted as the plan set out before the runs, LoRA and Phase LoRA have equally wide good zones (rates within 2 points of their best: SVAMP 2, ARC 3, for both); at the rates below their best rate, Phase LoRA loses 0.4 points more (averaged as in the table; p = 0.005).
 
 ### Tuned comparison
 
@@ -188,12 +188,13 @@ bash scripts/reproduce.sh            # the full experiment, ~43 GPU-hours on one
 python scripts/main_per_cell.py      # the blue and red marks of the main tables (after reproduce.sh)
 python scripts/run_lr_study.py --phase all   # the learning-rate study, ~18 GPU-hours
 python scripts/lr_study_analysis.py          # its statistics and figure
-python scripts/run_gauntlet.py --phase all   # the tuned comparison; then --phase forgetting, gauntlet_analysis.py, mmlu_0shot.py
+python scripts/run_gauntlet.py --phase all   # the tuned comparison; then --phase forgetting and gauntlet_analysis.py
+python scripts/mmlu_0shot.py base runs/gauntlet/study/*_s1[2-6]_*.json && python scripts/mmlu_0shot.py --summary   # its MMLU change
 ```
 
 LFM3-1.7B needs a newer transformers than the Qwen3 runs: build `.venv-lfm3` from `requirements-lfm3.txt` (commands at its top); the scripts pick it for the LFM3-1.7B runs.
 
-`verify_baseline.sh` downloads the pinned data and the Qwen3 base models on its first run, retrains the stored LoRA run on SVAMP (Qwen3-0.6B, seed 1) and prints the stored and the new accuracy side by side: both 70.33, with 300/300 identical answers on an RTX 5080 Laptop GPU. `reproduce.sh` runs everything else (grid, main runs, scoring, forgetting, analysis) and resumes after a crash. The forgetting numbers above were measured on one NVIDIA H100 with `scripts/modal_forgetting.py`; `scripts/forgetting.py` measures them on any GPU, about 1.5 hours on a 16 GB laptop GPU. Every run's training record, per-item test scores and log are in `runs/`; the trained weights are not in git.
+`verify_baseline.sh` downloads the pinned data and the Qwen3 base models on its first run, retrains the stored LoRA run on SVAMP (Qwen3-0.6B, seed 1) and prints the stored and the new accuracy side by side: both 70.33, with 300/300 identical answers on an RTX 5080 Laptop GPU. `reproduce.sh` runs everything else (grid, main runs, scoring, forgetting, analysis) and resumes after a crash. The main experiment's forgetting numbers were measured on one NVIDIA H100 with `scripts/modal_forgetting.py`, the tuned comparison's on an RTX 5080 Laptop GPU with `scripts/forgetting.py`; `scripts/forgetting.py` measures them on any GPU, about 1.5 hours on a 16 GB laptop GPU. Every run's training record, per-item test scores and log are in `runs/`; the trained weights are not in git.
 
 ---
 
@@ -279,4 +280,4 @@ peft_benchmark/       PEFT patch and MetaMathQA results
 
 ## License
 
-MIT
+MIT for the code. The translation adapters are trained on MAFAND-MT (CC BY-NC 4.0), so they are for non-commercial use.

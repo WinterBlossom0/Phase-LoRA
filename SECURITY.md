@@ -12,4 +12,4 @@ You will get an answer within 7 days. A confirmed problem is fixed on `main`, an
 
 ## Note on weight files
 
-Adapter weights are PyTorch files. Load them only from sources you trust, such as this repository's Hugging Face page (WinterBlossom/phase-lora).
+The adapters on this repository's Hugging Face page (WinterBlossom/phase-lora) are safetensors files. The training scripts save PyTorch files (`.pt`); load those only from sources you trust.

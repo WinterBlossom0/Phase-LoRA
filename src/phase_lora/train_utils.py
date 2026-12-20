@@ -181,8 +181,8 @@ def make_optimizer(params, lr, clip, landing=(), decay=None, decay_params=(), sc
     The main experiment uses no weight decay, a choice of the owner: decay would also pull the phase angles
     toward 0, which the real arms do not get. At zero decay AdamW and Adam make the same update.
 
-    The tuning study adds two options; with both unset, this is the optimizer of the main experiment, statement
-    for statement.
+    The two studies add the options below; with all of them unset, this is the optimizer of the main experiment,
+    statement for statement.
     decay: AdamW's decoupled decay on decay_params, given as the total shrink D over the run: each group's
     weight decay is D / (its learning rate x schedule_sum), so every parameter shrinks by about exp(-D) over the
     run whatever its learning rate (the form of the AdamW paper, where decay follows the schedule only).

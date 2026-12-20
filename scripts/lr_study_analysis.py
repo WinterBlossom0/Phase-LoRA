@@ -50,6 +50,11 @@ def load(every, allow_partial, seeds=study.SEEDS):
             "best_eval": result["best_eval"], "diverged": result["diverged_at"] is not None,
             "final_dev": math.inf if result["diverged_at"] else result["hist"][-1][1],
             "untrained_dev": result["hist"][0][1], "never_improved": result["weights"] is None,
+            # still improving: the last dev check gave the saved best weights (an improvement counts above 1e-4, as
+            # in training) and lies below the untrained loss; the README's * marks cells with at least 3 such runs
+            "still_improving": (result["diverged_at"] is None and len(result["hist"]) > 1
+                                and result["hist"][-1][1] == result["best_eval"]
+                                and result["hist"][-1][1] < result["hist"][0][1]),
             "test_best": json.loads(paths["best"].read_text())["score"],
             "test_final": json.loads(paths["final"].read_text())["score"]})
     if missing and not allow_partial:
@@ -234,7 +239,8 @@ def describe(records):
                      "best_dev": summary("best_eval"), "final_dev": summary("final_dev"),
                      "diverged": sum(row["diverged"] for row in rows),
                      "broke_down": sum(row["final_dev"] > row["untrained_dev"] for row in rows),
-                     "never_improved": sum(row["never_improved"] for row in rows)})
+                     "never_improved": sum(row["never_improved"] for row in rows),
+                     "still_improving": sum(row["still_improving"] for row in rows)})
     return out
 
 
@@ -312,14 +318,14 @@ def main():
         picks = select_per_seed(planned)
         h2, p_values = {}, []
         for dataset in study.DATASETS:
-            lora = [picks[("additive", dataset, s)]["test_best"] for s in study.SEEDS]
-            phase = [picks[("polar", dataset, s)]["test_best"] for s in study.SEEDS]
+            lora = [picks[("additive", dataset, s)]["test_best"] for s in seeds]
+            phase = [picks[("polar", dataset, s)]["test_best"] for s in seeds]
             difference, p_value = welch(lora, phase)
             p_values.append(p_value)
             h2[dataset] = {"LoRA": lora, "Phase LoRA": phase, "difference": difference,
                            "ci95": welch_interval(lora, phase), "p": p_value,
-                           "LoRA_lr": [picks[("additive", dataset, s)]["lr"] for s in study.SEEDS],
-                           "Phase LoRA_lr": [picks[("polar", dataset, s)]["lr"] for s in study.SEEDS]}
+                           "LoRA_lr": [picks[("additive", dataset, s)]["lr"] for s in seeds],
+                           "Phase LoRA_lr": [picks[("polar", dataset, s)]["lr"] for s in seeds]}
         for dataset, adjusted in zip(study.DATASETS, holm(p_values)):
             h2[dataset]["p_holm"] = adjusted
         out["H2"] = h2

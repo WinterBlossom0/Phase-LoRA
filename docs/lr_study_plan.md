@@ -144,7 +144,7 @@ The ratio 8 is the LoRA+ paper's value for LoRA's own start, B = 0: "of order 2^
 rate is A's rate.
 
 Phase LoRA Dual was added after the LoRA+ runs, in the same way: Phase LoRA with the phase angles at their own
-learning rate, fixed at 90° per unit of rate (π/2 in radians, the unit of the angles) at every swept rate. The
+learning rate, fixed at π/2 (the angles are in radians) at every swept rate. The
 study's learning rate is the rate of the lengths.
 
 DeLoRA was added after the Phase LoRA Dual runs, in the same way: PEFT's DeLoRA, written by its first author

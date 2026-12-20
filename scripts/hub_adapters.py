@@ -90,14 +90,14 @@ def export(stage):
                   "forgetting_nats_per_token": forgetting, "run_tag": result["tag"],
                   "training_code_version": result["code_version"], "code": GITHUB}
         (target / "config.json").write_text(json.dumps(config, indent=1) + "\n")
-        by_model.setdefault(model, []).append((args["dataset"], args["kind"], test, forgetting))
+        by_model.setdefault(model, []).append((args["dataset"], args["kind"], test))
     (stage / REPO / "README.md").write_text(model_card(by_model))
     print(f"{REPO}: " + ", ".join(f"{model} {len(rows)}" for model, rows in by_model.items()) + " adapters")
 
 
 def score_table(rows):
     mean = {}
-    for dataset, kind, test, forgetting in rows:
+    for dataset, kind, test in rows:
         mean.setdefault((dataset, kind), []).append(test)
     lines = ["| Method | " + " | ".join(TASK_TITLES[d] for d in TASKS) + " |", "|---" * (len(TASKS) + 1) + "|"]
     for kind in METHODS:

@@ -42,14 +42,14 @@ def test_a_planted_effect_is_found_and_a_null_is_not():
 
 
 def fake_runs(effect_of_family, seed=0):
-    """Main-block runs of every setup with 5 seeds per arm and a planted phase effect per family (sd units)."""
+    """Main runs of every setup with 5 seeds per arm and a planted phase effect per family (sd units)."""
     rng = np.random.default_rng(seed)
     runs = {}
     for family, (real, phase) in analysis.FAMILIES.items():
         for dataset in analysis.DATASETS:
             for model in analysis.MODELS:
                 for kind, flag in ((real, 0), (phase, 1)):
-                    runs[("main", dataset, model, analysis.MAIN_RANK, kind)] = {
+                    runs[(dataset, model, kind)] = {
                         s: {"test": rng.normal(flag * effect_of_family[family], 1)} for s in range(1, 6)}
     return runs
 

@@ -42,8 +42,7 @@ from phase_lora.train_utils import TRANSLATION
 
 OUT = ROOT / "paper" / "generated"
 MODELS, DATASETS, FAMILIES = run_sweep.MODELS, run_sweep.DATASETS, run_sweep.FAMILIES
-(MAIN,) = run_sweep.BLOCKS
-MAIN_RANK = MAIN["ranks"][0]
+MAIN_RANK = run_sweep.RANK
 MODEL_NAMES = {"qwen3-0.6b-base": "0.6B", "qwen3-1.7b-base": "1.7B", "lfm3-1.7b-base": "LFM3"}
 TASK_NAMES = {"mafand_tsn": "En$\\to$Tsn", "mafand_lug": "En$\\to$Lug", "svamp": "SVAMP", "arc": "ARC-C"}
 PLAIN_TASK_NAMES = {"mafand_tsn": "En→Tsn", "mafand_lug": "En→Lug", "svamp": "SVAMP", "arc": "ARC-C"}
@@ -94,16 +93,16 @@ def item_values(score, dataset):
 
 
 def load():
-    """(block, dataset, model, rank, kind) -> seed -> run record, for exactly the runs of the design."""
+    """(dataset, model, kind) -> seed -> run record, for exactly the runs of the design."""
     selected = json.loads((RUNS / "selected_hparams.json").read_text())
     every = {model: run_sweep.eval_every(model) for model in MODELS}
     toks = {model: AutoTokenizer.from_pretrained(ROOT / "models" / model, trust_remote_code=True) for model in MODELS}
     caps = {(model, dataset): score_test.generation_cap(tok, dataset) for model, tok in toks.items() for dataset in TRANSLATION}
     runs = defaultdict(dict)
-    for seed in MAIN["seeds"]:
-        for model, dataset, rank, kind in run_sweep.block_arms(MAIN):
-            pick = selected[f"{model}|{dataset}|{kind}|{rank}"]["selected"]
-            argv = run_sweep.argv_for(model, dataset, kind, rank, pick["lr"], pick["lam"], seed, run_sweep.EPOCHS,
+    for seed in run_sweep.SEEDS:
+        for model, dataset, kind in run_sweep.arms():
+            pick = selected[f"{model}|{dataset}|{kind}|{MAIN_RANK}"]["selected"]
+            argv = run_sweep.argv_for(model, dataset, kind, MAIN_RANK, pick["lr"], pick["lam"], seed, run_sweep.EPOCHS,
                                       every[model][dataset])
             tag = run_tag(vars(parse(argv)))
             path = RUNS / f"{tag}.json"
@@ -131,7 +130,7 @@ def load():
             else:
                 greedy = read_score(tag, version, dataset, "greedy")
                 record.update(test=greedy["score"], items=item_values(greedy, dataset))
-            runs[("main", dataset, model, rank, kind)][seed] = record
+            runs[(dataset, model, kind)][seed] = record
     return runs, toks, caps
 
 
@@ -169,7 +168,7 @@ def setup_rows(runs, family, dataset, model, field, sign, seeds=None):
     real, phase = FAMILIES[family]
     rows = []
     for kind, flag in ((real, 0), (phase, 1)):
-        arm = runs[("main", dataset, model, MAIN_RANK, kind)]
+        arm = runs[(dataset, model, kind)]
         rows += [(sign * record[field], flag) for seed, record in arm.items() if seeds is None or seed in seeds]
     return rows
 
@@ -273,7 +272,7 @@ def pooled_sensitivity(runs, field, sign):
     all_rows = z_rows_of(runs, field, sign, FAMILIES, DATASETS)
     out["P0_permutation_p"] = permutation_p(all_rows, rng)
     out["P1_permutation_p"] = {family: permutation_p([r for r in all_rows if r[3] == family], rng) for family in FAMILIES}
-    out["without_seed_1"] = family_tests(runs, field, sign, seeds=[s for s in MAIN["seeds"] if s != 1])
+    out["without_seed_1"] = family_tests(runs, field, sign, seeds=[s for s in run_sweep.SEEDS if s != 1])
     return out
 
 
@@ -296,8 +295,8 @@ def sensitivity(runs):
     for family, (real, phase) in FAMILIES.items():
         for dataset in DATASETS:
             for model in MODELS:
-                r = runs[("main", dataset, model, MAIN_RANK, real)]
-                q = runs[("main", dataset, model, MAIN_RANK, phase)]
+                r = runs[(dataset, model, real)]
+                q = runs[(dataset, model, phase)]
                 r_scores, q_scores = [x["test"] for x in r.values()], [x["test"] for x in q.values()]
                 rows.append({"family": family, "dataset": dataset, "model": model,
                              "delta": statistics.mean(q_scores) - statistics.mean(r_scores),
@@ -412,11 +411,11 @@ def method_vs_all(runs, target, field, sign):
             for model in MODELS:
                 pair = [(sign * record[field], flag)
                         for kind, flag in ((other, 0), (target, 1))
-                        for record in runs[("main", dataset, model, MAIN_RANK, kind)].values()]
+                        for record in runs[(dataset, model, kind)].values()]
                 rows += [(z, flag, f"{dataset}|{model}") for z, flag in standardised(pair)]
         effect, low, high, p = ols_phase([r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows])
-        ahead = sum(statistics.mean(r["test"] for r in runs[("main", d, m, MAIN_RANK, target)].values())
-                    > statistics.mean(r["test"] for r in runs[("main", d, m, MAIN_RANK, other)].values())
+        ahead = sum(statistics.mean(r["test"] for r in runs[(d, m, target)].values())
+                    > statistics.mean(r["test"] for r in runs[(d, m, other)].values())
                     for d in DATASETS for m in MODELS) if field == "test" else None
         out.append({"other": other, "effect_sd": effect, "ci": [low, high], "p": p, "ahead_in": ahead})
     adjusted = multipletests([row["p"] for row in out], alpha=ALPHA, method="holm")[1]
@@ -447,12 +446,12 @@ def translation_checks(runs, dataset):
     of replies with a repeated word 4-gram; per family x model the corpus chrF++ difference on the sentences where no
     run of either arm degenerates."""
     chrf = sacrebleu.CHRF(word_order=2)
-    refs = next(iter(runs[("main", dataset, MODELS[0], MAIN_RANK, "additive")].values()))["refs"]
+    refs = next(iter(runs[(dataset, MODELS[0], "additive")].values()))["refs"]
     out = {"reference_repeat_share": statistics.mean(map(repeats_word_4gram, refs)), "bleu": [], "repeat_share": {},
            "clean_subset": []}
     for kind in run_sweep.KINDS:
         for model in MODELS:
-            arm = runs[("main", dataset, model, MAIN_RANK, kind)]
+            arm = runs[(dataset, model, kind)]
             for record in arm.values():
                 record["bleu"] = sacrebleu.corpus_bleu(record["hyps"], [record["refs"]]).score
             out["repeat_share"][f"{kind}|{model}"] = statistics.mean(
@@ -461,7 +460,7 @@ def translation_checks(runs, dataset):
         raw = []
         for model in MODELS:
             raw += [(score, flag, model) for score, flag in setup_rows(runs, family, dataset, model, "bleu", 1)]
-            arms = {kind: runs[("main", dataset, model, MAIN_RANK, kind)].values() for kind in (real, phase)}
+            arms = {kind: runs[(dataset, model, kind)].values() for kind in (real, phase)}
             clean = [index for index in range(len(refs))
                      if not any(degenerate(record["hyps"][index], refs[index]) for kind in arms for record in arms[kind])]
             subset = {kind: statistics.mean(chrf.corpus_score([record["hyps"][i] for i in clean], [[refs[i] for i in clean]]).score
@@ -495,8 +494,8 @@ def post_hoc(runs, tests):
 
 # ---------------------------------------------------------------- tables and figures
 
-def arm_stats(runs, block, dataset, model, rank, kind, field="test"):
-    values = [record[field] for record in runs[(block, dataset, model, rank, kind)].values()]
+def arm_stats(runs, dataset, model, kind, field="test"):
+    values = [record[field] for record in runs[(dataset, model, kind)].values()]
     return statistics.mean(values), statistics.stdev(values)
 
 
@@ -516,8 +515,8 @@ def write_tables(runs, base, tests, loss_tests):
             other = phase if kind == real else real
             cells = []
             for dataset, model in columns:
-                mean, sd = arm_stats(runs, "main", dataset, model, MAIN_RANK, kind)
-                better = mean > arm_stats(runs, "main", dataset, model, MAIN_RANK, other)[0]
+                mean, sd = arm_stats(runs, dataset, model, kind)
+                better = mean > arm_stats(runs, dataset, model, other)[0]
                 cells.append(f"\\textbf{{{mean:.1f}}} ({sd:.1f})" if better else f"{mean:.1f} ({sd:.1f})")
             lines.append(f"{NAMES[kind]} & " + " & ".join(cells) + " \\\\")
         lines.append("\\midrule" if family != list(FAMILIES)[-1] else "\\bottomrule")
@@ -556,7 +555,7 @@ def write_tables(runs, base, tests, loss_tests):
         for kind in run_sweep.KINDS:
             cells = []
             for model in MODELS:
-                arm = runs[("main", dataset, model, MAIN_RANK, kind)]
+                arm = runs[(dataset, model, kind)]
                 cells += [f"{arm[1]['greedy']:.1f}", f"{arm[1]['runaway']:.1f}",
                           f"{statistics.mean(x['test'] for x in arm.values()):.1f}",
                           f"{statistics.mean(x['runaway_blocked'] for x in arm.values()):.1f}"]
@@ -614,7 +613,7 @@ def main():
                                            "diverged": sum(r["diverged_at"] is not None for r in seeds.values()),
                                            "best_epoch_mean": statistics.mean(best_epoch(r) for r in seeds.values()),
                                            "length_ratio_mean": (statistics.mean(r["length_ratio"] for r in seeds.values())
-                                                                 if key[1] in TRANSLATION else None)}
+                                                                 if key[0] in TRANSLATION else None)}
                  for key, seeds in runs.items()},
         "trainable": {f"{m}|{k}": trainable(k, m, MAIN_RANK) for m in MODELS for k in run_sweep.KINDS},
     }

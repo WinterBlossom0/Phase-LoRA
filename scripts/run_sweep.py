@@ -37,7 +37,7 @@ from phase_lora.run_config import LAM_KINDS, TRAIN_CODE, code_version, parse, ru
 from phase_lora.train_utils import build_data, token_batches
 
 # The protocol. Each value is a decision of the owner.
-# The whole design runs end to end in about 29 GPU-hours on one 16 GB laptop GPU (see scripts/reproduce.sh).
+# The whole design runs end to end in about 43 GPU-hours on one 16 GB laptop GPU (see scripts/reproduce.sh).
 MODELS = ["qwen3-0.6b-base", "qwen3-1.7b-base", "lfm3-1.7b-base"]
 # LFM3-1.7B needs transformers >= 5.18 (its model code), so its runs use .venv-lfm3 (requirements-lfm3.txt);
 # the other models use the interpreter that runs this script
@@ -46,7 +46,7 @@ DATASETS = ["mafand_tsn", "mafand_lug", "svamp", "arc"]
 FAMILIES = {"LoRA": ("additive", "polar"), "DoRA": ("dora", "phase_dora"), "PoLAR": ("stiefel", "phase_stiefel")}
 KINDS = [kind for pair in FAMILIES.values() for kind in pair]
 SEEDS = [1, 2, 3, 4, 5]
-BLOCKS = [{"models": MODELS, "kinds": KINDS, "ranks": [64], "seeds": SEEDS}]
+RANK = 64
 EPOCHS = 5
 # 1e-2 because PoLAR's paper tunes it at 4e-3 with a 4x larger update scale (alpha 32, r 8)
 LR_GRID = [3e-4, 1e-3, 3e-3, 1e-2]
@@ -84,21 +84,19 @@ def argv_for(model, dataset, kind, rank, lr, lam, seed, epochs, every):
     return [item for key, value in values.items() for item in (f"--{key}", str(value))]
 
 
-def block_arms(block):
-    """(model, dataset, rank, kind) of every arm of a design block."""
-    for model in block["models"]:
+def arms():
+    """(model, dataset, kind) of every arm of the design."""
+    for model in MODELS:
         for dataset in DATASETS:
-            for rank in block["ranks"]:
-                for kind in block["kinds"]:
-                    yield model, dataset, rank, kind
+            for kind in KINDS:
+                yield model, dataset, kind
 
 
 def grid_runs(every):
-    for block in BLOCKS:
-        for model, dataset, rank, kind in block_arms(block):
-            for lr in LR_GRID:
-                for lam in (LAM_GRID if kind in LAM_KINDS else [None]):
-                    yield argv_for(model, dataset, kind, rank, lr, lam, GRID_SEED, GRID_EPOCHS, every[model][dataset])
+    for model, dataset, kind in arms():
+        for lr in LR_GRID:
+            for lam in (LAM_GRID if kind in LAM_KINDS else [None]):
+                yield argv_for(model, dataset, kind, RANK, lr, lam, GRID_SEED, GRID_EPOCHS, every[model][dataset])
 
 
 def select(every):
@@ -132,12 +130,9 @@ def select(every):
 
 def main_runs(every, chosen):
     for seed in SEEDS:
-        for block in BLOCKS:
-            if seed not in block["seeds"]:
-                continue
-            for model, dataset, rank, kind in block_arms(block):
-                pick = chosen[f"{model}|{dataset}|{kind}|{rank}"]["selected"]
-                yield argv_for(model, dataset, kind, rank, pick["lr"], pick["lam"], seed, EPOCHS, every[model][dataset])
+        for model, dataset, kind in arms():
+            pick = chosen[f"{model}|{dataset}|{kind}|{RANK}"]["selected"]
+            yield argv_for(model, dataset, kind, RANK, pick["lr"], pick["lam"], seed, EPOCHS, every[model][dataset])
 
 
 def free_ram_kb():
@@ -258,7 +253,8 @@ def main():
         if a.dry_run and not SELECTION.exists():
             print("main: needs the finished grid to pick each method's settings")
             return
-        execute(list(main_runs(every, select(every))), "main", a.dry_run)
+        chosen = json.loads(SELECTION.read_text()) if a.dry_run else select(every)   # a dry run writes nothing: it lists from the stored selection
+        execute(list(main_runs(every, chosen)), "main", a.dry_run)
 
 
 if __name__ == "__main__":

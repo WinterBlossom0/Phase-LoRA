@@ -1,7 +1,7 @@
 """Forgetting of every finished main run: the language-modelling loss of the fine-tuned model on the WikiText-103
 test set, against the loss of the untrained base model on the same text.
 
-  python scripts/forgetting.py                         # every main run, then the two base models
+  python scripts/forgetting.py                         # every main run, each model after its base model
   python scripts/forgetting.py --runs runs/<tag>.json  # chosen runs
   python scripts/forgetting.py --check                 # adapter swap equals a fresh load (CPU-cheap, GPU-short)
 
@@ -203,7 +203,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="swap-versus-fresh equality on the first windows only")
     parser.add_argument("--check-windows", type=int, default=4)
     a = parser.parse_args()
-    paths = a.runs or [line for line in run_sweep_list()]
+    paths = a.runs or run_sweep_list()
     if a.check:
         check(paths, a.batch_size, a.check_windows)
     else:

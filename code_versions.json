@@ -107,6 +107,17 @@
       ],
       "study": true,
       "reason": "Later code adds DeLoRA's start bound and bound rate (--delora-lambda, --lambda-lr; off by default and left out of the run tag), a lambda group in make_optimizer and decay on DeLoRA's bound; with them unset every kind runs the same statements. Checked on the CPU on 2026-12-16 with a small Qwen3 in bfloat16: LoRA, Phase LoRA, DoRA, PoLAR and DeLoRA, and LoRA, Phase LoRA, DoRA and PoLAR with decay, LoRA+, Riemannian LoRA and Phase LoRA Dual, gave equal losses and bitwise-equal weights after three optimizer steps under old and new code. Not rerun on the GPU."
+    },
+    "13c697a5566e": {
+      "kinds": [
+        "additive",
+        "polar",
+        "dora",
+        "stiefel",
+        "delora"
+      ],
+      "study": true,
+      "reason": "Later code removes an attribute that nothing reads (PhaseStiefel.r) and rewords one docstring; every kind runs the same statements. Checked on the CPU on 2026-12-16 with a small Qwen3 in bfloat16: LoRA, Phase LoRA, DoRA, Phase DoRA, PoLAR, Phase PoLAR and DeLoRA, and with decay, LoRA+, Riemannian LoRA, Phase LoRA Dual and DeLoRA with its bound options, gave equal losses and bitwise-equal weights after three optimizer steps under old and new code. Not rerun on the GPU."
     }
   },
   "score": {
@@ -256,6 +267,20 @@
         "loss"
       ],
       "reason": "Later code changes only the training code (DeLoRA's tuning options); score_test.py is unchanged and scoring of every kind runs the same statements."
+    },
+    "a56d7d97b22b": {
+      "datasets": [
+        "mafand_tsn",
+        "mafand_lug",
+        "svamp",
+        "arc"
+      ],
+      "modes": [
+        "greedy",
+        "norepeat",
+        "loss"
+      ],
+      "reason": "Later code rebuilds a DeLoRA run with its start bound before loading its weights, drops an unused variable and rewords comments. The bound is a trained parameter that the loaded weights replace, so every kind scores with the same weights: checked on the CPU on 2026-12-16 (a small Qwen3 with DeLoRA gave equal outputs whichever start bound it was built with). Not rerun on the GPU."
     }
   }
 }
