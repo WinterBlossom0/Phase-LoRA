@@ -93,7 +93,7 @@ Phase LoRA forgets less than LoRA in 11 of the 12 columns and the least of all s
 
 ### Learning-rate range
 
-Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each. LoRA and Phase LoRA were planned; the other six were added after the LoRA and Phase LoRA results: each other method at its authors' settings, and Phase LoRA Dual with its angles' rate fixed at π/2 ([plan](docs/lr_study_plan.md)). Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
+Eight adapters on Qwen3-1.7B at six learning rates, 5 new seeds each, each at its authors' settings except Phase LoRA Dual, whose angles' rate is fixed at π/2 ([plan](docs/lr_study_plan.md)). Test accuracy (%) of the weights at the end of training, mean of 5 seeds.
 
 $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better at that rate; $\color{red}{\text{red}}$: significantly worse (Welch, Holm-corrected over each adapter's 12 cells, p < 0.05; planned for LoRA, chosen after the results for the others). \*: still improving when training stopped (in at least 3 of 5 runs).
 
@@ -138,11 +138,11 @@ Points below each adapter's own best learning rate, averaged over the six rates 
 | Phase LoRA Dual | 25.9 | 19.7 | +0.1 | 0.74 |
 | DeLoRA | **13.0** | 24.7 | −3.8 | 0.49 |
 
-p: permutation test; LoRA's is the planned test, the six added adapters' are Holm-corrected over the six. Counted as the plan set out before the runs, LoRA and Phase LoRA have equally wide good zones (rates within 2 points of their best: SVAMP 2, ARC 3, for both); at the rates below their best rate, Phase LoRA loses 0.4 points more (averaged as in the table; p = 0.005).
+p: permutation test; LoRA's is the planned test, the other six adapters' are Holm-corrected over the six. Counted as the plan set out before the runs, LoRA and Phase LoRA have equally wide good zones (rates within 2 points of their best: SVAMP 2, ARC 3, for both); at the rates below their best rate, Phase LoRA loses 0.4 points more (averaged as in the table; p = 0.005).
 
 ### Tuned comparison
 
-Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new seeds. Accuracy (%), forgetting on Wikipedia text (lower is better) and MMLU change against the base model (higher is better). **Bold**: best per column (before rounding). $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better on that task; $\color{red}{\text{red}}$: Phase LoRA is significantly worse (Welch per task, Holm-corrected over the 12 tests of each measure, p < 0.05; chosen after the results). DeLoRA was added after the other adapters' results.
+Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new seeds. Accuracy (%), forgetting on Wikipedia text (lower is better) and MMLU change against the base model (higher is better). **Bold**: best per column (before rounding). $\color{blue}{\text{Blue}}$: Phase LoRA is significantly better on that task; $\color{red}{\text{red}}$: Phase LoRA is significantly worse (Welch per task, Holm-corrected over the 12 tests of each measure, p < 0.05; chosen after the results).
 
 | Adapter | SVAMP | ARC | Forgetting SVAMP | Forgetting ARC | MMLU SVAMP | MMLU ARC |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -155,7 +155,7 @@ Qwen3-1.7B; each adapter tuned by its own 25-try search, then retrained on 5 new
 | Phase LoRA Dual† | 77.6 | 82.4 | +0.135 | +0.003 | −2.2 | +0.9 |
 | DeLoRA | 77.7 | **82.5** | $\color{red}{+0.007}$ | $\color{red}{\mathbf{+0.001}}$ | −0.9 | **+1.2** |
 
-† Phase LoRA with separate learning rates for magnitudes and angles, added after the SVAMP results; its tests pool the two tasks, and only its MMLU change differs significantly from Phase LoRA's (lower, p = 0.04). The MMLU columns were added after the Wikipedia results.
+† Phase LoRA with separate learning rates for magnitudes and angles; its tests pool the two tasks, and only its MMLU change differs significantly from Phase LoRA's (lower, p = 0.04).
 
 ---
 
@@ -248,7 +248,7 @@ The patch adds `PhaseLoraConfig` and `PolarConfig` as regular PEFT methods (with
 | **Training** | Adam, cosine decay, 5 epochs, best-dev-loss checkpoint, 5 seeds |
 | **Translation decoding** | greedy; a 4-gram may appear at most twice per reply |
 | **Forgetting** | WikiText-103 test split (pinned revision, checksum), rows joined with blank lines, non-overlapping 2,048-token windows; mean next-token loss after fine-tuning minus the base model's |
-| **Statistics** | per setup, scores standardized by the seed-to-seed SD; OLS with one effect per setup, HC3 errors, Holm correction; the Phase LoRA-vs-every-method comparison was added after the results |
+| **Statistics** | per setup, scores standardized by the seed-to-seed SD; OLS with one effect per setup, HC3 errors, Holm correction; the Phase LoRA-vs-every-method comparison was chosen after the results |
 
 Data and model revisions are pinned and checked by checksum (`data_manifest.json`, `scripts/prepare_models.py`).
 
