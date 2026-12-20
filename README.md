@@ -3,7 +3,7 @@
 **Low-rank adapters in polar coordinates: every weight of the adapter becomes a magnitude and an angle. Same parameters, same expressiveness, better fine-tuning.**
 
 **Paper:** [Phase LoRA: Low-Rank Adapters in Polar Coordinates](https://doi.org/10.5281/zenodo.24393045) (preprint, Zenodo, DOI [10.5281/zenodo.24393045](https://doi.org/10.5281/zenodo.24393045))
-**Adapters:** the 360 adapters of the main experiment on Hugging Face: [WinterBlossom/phase-lora](https://huggingface.co/WinterBlossom/phase-lora)
+**Adapters:** the 920 adapters of the main experiment, the learning-rate study and the tuned comparison on Hugging Face: [WinterBlossom/phase-lora](https://huggingface.co/WinterBlossom/phase-lora)
 
 ## Highlights
 
@@ -193,7 +193,7 @@ python scripts/mmlu_0shot.py base runs/gauntlet/study/*_s1[2-6]_*.json && python
 
 LFM3-1.7B needs a newer transformers than the Qwen3 runs: build `.venv-lfm3` from `requirements-lfm3.txt` (commands at its top); the scripts pick it for the LFM3-1.7B runs.
 
-`verify_baseline.sh` downloads the pinned data and the Qwen3 base models on its first run, retrains the stored LoRA run on SVAMP (Qwen3-0.6B, seed 1) and prints the stored and the new accuracy side by side: both 70.33, with 300/300 identical answers on an RTX 5080 Laptop GPU. `reproduce.sh` runs everything else (grid, main runs, scoring, forgetting, analysis) and resumes after a crash. The main experiment's forgetting numbers were measured on one NVIDIA H100 with `scripts/modal_forgetting.py`, the tuned comparison's on an RTX 5080 Laptop GPU with `scripts/forgetting.py`; `scripts/forgetting.py` measures them on any GPU, about 1.5 hours on a 16 GB laptop GPU. Every run's training record, per-item test scores and log are in `runs/`; the trained weights are not in git.
+`verify_baseline.sh` downloads the pinned data and the Qwen3-0.6B base model on its first run (models go to the Hugging Face cache, linked from `models/`), retrains the stored LoRA run on SVAMP (Qwen3-0.6B, seed 1) and prints the stored and the new accuracy side by side: both 70.33, with 300/300 identical answers on an RTX 5080 Laptop GPU. `reproduce.sh` runs everything else (grid, main runs, scoring, forgetting, analysis) and resumes after a crash. The main experiment's forgetting numbers were measured on one NVIDIA H100 with `scripts/modal_forgetting.py`, the tuned comparison's on an RTX 5080 Laptop GPU with `scripts/forgetting.py`; `scripts/forgetting.py` measures them on any GPU, about 1.5 hours on a 16 GB laptop GPU. Every run's training record, per-item test scores and log are in `runs/`; the trained weights are not in git.
 
 ---
 

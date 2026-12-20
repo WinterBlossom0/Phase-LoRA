@@ -12,7 +12,7 @@ export PHASE_LORA_RUNS_DIR="$PWD/verify_runs"
 mkdir -p "$PHASE_LORA_RUNS_DIR"
 
 "$PY" scripts/prepare_data.py --check || "$PY" scripts/prepare_data.py
-"$PY" scripts/prepare_models.py
+"$PY" scripts/prepare_models.py qwen3-0.6b-base
 
 # the exact arguments of the stored run, read from its result file
 ARGV=$("$PY" -c '

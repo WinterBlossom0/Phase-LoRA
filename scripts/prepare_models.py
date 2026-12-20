@@ -1,12 +1,15 @@
-"""Download the base models into models/, pinned to the revisions every run used, and check their weights.
+"""Fetch the base models into the Hugging Face cache, pinned to the revisions every run used, check their weights,
+and link models/<name> to the cached snapshot, so other projects that use the same model share one copy.
 
   python scripts/prepare_models.py                     # every model
   python scripts/prepare_models.py lfm3-1.7b-base      # chosen models
 
-A model whose weights already match their sha256 is not downloaded again.
+A model already in the cache at its revision is not downloaded again. A plain folder at models/<name> is replaced by
+the link once the cached weights match.
 """
 
 import hashlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -40,16 +43,25 @@ def main():
     unknown = sorted(set(names) - set(MODELS))
     if unknown:
         sys.exit(f"unknown models {unknown}; known: {sorted(MODELS)}")
+    MODEL_DIR.mkdir(exist_ok=True)
     for name in names:
         repository, revision, expected = MODELS[name]
-        weights = MODEL_DIR / name / "model.safetensors"
-        if weights.exists() and sha256(weights) == expected:
-            print(f"{name}: present, weights match")
+        try:                                     # the cached snapshot, without a network call
+            snapshot = Path(snapshot_download(repository, revision=revision, local_files_only=True))
+        except Exception:                        # not cached yet (huggingface_hub raises several error types)
+            snapshot = Path(snapshot_download(repository, revision=revision))
+        if sha256(snapshot / "model.safetensors") != expected:
+            sys.exit(f"{name}: cached weights do not match sha256 {expected}")
+        link = MODEL_DIR / name
+        if link.is_symlink() and link.resolve() == snapshot.resolve():
+            print(f"{name}: linked to the cache, weights match")
             continue
-        snapshot_download(repository, revision=revision, local_dir=MODEL_DIR / name)
-        if sha256(weights) != expected:
-            sys.exit(f"{name}: weights do not match sha256 {expected}")
-        print(f"{name}: downloaded {repository}@{revision[:12]}, weights match")
+        if link.is_symlink():
+            link.unlink()
+        elif link.is_dir():
+            shutil.rmtree(link)          # an old full copy; the cache now holds the same files
+        link.symlink_to(snapshot, target_is_directory=True)
+        print(f"{name}: {repository}@{revision[:12]} in the cache, weights match, linked at {link}")
 
 
 if __name__ == "__main__":
